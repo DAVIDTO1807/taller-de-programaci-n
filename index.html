@@ -1,0 +1,3602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller de Código</title>
+<meta name="description" content="Aprende JavaScript, Python, HTML, CSS y Java con lecciones prácticas y pruebas automáticas, de principiante a profesional.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d0f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e8251a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#21262a);--soft:light-dark(#eef1f3,#1b1f22);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#46515b,#9eabb5);--line:light-dark(#b8c1c9,#333b41);--red:light-dark(#d81f14,#ff5446);--ok:light-dark(#0d7a3c,#4fc884);--ed:#101316;--edink:#e6ebef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+code{overflow-wrap:anywhere}pre,.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--red);border-color:var(--red);color:#fff}.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px max(2vw,12px);background:var(--ink);color:var(--bg);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:700 18px "Inter Tight",sans-serif;margin-right:8px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 30%,transparent)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px;opacity:.78}
+.tabs a:hover{opacity:1;background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.tabs a[aria-current=true]{opacity:1;background:var(--bg);color:var(--ink)}
+.meter{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.meter b{font:700 20px "Inter Tight",sans-serif}
+.mbar{width:110px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--bg) 22%,transparent);overflow:hidden}.mbar span{display:block;height:100%;background:var(--red)}
+@media(max-width:600px){.meter .mbar{display:none}.tabs a{padding:8px 9px;font-size:14px}}
+</style>
+<header class="top">
+  <a class="brand" href="#inicio"><i></i>Taller de Código</a>
+  <nav class="tabs" id="tabs" aria-label="Lenguajes"></nav>
+  <div class="meter"><span class="mbar"><span id="mfill" style="width:0"></span></span><span><b id="mnum">0</b> / <span id="mtot">0</span> lecciones</span></div>
+</header>
+
+<style>
+#home{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px);background:var(--panel)}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero p{max-width:60ch;color:var(--mute);font-size:17px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.board{background:var(--bg);border-radius:12px;padding:clamp(14px,2vw,22px);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.45)}
+.board h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:minmax(84px,1fr) repeat(4,minmax(0,1fr));gap:6px}
+.grid .h{font-size:13px;color:var(--mute);padding:4px 2px}
+.grid .l{font-weight:600;display:flex;align-items:center;font-size:15px}
+.cell{border:0;min-height:62px;border-radius:8px;background:var(--soft);color:var(--ink);text-align:left;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cell:hover{outline:2px solid var(--ink)}
+.cell .f{position:absolute;inset:auto 0 0 0;height:5px;background:var(--line)}.cell .f span{display:block;height:100%;background:var(--red)}
+.cell.full{background:var(--ink);color:var(--bg)}.cell.full .f span{background:var(--ok)}
+.cell b{font:700 18px "Inter Tight",sans-serif}.cell small{font-size:13px;opacity:.75}
+@media(max-width:600px){.cell small{display:none}.grid{grid-template-columns:70px repeat(4,minmax(0,1fr))}.cell{min-height:50px}}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px}
+.how h3{font-size:20px;margin-bottom:6px}.how p{margin:0;color:var(--mute)}
+.how .n{font:700 40px "Inter Tight",sans-serif;color:var(--red);line-height:1}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:0 max(5vw,16px) clamp(28px,4vw,56px)}
+.lc{border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.lc h3{font-size:22px}.lc p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.lc .row{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+</style>
+<main id="home">
+  <section class="hero">
+    <div>
+      <h1>Aprende a programar escribiendo código de verdad</h1>
+      <p>Cinco lenguajes, cuatro niveles y 49 lecciones prácticas. Cada lección trae una explicación corta, un ejemplo que puedes ejecutar y un ejercicio que se comprueba con pruebas automáticas, igual que en un equipo profesional.</p>
+      <div class="acts"><button class="btn pri" id="go">Continuar donde quedé</button><a class="btn" href="#js-01" style="text-decoration:none">Empezar por JavaScript</a></div>
+    </div>
+    <div class="board"><h2>Tu ruta: haz clic en una celda para entrar a ese nivel</h2><div class="grid" id="grid"></div></div>
+  </section>
+  <section class="how">
+    <div><div class="n">1</div><h3>Lee lo mínimo</h3><p>Teoría en pocas líneas y una práctica profesional por lección. Ejecuta el ejemplo para ver cómo se comporta.</p></div>
+    <div><div class="n">2</div><h3>Resuelve el reto</h3><p>Escribe en el editor con resaltado de sintaxis. Ctrl+Enter ejecuta y Ctrl+Shift+Enter comprueba.</p></div>
+    <div><div class="n">3</div><h3>Pasa las pruebas</h3><p>Las pruebas te dicen qué falla y por qué. Tu código y tu avance se guardan en este navegador.</p></div>
+  </section>
+  <section class="langs" id="langs"></section>
+</main>
+
+<style>
+#lesson{display:none;grid-template-columns:260px minmax(0,1fr) minmax(0,1.15fr);height:calc(100dvh - 60px)}
+.side{border-right:1px solid var(--line);overflow-y:auto;background:var(--soft);padding:12px}
+.side input{width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.side h4{margin:16px 4px 6px;font-size:13px;color:var(--mute);font-weight:600;display:flex;justify-content:space-between}
+.side a{display:flex;gap:8px;align-items:flex-start;padding:9px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}
+.side a:hover{background:var(--panel)}.side a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.doc{overflow-y:auto;padding:clamp(18px,2.4vw,32px)}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin-bottom:10px}
+.tag{padding:3px 9px;border-radius:99px;background:var(--panel);color:var(--ink);font-weight:600;font-size:13px}
+.tag.done{background:var(--ok);color:#fff}
+.doc h1{font-size:clamp(28px,3vw,38px);margin-bottom:16px}
+.doc h2{font-size:19px;margin:28px 0 8px}
+.doc p,.doc li{max-width:68ch}.doc ul{padding-left:20px}
+.doc :not(pre)>code{background:var(--soft);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+.pro{border-left:4px solid var(--red);padding:8px 14px;background:var(--soft);border-radius:0 6px 6px 0}
+.ex{background:var(--ed);color:var(--edink);border-radius:8px;padding:14px 16px;margin:0;font-size:14px;line-height:1.55}
+.exbar{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.task{border:2px solid var(--ink);border-radius:8px;padding:14px 18px}
+.task p{margin:.3em 0}
+.hint{display:none;margin-top:10px}.hint.on{display:block}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.menu-btn{display:none}
+</style>
+<style>
+.work{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--ed);color:var(--edink);min-height:0}
+.tb{display:flex;gap:6px;padding:8px;flex-wrap:wrap;border-bottom:1px solid #262c31;align-items:center}
+.tb .btn{background:#1b2025;color:var(--edink);border-color:#323a41;min-height:40px;font-size:15px}
+.tb .btn:hover{border-color:#8c99a3}.tb .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.tb .stat{margin-left:auto;font-size:13px;color:#9eabb5;white-space:nowrap}
+.edwrap{flex:1 1 55%;min-height:220px;position:relative}
+.edwrap textarea{width:100%;height:100%;background:var(--ed);color:var(--edink);border:0;padding:12px;font:14px/1.5 "JetBrains Mono",monospace;resize:none}
+.CodeMirror{position:absolute;inset:0;height:auto;font:14px/1.55 "JetBrains Mono",monospace}
+.cm-s-tc.CodeMirror{background:var(--ed);color:var(--edink)}
+.cm-s-tc .CodeMirror-gutters{background:var(--ed);border-right:1px solid #262c31}
+.cm-s-tc .CodeMirror-linenumber{color:#5b6670}.cm-s-tc .CodeMirror-cursor{border-left:2px solid #ff5446}
+.cm-s-tc .CodeMirror-selected,.cm-s-tc.CodeMirror-focused .CodeMirror-selected{background:#2c3a48}
+.cm-s-tc .cm-keyword{color:#ff7b72}.cm-s-tc .cm-string,.cm-s-tc .cm-string-2{color:#a5d6ff}.cm-s-tc .cm-number{color:#79c0ff}
+.cm-s-tc .cm-comment{color:#7d8a94;font-style:italic}.cm-s-tc .cm-def,.cm-s-tc .cm-variable-2{color:#d2a8ff}.cm-s-tc .cm-property{color:#7ee0b5}
+.cm-s-tc .cm-tag{color:#7ee787}.cm-s-tc .cm-attribute{color:#ffb86b}.cm-s-tc .cm-atom,.cm-s-tc .cm-builtin{color:#ffa657}.cm-s-tc .cm-type,.cm-s-tc .cm-variable-3{color:#ffa657}
+.cm-s-tc .CodeMirror-matchingbracket{color:#fff!important;background:#3b4a58}
+.out{flex:1 1 45%;min-height:200px;display:flex;flex-direction:column;border-top:1px solid #262c31}
+.otabs{display:flex;gap:2px;padding:6px 8px 0}
+.otabs button{background:none;border:0;color:#9eabb5;padding:8px 12px;border-radius:6px 6px 0 0;font-size:14px;font-weight:600;min-height:40px}
+.otabs button[aria-selected=true]{background:#1b2025;color:#fff}
+.pane{flex:1;overflow:auto;background:#1b2025;display:none}.pane.on{display:block}
+#console{margin:0;padding:12px 14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;color:#d5dde3;min-height:100%}
+#console .e{color:#ff8a80}#console .m{color:#7d8a94}
+#preview{width:100%;height:100%;border:0;background:#fff;display:block}
+#tests{list-style:none;margin:0;padding:10px 12px}
+#tests li{display:flex;gap:10px;padding:7px 4px;border-bottom:1px solid #262c31;font-size:14.5px}
+#tests .ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:#3a2222;color:#ff8a80}
+#tests .ok .ic{background:#163a26;color:#6fe3a0}
+.win{margin:10px 12px;padding:12px 14px;border-radius:8px;background:#163a26;color:#c9f5dc;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.win .btn{background:#6fe3a0;color:#0b2416;border:0}
+@media(max-width:1280px){#lesson{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.side{position:fixed;inset:60px auto 0 0;width:min(300px,86vw);z-index:15;transform:translateX(-102%);transition:transform .2s;box-shadow:8px 0 30px rgba(0,0,0,.3)}.side.open{transform:none}.menu-btn{display:inline-flex}}
+@media(max-width:900px){#lesson{grid-template-columns:1fr;height:auto}.doc{overflow:visible}.work{border-left:0;min-height:92dvh}.edwrap{min-height:320px}}
+</style>
+<div id="lesson">
+  <aside class="side" id="side" aria-label="Temario">
+    <input id="q" type="search" placeholder="Buscar lección…" aria-label="Buscar lección">
+    <div id="list"></div>
+  </aside>
+  <article class="doc" id="doc"></article>
+  <section class="work" aria-label="Banco de trabajo">
+    <div class="tb">
+      <button class="btn" id="run" title="Ctrl+Enter">▶ Ejecutar</button>
+      <button class="btn pri" id="check" title="Ctrl+Shift+Enter">✓ Comprobar</button>
+      <button class="btn" id="sol">Solución</button>
+      <button class="btn" id="reset">Reiniciar</button>
+      <button class="btn" id="copy">Copiar</button>
+      <span class="stat" id="stat"></span>
+    </div>
+    <div class="edwrap"><textarea id="code" spellcheck="false" aria-label="Editor de código"></textarea></div>
+    <div class="out">
+      <div class="otabs" role="tablist">
+        <button role="tab" data-p="console" aria-selected="true">Consola</button>
+        <button role="tab" data-p="prev" aria-selected="false" id="tprev">Vista previa</button>
+        <button role="tab" data-p="tests" aria-selected="false">Pruebas <span id="tcount"></span></button>
+      </div>
+      <div class="pane on" id="p-console"><pre id="console"></pre></div>
+      <div class="pane" id="p-prev"><iframe id="preview" title="Vista previa"></iframe></div>
+      <div class="pane" id="p-tests"><div id="win"></div><ul id="tests"></ul></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTENIDO: JAVASCRIPT ================= -->
+<script type="text/plain" id="d-js">
+@@ js-01 | Principiante | Variables, tipos y plantillas de texto
+## theory
+<p>Una variable es un nombre que apunta a un valor. Usa <code>const</code> por defecto y <code>let</code> solo cuando el valor vaya a cambiar. Evita <code>var</code>: su alcance de función provoca errores difíciles de rastrear.</p>
+<ul><li>Tipos primitivos: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, <code>bigint</code> y <code>symbol</code>.</li><li><code>typeof valor</code> te dice el tipo.</li><li>Las plantillas usan comillas invertidas e interpolan con <code>${expresión}</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> nombres descriptivos en camelCase (<code>precioTotal</code>, no <code>pt</code>) y compara siempre con <code>===</code>, nunca con <code>==</code>.</p>
+## example
+const ciudad = "Bogotá";
+let visitas = 3;
+visitas = visitas + 1;
+
+console.log(typeof ciudad, typeof visitas);
+console.log(`Has visitado ${ciudad} ${visitas} veces`);
+console.log("5" == 5, "5" === 5); // true false
+## task
+<p>Declara la constante <code>LENGUAJE</code> con el valor <code>"JavaScript"</code>.</p>
+<p>Crea la función <code>saludo(nombre, edad)</code> que devuelva exactamente <code>"Hola Ana, tienes 20 años"</code> con los valores que reciba.</p>
+## start
+// Escribe tu código aquí
+
+function saludo(nombre, edad) {
+
+}
+
+console.log(saludo("Ana", 20));
+## solution
+const LENGUAJE = "JavaScript";
+
+function saludo(nombre, edad) {
+  return `Hola ${nombre}, tienes ${edad} años`;
+}
+
+console.log(saludo("Ana", 20));
+## hint
+Usa <code>return</code> con una plantilla: <code>`Hola ${nombre}, tienes ...`</code>.
+## tests
+LENGUAJE === "JavaScript" ::: Existe la constante LENGUAJE con "JavaScript"
+saludo("Ana", 20) === "Hola Ana, tienes 20 años" ::: saludo("Ana", 20) devuelve el texto exacto
+saludo("Luis", 35) === "Hola Luis, tienes 35 años" ::: Funciona con otros valores
+
+@@ js-02 | Principiante | Condicionales y cláusulas de guarda
+## theory
+<p><code>if</code>, <code>else if</code> y <code>else</code> deciden qué código se ejecuta. El operador ternario <code>cond ? a : b</code> sirve para elecciones cortas.</p>
+<ul><li>Valores <em>falsy</em>: <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Todo lo demás es <em>truthy</em>.</li><li>Operadores lógicos: <code>&amp;&amp;</code>, <code>||</code>, <code>!</code> y <code>??</code> (valor por defecto solo para null/undefined).</li></ul>
+<p class="pro"><b>Práctica profesional:</b> valida primero los casos inválidos y sal con <code>return</code> (cláusula de guarda). Así evitas pirámides de <code>if</code> anidados.</p>
+## example
+function puedeEntrar(edad, tieneEntrada) {
+  if (edad < 0) return "Edad inválida";      // guarda
+  if (!tieneEntrada) return "Compra tu entrada";
+  return edad >= 18 ? "Adelante" : "Necesitas un acompañante";
+}
+console.log(puedeEntrar(20, true));
+console.log(puedeEntrar(15, true));
+console.log(puedeEntrar(30, false));
+console.log(null ?? "valor por defecto");
+## task
+<p>Crea <code>clasificarNota(n)</code> para la escala colombiana de 0 a 5:</p>
+<ul><li>Si <code>n</code> no es número, o es menor que 0 o mayor que 5: <code>"Inválida"</code>.</li><li>Desde 4.5: <code>"Excelente"</code>. Desde 3.0: <code>"Aprobado"</code>. Si no: <code>"Reprobado"</code>.</li></ul>
+## start
+function clasificarNota(n) {
+  // 1. Cláusula de guarda para valores inválidos
+  // 2. Clasificación
+}
+
+console.log(clasificarNota(4.8));
+## solution
+function clasificarNota(n) {
+  if (typeof n !== "number" || Number.isNaN(n) || n < 0 || n > 5) return "Inválida";
+  if (n >= 4.5) return "Excelente";
+  if (n >= 3) return "Aprobado";
+  return "Reprobado";
+}
+
+console.log(clasificarNota(4.8));
+## hint
+Comprueba el tipo con <code>typeof n !== "number"</code> y ordena las condiciones de la nota más alta a la más baja.
+## tests
+clasificarNota(4.8) === "Excelente" ::: 4.8 es Excelente
+clasificarNota(4.5) === "Excelente" ::: 4.5 (límite) es Excelente
+clasificarNota(3) === "Aprobado" ::: 3.0 es Aprobado
+clasificarNota(2.9) === "Reprobado" ::: 2.9 es Reprobado
+clasificarNota(6) === "Inválida" && clasificarNota(-1) === "Inválida" ::: Fuera de rango es Inválida
+clasificarNota("4") === "Inválida" ::: Un texto es Inválida
+
+@@ js-03 | Principiante | Bucles: for, while y for...of
+## theory
+<p>Los bucles repiten trabajo. <code>for</code> clásico cuando necesitas el índice, <code>for...of</code> para recorrer elementos de un arreglo o texto, y <code>while</code> cuando no sabes cuántas vueltas habrá.</p>
+<ul><li><code>break</code> sale del bucle; <code>continue</code> salta a la siguiente vuelta.</li><li><code>%</code> (módulo) devuelve el residuo: <code>n % 3 === 0</code> significa "divisible por 3".</li></ul>
+<p class="pro"><b>Práctica profesional:</b> cada bucle debe tener una condición de salida clara. Un bucle infinito congela la aplicación; aquí el banco lo corta a los 5 segundos.</p>
+## example
+for (let i = 1; i <= 3; i++) console.log("Vuelta", i);
+
+for (const letra of "Hola") console.log(letra);
+
+let intentos = 0;
+while (intentos < 3) {
+  intentos++;
+}
+console.log("Intentos:", intentos);
+## task
+<p>Crea <code>sumarHasta(n)</code> que devuelva 1 + 2 + … + n (0 si n &lt; 1).</p>
+<p>Crea <code>fizzBuzz(n)</code> que devuelva un arreglo del 1 al n donde los múltiplos de 3 son <code>"Fizz"</code>, los de 5 son <code>"Buzz"</code>, los de ambos son <code>"FizzBuzz"</code> y el resto queda como número.</p>
+## start
+function sumarHasta(n) {
+
+}
+
+function fizzBuzz(n) {
+  const resultado = [];
+
+  return resultado;
+}
+
+console.log(sumarHasta(10));
+console.log(fizzBuzz(15));
+## solution
+function sumarHasta(n) {
+  let total = 0;
+  for (let i = 1; i <= n; i++) total += i;
+  return total;
+}
+
+function fizzBuzz(n) {
+  const resultado = [];
+  for (let i = 1; i <= n; i++) {
+    if (i % 15 === 0) resultado.push("FizzBuzz");
+    else if (i % 3 === 0) resultado.push("Fizz");
+    else if (i % 5 === 0) resultado.push("Buzz");
+    else resultado.push(i);
+  }
+  return resultado;
+}
+
+console.log(sumarHasta(10));
+console.log(fizzBuzz(15));
+## hint
+Para FizzBuzz revisa primero el caso de 15 (múltiplo de 3 y de 5); si no, nunca llegarás a él.
+## tests
+sumarHasta(10) === 55 ::: sumarHasta(10) es 55
+sumarHasta(0) === 0 ::: sumarHasta(0) es 0
+JSON.stringify(fizzBuzz(5)) === '[1,2,"Fizz",4,"Buzz"]' ::: fizzBuzz(5) es correcto
+fizzBuzz(15)[14] === "FizzBuzz" ::: El 15 es FizzBuzz
+fizzBuzz(30).length === 30 ::: Devuelve n elementos
+
+@@ js-04 | Principiante | Funciones, parámetros por defecto y funciones flecha
+## theory
+<p>Una función encapsula una tarea con un nombre. Recibe parámetros, devuelve un resultado con <code>return</code> y no debería depender de variables externas.</p>
+<ul><li>Parámetros por defecto: <code>function f(a, b = 10)</code>.</li><li>Funciones flecha: <code>const doble = n =&gt; n * 2;</code> (retorno implícito si no usas llaves).</li><li>Las funciones son valores: se pueden guardar, pasar y devolver.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> escribe funciones <em>puras</em> (mismo resultado para la misma entrada, sin efectos secundarios). Son fáciles de probar y de reutilizar.</p>
+## example
+const doble = n => n * 2;
+const sumar = (a, b = 0) => a + b;
+function aplicar(fn, valor) { return fn(valor); }
+
+console.log(doble(21));
+console.log(sumar(5));
+console.log(aplicar(doble, 8));
+## task
+<p>Crea <code>calcularTotal(precio, iva = 0.19)</code> que devuelva el precio con IVA redondeado al entero (<code>Math.round</code>).</p>
+<p>Crea la función flecha <code>aplicarDescuento(precio, porcentaje)</code> que devuelva el precio menos ese porcentaje.</p>
+## start
+function calcularTotal(precio, iva = 0.19) {
+
+}
+
+const aplicarDescuento = // completa la función flecha
+
+console.log(calcularTotal(1000));
+## solution
+function calcularTotal(precio, iva = 0.19) {
+  return Math.round(precio * (1 + iva));
+}
+
+const aplicarDescuento = (precio, porcentaje) => precio - (precio * porcentaje) / 100;
+
+console.log(calcularTotal(1000));
+console.log(aplicarDescuento(200, 10));
+## hint
+El total con IVA es <code>precio * (1 + iva)</code>. El descuento es <code>precio * porcentaje / 100</code>.
+## tests
+calcularTotal(1000) === 1190 ::: IVA por defecto del 19 %
+calcularTotal(1000, 0.05) === 1050 ::: Acepta otra tasa de IVA
+calcularTotal(999) === 1189 ::: Redondea al entero
+aplicarDescuento(200, 10) === 180 ::: Descuento del 10 %
+typeof aplicarDescuento === "function" ::: aplicarDescuento es una función
+
+@@ js-05 | Intermedio | Arreglos: map, filter y reduce
+## theory
+<p>Los métodos de arreglo reemplazan la mayoría de bucles con código más claro:</p>
+<ul><li><code>map</code> transforma cada elemento y devuelve un arreglo nuevo del mismo tamaño.</li><li><code>filter</code> se queda con los elementos que cumplen una condición.</li><li><code>reduce</code> acumula todo en un solo valor (sumas, conteos, objetos).</li><li><code>find</code>, <code>some</code>, <code>every</code> e <code>includes</code> responden preguntas puntuales.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> no mutes los datos originales. Devuelve copias con <code>map</code> y spread (<code>{...obj}</code>). Mutar estado compartido es una fuente clásica de errores.</p>
+## example
+const numeros = [4, 9, 16, 25];
+console.log(numeros.map(n => Math.sqrt(n)));
+console.log(numeros.filter(n => n > 10));
+console.log(numeros.reduce((acc, n) => acc + n, 0));
+console.log(numeros.find(n => n % 2 === 1));
+## task
+<p>Con el arreglo <code>carrito</code> ya definido:</p>
+<ul><li><code>totalCarrito(items)</code>: suma de <code>precio * cantidad</code> (0 si está vacío).</li><li><code>nombresBaratos(items, max)</code>: nombres de productos con precio ≤ max.</li><li><code>conIVA(items)</code>: arreglo nuevo donde cada producto tiene además <code>precioConIVA</code> (precio × 1.19 redondeado), sin modificar el original.</li></ul>
+## start
+const carrito = [
+  { nombre: "Teclado", precio: 120000, cantidad: 1 },
+  { nombre: "Mouse", precio: 45000, cantidad: 2 },
+  { nombre: "Cable USB", precio: 15000, cantidad: 3 },
+];
+
+function totalCarrito(items) {
+
+}
+
+function nombresBaratos(items, max) {
+
+}
+
+function conIVA(items) {
+
+}
+
+console.log(totalCarrito(carrito));
+## solution
+const carrito = [
+  { nombre: "Teclado", precio: 120000, cantidad: 1 },
+  { nombre: "Mouse", precio: 45000, cantidad: 2 },
+  { nombre: "Cable USB", precio: 15000, cantidad: 3 },
+];
+
+const totalCarrito = items => items.reduce((acc, p) => acc + p.precio * p.cantidad, 0);
+
+const nombresBaratos = (items, max) =>
+  items.filter(p => p.precio <= max).map(p => p.nombre);
+
+const conIVA = items =>
+  items.map(p => ({ ...p, precioConIVA: Math.round(p.precio * 1.19) }));
+
+console.log(totalCarrito(carrito));
+console.log(nombresBaratos(carrito, 50000));
+console.log(conIVA(carrito));
+## hint
+Encadena: <code>items.filter(...).map(p =&gt; p.nombre)</code>. Para no mutar: <code>map(p =&gt; ({ ...p, precioConIVA: ... }))</code>.
+## tests
+totalCarrito(carrito) === 255000 ::: El total del carrito es 255000
+totalCarrito([]) === 0 ::: Un carrito vacío suma 0
+JSON.stringify(nombresBaratos(carrito, 50000)) === '["Mouse","Cable USB"]' ::: nombresBaratos filtra y devuelve nombres
+conIVA(carrito)[0].precioConIVA === 142800 ::: conIVA calcula el precio con IVA
+(conIVA(carrito), carrito[0].precioConIVA === undefined) ::: conIVA no modifica el arreglo original
+
+@@ js-06 | Intermedio | Objetos, desestructuración y spread
+## theory
+<p>Los objetos agrupan datos relacionados con pares clave-valor. La desestructuración extrae propiedades en una línea y el spread copia o combina objetos.</p>
+<ul><li><code>const { nombre, rol = "lector" } = usuario;</code> extrae con valor por defecto.</li><li><code>{ ...a, ...b }</code> crea un objeto nuevo; las claves de <code>b</code> ganan.</li><li><code>Object.keys</code>, <code>Object.values</code> y <code>Object.entries</code> recorren objetos.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> recibe objetos de opciones en lugar de muchos parámetros sueltos. Es más legible y puedes agregar campos sin romper llamadas existentes.</p>
+## example
+const producto = { nombre: "Monitor", precio: 800000, stock: 4 };
+const { nombre, precio } = producto;
+console.log(nombre, precio);
+
+const actualizado = { ...producto, stock: 3 };
+console.log(producto.stock, actualizado.stock);
+console.log(Object.entries(producto));
+## task
+<p>Crea <code>crearUsuario({ nombre, email, rol })</code> que devuelva <code>{ nombre, email, rol, activo: true }</code>, con el email en minúsculas y <code>rol</code> por defecto <code>"lector"</code>.</p>
+<p>Crea <code>actualizar(usuario, cambios)</code> que devuelva un objeto <em>nuevo</em> con los cambios aplicados, sin tocar el original.</p>
+## start
+function crearUsuario(datos) {
+
+}
+
+function actualizar(usuario, cambios) {
+
+}
+
+console.log(crearUsuario({ nombre: "Ana", email: "ANA@MAIL.COM" }));
+## solution
+function crearUsuario({ nombre, email, rol = "lector" }) {
+  return { nombre, email: email.toLowerCase(), rol, activo: true };
+}
+
+function actualizar(usuario, cambios) {
+  return { ...usuario, ...cambios };
+}
+
+const ana = crearUsuario({ nombre: "Ana", email: "ANA@MAIL.COM" });
+console.log(ana, actualizar(ana, { rol: "admin" }));
+## hint
+Desestructura en los parámetros: <code>function crearUsuario({ nombre, email, rol = "lector" })</code>.
+## tests
+crearUsuario({ nombre: "Ana", email: "ANA@MAIL.COM" }).email === "ana@mail.com" ::: El email queda en minúsculas
+crearUsuario({ nombre: "Ana", email: "a@b.co" }).rol === "lector" ::: El rol por defecto es "lector"
+crearUsuario({ nombre: "Ana", email: "a@b.co", rol: "admin" }).rol === "admin" ::: Respeta un rol recibido
+crearUsuario({ nombre: "Ana", email: "a@b.co" }).activo === true ::: El usuario nace activo
+(() => { const u = crearUsuario({ nombre: "A", email: "a@b.co" }); const v = actualizar(u, { rol: "admin" }); return v.rol === "admin" && u.rol === "lector" && v !== u; })() ::: actualizar devuelve un objeto nuevo sin mutar el original
+
+@@ js-07 | Intermedio | El DOM y los eventos
+## theory
+<p>El DOM es el árbol de elementos de la página. Con JavaScript lo lees, lo modificas y reaccionas a lo que hace el usuario.</p>
+<ul><li>Seleccionar: <code>document.getElementById</code>, <code>querySelector</code>, <code>querySelectorAll</code>.</li><li>Modificar: <code>textContent</code>, <code>classList.add/remove/toggle</code>, <code>setAttribute</code>.</li><li>Reaccionar: <code>elemento.addEventListener("click", fn)</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> separa el <em>estado</em> (una variable) del <em>render</em> (una función que pinta el estado). Cada evento cambia el estado y llama a render. Es la idea detrás de React y Vue.</p>
+## html
+<div class="contador">
+  <button id="restar">−</button>
+  <span id="valor">0</span>
+  <button id="sumar">+</button>
+  <button id="reiniciar">Reiniciar</button>
+</div>
+<style>.contador{display:flex;gap:10px;align-items:center;font:20px system-ui;padding:20px}button{font:inherit;padding:8px 16px}#valor{min-width:2ch;text-align:center;font-weight:700}#valor.alto{color:#d81f14}</style>
+## example
+const boton = document.getElementById("sumar");
+boton.addEventListener("click", () => {
+  console.log("Hiciste clic en +");
+});
+document.getElementById("valor").textContent = "¡Listo!";
+## task
+<p>Haz funcionar el contador de la vista previa:</p>
+<ul><li><b>+</b> suma 1 y <b>−</b> resta 1, pero nunca baja de 0.</li><li><b>Reiniciar</b> lo deja en 0.</li><li>Cuando el valor sea 5 o más, <code>#valor</code> debe tener la clase <code>alto</code>; si no, quítala.</li></ul>
+## start
+const valor = document.getElementById("valor");
+let cuenta = 0;
+
+function render() {
+  // pinta "cuenta" en el span y maneja la clase "alto"
+}
+
+// conecta los botones con addEventListener
+## solution
+const valor = document.getElementById("valor");
+let cuenta = 0;
+
+function render() {
+  valor.textContent = cuenta;
+  valor.classList.toggle("alto", cuenta >= 5);
+}
+
+document.getElementById("sumar").addEventListener("click", () => { cuenta++; render(); });
+document.getElementById("restar").addEventListener("click", () => { cuenta = Math.max(0, cuenta - 1); render(); });
+document.getElementById("reiniciar").addEventListener("click", () => { cuenta = 0; render(); });
+
+render();
+## hint
+<code>classList.toggle("alto", condición)</code> agrega o quita la clase según la condición. Para no bajar de 0: <code>Math.max(0, cuenta - 1)</code>.
+## tests
+(d.getElementById("sumar").click(), d.getElementById("valor").textContent.trim() === "1") ::: El botón + suma 1
+(d.getElementById("restar").click(), d.getElementById("restar").click(), d.getElementById("valor").textContent.trim() === "0") ::: El contador no baja de 0
+([1,2,3,4,5].forEach(() => d.getElementById("sumar").click()), d.getElementById("valor").classList.contains("alto")) ::: Con 5 o más aparece la clase "alto"
+(d.getElementById("reiniciar").click(), d.getElementById("valor").textContent.trim() === "0" && !d.getElementById("valor").classList.contains("alto")) ::: Reiniciar vuelve a 0 y quita la clase
+
+@@ js-08 | Avanzado | Clases, encapsulamiento y POO
+## theory
+<p>Una clase es un molde para crear objetos con datos y comportamiento. Los campos que empiezan con <code>#</code> son privados de verdad: nadie fuera de la clase puede leerlos ni cambiarlos.</p>
+<ul><li><code>constructor</code> inicializa el objeto.</li><li><code>get saldo()</code> expone un valor de solo lectura.</li><li><code>extends</code> y <code>super</code> permiten la herencia.</li><li><code>throw new Error("mensaje")</code> detiene una operación inválida.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> un objeto debe proteger sus reglas (invariantes). Si el saldo nunca puede ser negativo, la propia clase lo impide; no confíes en que quien la use lo recuerde.</p>
+## example
+class Contador {
+  #valor = 0;
+  incrementar() { this.#valor++; return this; }
+  get valor() { return this.#valor; }
+}
+const c = new Contador().incrementar().incrementar();
+console.log(c.valor);
+console.log(c["#valor"]); // undefined: es privado
+## task
+<p>Crea la clase <code>CuentaBancaria</code>:</p>
+<ul><li><code>new CuentaBancaria(titular, saldoInicial = 0)</code> con saldo privado.</li><li><code>depositar(monto)</code> y <code>retirar(monto)</code>: si el monto es ≤ 0 lanza <code>Error("Monto inválido")</code>; si no hay fondos lanza <code>Error("Fondos insuficientes")</code>.</li><li><code>saldo</code> es un getter de solo lectura.</li><li><code>historial</code> guarda objetos <code>{ tipo: "deposito" | "retiro", monto }</code>.</li></ul>
+## start
+class CuentaBancaria {
+
+}
+
+const cuenta = new CuentaBancaria("Ana", 100);
+## solution
+class CuentaBancaria {
+  #saldo;
+  historial = [];
+
+  constructor(titular, saldoInicial = 0) {
+    this.titular = titular;
+    this.#saldo = saldoInicial;
+  }
+
+  #validar(monto) {
+    if (typeof monto !== "number" || monto <= 0) throw new Error("Monto inválido");
+  }
+
+  depositar(monto) {
+    this.#validar(monto);
+    this.#saldo += monto;
+    this.historial.push({ tipo: "deposito", monto });
+  }
+
+  retirar(monto) {
+    this.#validar(monto);
+    if (monto > this.#saldo) throw new Error("Fondos insuficientes");
+    this.#saldo -= monto;
+    this.historial.push({ tipo: "retiro", monto });
+  }
+
+  get saldo() { return this.#saldo; }
+}
+
+const cuenta = new CuentaBancaria("Ana", 100);
+cuenta.depositar(50);
+console.log(cuenta.saldo, cuenta.historial);
+## hint
+Declara <code>#saldo;</code> dentro de la clase y un <code>get saldo() { return this.#saldo; }</code>. Sin setter, nadie puede asignarlo desde fuera.
+## tests
+(() => { const c = new CuentaBancaria("Ana", 100); c.depositar(50); return c.saldo === 150; })() ::: depositar aumenta el saldo
+(() => { const c = new CuentaBancaria("Ana", 100); try { c.retirar(200); return false; } catch (e) { return e.message === "Fondos insuficientes" && c.saldo === 100; } })() ::: Retirar sin fondos lanza "Fondos insuficientes"
+(() => { const c = new CuentaBancaria("Ana"); try { c.depositar(-5); return false; } catch (e) { return e.message === "Monto inválido"; } })() ::: Rechaza montos negativos
+(() => { const c = new CuentaBancaria("Ana", 10); try { c.saldo = 999; } catch (e) {} return c.saldo === 10; })() ::: El saldo es de solo lectura
+(() => { const c = new CuentaBancaria("Ana", 100); c.depositar(10); c.retirar(20); return c.historial.length === 2 && c.historial[1].tipo === "retiro"; })() ::: El historial registra cada movimiento
+
+@@ js-09 | Avanzado | Asincronía: promesas y async/await
+## theory
+<p>Las operaciones lentas (red, archivos, bases de datos) devuelven una <code>Promise</code>: un valor que llegará más tarde. Con <code>async/await</code> escribes ese código como si fuera secuencial.</p>
+<ul><li><code>await promesa</code> espera el resultado dentro de una función <code>async</code>.</li><li><code>try/catch</code> captura los rechazos.</li><li><code>Promise.all([...])</code> ejecuta varias en paralelo y espera a todas.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> si las peticiones no dependen entre sí, lánzalas en paralelo con <code>Promise.all</code>. Tres peticiones de 100 ms tardan 100 ms, no 300 ms.</p>
+## example
+const esperar = (ms, valor) => new Promise(r => setTimeout(() => r(valor), ms));
+
+async function demo() {
+  console.log("Inicio");
+  const a = await esperar(100, "A");
+  const [b, c] = await Promise.all([esperar(100, "B"), esperar(100, "C")]);
+  console.log(a, b, c);
+}
+await demo();
+## task
+<p>Usa la función <code>buscarPedido(id)</code> que ya está escrita (tarda 100 ms y falla si el pedido no existe):</p>
+<ul><li><code>async function sumarPedidos(ids)</code>: busca todos <b>en paralelo</b> y devuelve la suma de sus <code>total</code>.</li><li><code>async function pedidoSeguro(id)</code>: devuelve el pedido, o <code>null</code> si falla.</li></ul>
+## start
+const BD = { 1: { id: 1, total: 50000 }, 2: { id: 2, total: 30000 }, 3: { id: 3, total: 20000 } };
+
+function buscarPedido(id) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      BD[id] ? resolve(BD[id]) : reject(new Error(`Pedido ${id} no existe`));
+    }, 100);
+  });
+}
+
+async function sumarPedidos(ids) {
+
+}
+
+async function pedidoSeguro(id) {
+
+}
+
+console.log(await sumarPedidos([1, 2, 3]));
+## solution
+const BD = { 1: { id: 1, total: 50000 }, 2: { id: 2, total: 30000 }, 3: { id: 3, total: 20000 } };
+
+function buscarPedido(id) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      BD[id] ? resolve(BD[id]) : reject(new Error(`Pedido ${id} no existe`));
+    }, 100);
+  });
+}
+
+async function sumarPedidos(ids) {
+  const pedidos = await Promise.all(ids.map(buscarPedido));
+  return pedidos.reduce((acc, p) => acc + p.total, 0);
+}
+
+async function pedidoSeguro(id) {
+  try {
+    return await buscarPedido(id);
+  } catch (error) {
+    console.warn(error.message);
+    return null;
+  }
+}
+
+console.log(await sumarPedidos([1, 2, 3]));
+console.log(await pedidoSeguro(99));
+## hint
+<code>await Promise.all(ids.map(buscarPedido))</code> te da un arreglo de pedidos. Para <code>pedidoSeguro</code> usa <code>return await</code> dentro de un <code>try</code>.
+## tests
+(await sumarPedidos([1, 2, 3])) === 100000 ::: sumarPedidos([1,2,3]) es 100000
+(await pedidoSeguro(2)).total === 30000 ::: pedidoSeguro devuelve el pedido existente
+(await pedidoSeguro(99)) === null ::: pedidoSeguro devuelve null si falla
+await (async () => { const t = Date.now(); await sumarPedidos([1, 2, 3]); return Date.now() - t < 250; })() ::: Las búsquedas se hacen en paralelo (menos de 250 ms)
+
+@@ js-10 | Avanzado | Errores personalizados y validación
+## theory
+<p>Un buen programa falla de forma controlada y con mensajes útiles. Puedes crear tus propios tipos de error extendiendo <code>Error</code>, y así el código que los captura sabe exactamente qué pasó.</p>
+<ul><li><code>class ValidationError extends Error</code> con propiedades propias (por ejemplo <code>campo</code>).</li><li><code>error instanceof ValidationError</code> distingue el tipo.</li><li>Las expresiones regulares validan formatos: <code>/^\S+@\S+\.\S+$/.test(email)</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> nunca dejes un <code>catch</code> vacío. Registra el error o devuelve un resultado explícito como <code>{ ok: false, error }</code>.</p>
+## example
+function parsear(numeroTexto) {
+  const n = Number(numeroTexto);
+  if (Number.isNaN(n)) throw new TypeError(`"${numeroTexto}" no es un número`);
+  return n;
+}
+try {
+  parsear("abc");
+} catch (e) {
+  console.log(e.name, "→", e.message);
+}
+## task
+<ul><li><code>validarEmail(email)</code>: <code>true</code> si tiene forma <code>algo@dominio.ext</code>, sin espacios.</li><li><code>parsearJSON(texto)</code>: devuelve <code>{ ok: true, datos }</code> o <code>{ ok: false, error: mensaje }</code>.</li><li>Clase <code>ValidationError</code> que extiende <code>Error</code>, con <code>name = "ValidationError"</code> y propiedad <code>campo</code>.</li><li><code>validarRegistro({ email, password })</code>: lanza <code>ValidationError</code> con <code>campo</code> <code>"email"</code> o <code>"password"</code> (mínimo 8 caracteres); si todo está bien devuelve <code>true</code>.</li></ul>
+## start
+function validarEmail(email) {
+
+}
+
+function parsearJSON(texto) {
+
+}
+
+class ValidationError extends Error {
+
+}
+
+function validarRegistro({ email, password }) {
+
+}
+## solution
+function validarEmail(email) {
+  return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function parsearJSON(texto) {
+  try {
+    return { ok: true, datos: JSON.parse(texto) };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+}
+
+class ValidationError extends Error {
+  constructor(campo, mensaje) {
+    super(mensaje);
+    this.name = "ValidationError";
+    this.campo = campo;
+  }
+}
+
+function validarRegistro({ email, password }) {
+  if (!validarEmail(email)) throw new ValidationError("email", "Email inválido");
+  if (typeof password !== "string" || password.length < 8)
+    throw new ValidationError("password", "Mínimo 8 caracteres");
+  return true;
+}
+
+console.log(parsearJSON('{"a":1}'), parsearJSON("{malo"));
+## hint
+En el constructor de <code>ValidationError</code> llama primero a <code>super(mensaje)</code> y luego asigna <code>this.name</code> y <code>this.campo</code>.
+## tests
+validarEmail("ana@mail.com") && !validarEmail("ana@mail") && !validarEmail("ana @mail.com") ::: validarEmail acepta válidos y rechaza inválidos
+parsearJSON('{"a":1}').ok === true && parsearJSON('{"a":1}').datos.a === 1 ::: parsearJSON con texto válido
+parsearJSON("{malo").ok === false && typeof parsearJSON("{malo").error === "string" ::: parsearJSON con texto inválido no lanza error
+new ValidationError("email", "x") instanceof Error && new ValidationError("email", "x").name === "ValidationError" ::: ValidationError extiende Error
+(() => { try { validarRegistro({ email: "malo", password: "12345678" }); return false; } catch (e) { return e instanceof ValidationError && e.campo === "email"; } })() ::: Detecta email inválido
+(() => { try { validarRegistro({ email: "a@b.co", password: "123" }); return false; } catch (e) { return e.campo === "password"; } })() ::: Detecta contraseña corta
+validarRegistro({ email: "a@b.co", password: "segura123" }) === true ::: Un registro válido devuelve true
+
+@@ js-11 | Profesional | Funciones de orden superior: debounce y memoize
+## theory
+<p>Una función de orden superior recibe o devuelve otras funciones. Con <em>closures</em> (funciones que recuerdan las variables de donde nacieron) construyes utilidades que se usan en todo proyecto real.</p>
+<ul><li><b>debounce</b>: espera a que el usuario deje de escribir antes de buscar. Evita cientos de peticiones.</li><li><b>memoize</b>: guarda resultados ya calculados en una caché (un <code>Map</code>).</li></ul>
+<p class="pro"><b>Práctica profesional:</b> estas utilidades vienen en librerías como Lodash, pero en entrevistas técnicas piden implementarlas a mano. Entender closures es imprescindible.</p>
+## example
+function crearContador() {
+  let n = 0;               // esta variable vive en el closure
+  return () => ++n;
+}
+const siguiente = crearContador();
+console.log(siguiente(), siguiente(), siguiente());
+## task
+<ul><li><code>debounce(fn, ms)</code>: devuelve una función que, al llamarse varias veces seguidas, solo ejecuta <code>fn</code> una vez, <code>ms</code> milisegundos después de la última llamada y con los últimos argumentos.</li><li><code>memoize(fn)</code>: devuelve una función que cachea resultados según sus argumentos (usa <code>JSON.stringify(args)</code> como clave).</li></ul>
+## start
+function debounce(fn, ms) {
+
+}
+
+function memoize(fn) {
+
+}
+## solution
+function debounce(fn, ms) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
+function memoize(fn) {
+  const cache = new Map();
+  return (...args) => {
+    const clave = JSON.stringify(args);
+    if (!cache.has(clave)) cache.set(clave, fn(...args));
+    return cache.get(clave);
+  };
+}
+
+const lento = memoize(n => { console.log("calculando", n); return n * n; });
+console.log(lento(9), lento(9));
+## hint
+En debounce guarda el id de <code>setTimeout</code> en una variable del closure y cancélalo con <code>clearTimeout</code> en cada llamada.
+## tests
+await (async () => { let c = 0; const f = debounce(() => c++, 50); f(); f(); f(); await new Promise(r => setTimeout(r, 120)); return c === 1; })() ::: debounce ejecuta una sola vez
+await (async () => { let v; const f = debounce(x => v = x, 30); f(1); f(2); await new Promise(r => setTimeout(r, 80)); return v === 2; })() ::: debounce usa los últimos argumentos
+(() => { let c = 0; const sq = memoize(x => { c++; return x * x; }); sq(4); sq(4); sq(5); return sq(4) === 16 && c === 2; })() ::: memoize no recalcula resultados ya vistos
+(() => { const s = memoize((a, b) => a + b); return s(1, 2) === 3 && s(2, 1) === 3; })() ::: memoize funciona con varios argumentos
+
+@@ js-12 | Profesional | Proyecto: gestor de tareas
+## theory
+<p>Proyecto integrador: una clase con reglas de negocio, validación, ordenamiento y estadísticas. Es la capa de "dominio" que luego conectarías a una interfaz o a una API.</p>
+<ul><li>Identificadores autoincrementales.</li><li>Validación con errores claros.</li><li>Métodos que devuelven copias, no el estado interno.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> la lógica de negocio no debe saber nada del DOM. Así la pruebas sola y la reutilizas en web, móvil o servidor.</p>
+## example
+const prioridad = { alta: 0, media: 1, baja: 2 };
+const lista = [{ t: "b", p: "baja" }, { t: "a", p: "alta" }];
+console.log([...lista].sort((x, y) => prioridad[x.p] - prioridad[y.p]));
+## task
+<p>Crea la clase <code>GestorTareas</code>:</p>
+<ul><li><code>agregar(titulo, prioridad = "media")</code>: crea y devuelve <code>{ id, titulo, prioridad, completada: false }</code> con id 1, 2, 3…; el título se recorta con <code>trim</code> y si queda vacío lanza <code>Error("Título requerido")</code>.</li><li><code>completar(id)</code> y <code>eliminar(id)</code>.</li><li><code>pendientes()</code>: tareas no completadas.</li><li><code>porPrioridad()</code>: copia ordenada alta → media → baja.</li><li><code>estadisticas()</code>: <code>{ total, completadas, porcentaje }</code> con porcentaje entero (0 si no hay tareas).</li></ul>
+## start
+class GestorTareas {
+
+}
+
+const g = new GestorTareas();
+## solution
+const ORDEN = { alta: 0, media: 1, baja: 2 };
+
+class GestorTareas {
+  #tareas = [];
+  #siguienteId = 1;
+
+  agregar(titulo, prioridad = "media") {
+    const limpio = String(titulo ?? "").trim();
+    if (!limpio) throw new Error("Título requerido");
+    const tarea = { id: this.#siguienteId++, titulo: limpio, prioridad, completada: false };
+    this.#tareas.push(tarea);
+    return { ...tarea };
+  }
+
+  #buscar(id) {
+    const t = this.#tareas.find(t => t.id === id);
+    if (!t) throw new Error(`Tarea ${id} no existe`);
+    return t;
+  }
+
+  completar(id) { this.#buscar(id).completada = true; }
+
+  eliminar(id) {
+    this.#buscar(id);
+    this.#tareas = this.#tareas.filter(t => t.id !== id);
+  }
+
+  pendientes() { return this.#tareas.filter(t => !t.completada).map(t => ({ ...t })); }
+
+  porPrioridad() {
+    return [...this.#tareas].sort((a, b) => ORDEN[a.prioridad] - ORDEN[b.prioridad]).map(t => ({ ...t }));
+  }
+
+  estadisticas() {
+    const total = this.#tareas.length;
+    const completadas = this.#tareas.filter(t => t.completada).length;
+    return { total, completadas, porcentaje: total ? Math.round((completadas / total) * 100) : 0 };
+  }
+}
+
+const g = new GestorTareas();
+g.agregar("Estudiar JS", "alta");
+g.agregar("Lavar loza", "baja");
+g.completar(1);
+console.log(g.estadisticas(), g.porPrioridad());
+## hint
+Usa un objeto <code>{ alta: 0, media: 1, baja: 2 }</code> para ordenar con <code>sort((a, b) =&gt; orden[a.prioridad] - orden[b.prioridad])</code>.
+## tests
+(() => { const g = new GestorTareas(); const a = g.agregar("  A  "); const b = g.agregar("B"); return a.id === 1 && b.id === 2 && a.titulo === "A" && a.prioridad === "media" && a.completada === false; })() ::: agregar asigna ids, recorta y usa valores por defecto
+(() => { const g = new GestorTareas(); try { g.agregar("   "); return false; } catch (e) { return e.message === "Título requerido"; } })() ::: Rechaza títulos vacíos
+(() => { const g = new GestorTareas(); g.agregar("A"); g.agregar("B"); g.completar(1); return g.pendientes().length === 1 && g.pendientes()[0].titulo === "B"; })() ::: completar y pendientes funcionan
+(() => { const g = new GestorTareas(); g.agregar("A"); g.agregar("B"); g.eliminar(1); return g.estadisticas().total === 1; })() ::: eliminar quita la tarea
+(() => { const g = new GestorTareas(); g.agregar("x", "baja"); g.agregar("y", "alta"); g.agregar("z"); return g.porPrioridad().map(t => t.prioridad).join() === "alta,media,baja"; })() ::: porPrioridad ordena alta → media → baja
+(() => { const g = new GestorTareas(); if (g.estadisticas().porcentaje !== 0) return false; g.agregar("a"); g.agregar("b"); g.agregar("c"); g.completar(2); const s = g.estadisticas(); return s.total === 3 && s.completadas === 1 && s.porcentaje === 33; })() ::: estadisticas calcula total, completadas y porcentaje
+</script>
+
+<!-- ================= CONTENIDO: PYTHON ================= -->
+<script type="text/plain" id="d-py">
+@@ py-01 | Principiante | Variables, tipos y f-strings
+## theory
+<p>En Python no declaras el tipo: la variable toma el tipo del valor que le asignas. Los nombres van en <code>snake_case</code> y las constantes en MAYÚSCULAS por convención.</p>
+<ul><li>Tipos básicos: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>None</code>.</li><li><code>type(valor)</code> muestra el tipo.</li><li>Las f-strings interpolan: <code>f"Hola {nombre}"</code>.</li><li>La indentación (4 espacios) define los bloques. No es opcional.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> sigue la guía de estilo PEP 8. Herramientas como <code>ruff</code> o <code>black</code> la aplican automáticamente en los equipos.</p>
+## example
+ciudad = "Medellín"
+visitas = 3
+precio = 19.5
+activo = True
+
+print(type(ciudad), type(visitas), type(precio), type(activo))
+print(f"Has visitado {ciudad} {visitas} veces")
+print(f"Precio con 2 decimales: {precio:.2f}")
+## task
+<p>Crea la constante <code>LENGUAJE = "Python"</code> y la función <code>saludo(nombre, edad)</code> que devuelva <code>"Hola Ana, tienes 20 años"</code> con los valores recibidos.</p>
+## start
+# Escribe tu código aquí
+
+def saludo(nombre, edad):
+    pass
+
+
+print(saludo("Ana", 20))
+## solution
+LENGUAJE = "Python"
+
+
+def saludo(nombre, edad):
+    return f"Hola {nombre}, tienes {edad} años"
+
+
+print(saludo("Ana", 20))
+## hint
+Reemplaza <code>pass</code> por <code>return f"Hola {nombre}, tienes {edad} años"</code>.
+## tests
+LENGUAJE == "Python" ::: Existe la constante LENGUAJE
+saludo("Ana", 20) == "Hola Ana, tienes 20 años" ::: saludo("Ana", 20) devuelve el texto exacto
+saludo("Luis", 35) == "Hola Luis, tienes 35 años" ::: Funciona con otros valores
+
+@@ py-02 | Principiante | Condicionales
+## theory
+<p><code>if</code>, <code>elif</code> y <code>else</code> deciden qué bloque se ejecuta. Python permite comparaciones encadenadas como <code>0 &lt;= n &lt;= 5</code>.</p>
+<ul><li>Operadores lógicos en palabras: <code>and</code>, <code>or</code>, <code>not</code>.</li><li><code>isinstance(n, (int, float))</code> comprueba tipos.</li><li>Expresión condicional: <code>"par" if n % 2 == 0 else "impar"</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> retorna temprano en los casos inválidos para que el camino principal quede limpio y sin anidar.</p>
+## example
+def tipo_numero(n):
+    if not isinstance(n, int):
+        return "No es entero"
+    return "par" if n % 2 == 0 else "impar"
+
+print(tipo_numero(4), tipo_numero(7), tipo_numero(2.5))
+print(0 <= 3.5 <= 5)
+## task
+<p>Crea <code>clasificar_nota(n)</code> (escala 0 a 5): <code>"Inválida"</code> si no es número o está fuera de rango; <code>"Excelente"</code> desde 4.5; <code>"Aprobado"</code> desde 3.0; si no, <code>"Reprobado"</code>.</p>
+## start
+def clasificar_nota(n):
+    pass
+
+
+print(clasificar_nota(4.8))
+## solution
+def clasificar_nota(n):
+    if isinstance(n, bool) or not isinstance(n, (int, float)) or not 0 <= n <= 5:
+        return "Inválida"
+    if n >= 4.5:
+        return "Excelente"
+    if n >= 3:
+        return "Aprobado"
+    return "Reprobado"
+
+
+print(clasificar_nota(4.8))
+## hint
+Primero la guarda: <code>if not isinstance(n, (int, float)) or not 0 &lt;= n &lt;= 5: return "Inválida"</code>.
+## tests
+clasificar_nota(4.8) == "Excelente" ::: 4.8 es Excelente
+clasificar_nota(4.5) == "Excelente" ::: 4.5 (límite) es Excelente
+clasificar_nota(3) == "Aprobado" ::: 3 es Aprobado
+clasificar_nota(2.9) == "Reprobado" ::: 2.9 es Reprobado
+clasificar_nota(6) == "Inválida" and clasificar_nota(-1) == "Inválida" ::: Fuera de rango es Inválida
+clasificar_nota("4") == "Inválida" ::: Un texto es Inválida
+
+@@ py-03 | Principiante | Bucles for, while y range
+## theory
+<p><code>for</code> recorre cualquier secuencia (listas, textos, rangos). <code>range(inicio, fin, paso)</code> genera números sin incluir <code>fin</code>.</p>
+<ul><li><code>range(1, 11)</code> va del 1 al 10.</li><li><code>enumerate(lista)</code> te da índice y valor a la vez.</li><li><code>while</code> repite mientras la condición sea verdadera.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> si solo necesitas una suma, <code>sum(...)</code> con un generador es más claro y rápido que un bucle manual.</p>
+## example
+for i in range(1, 4):
+    print("Vuelta", i)
+
+for indice, fruta in enumerate(["mango", "lulo"], start=1):
+    print(indice, fruta)
+
+print(sum(range(1, 101)))
+## task
+<p>Crea <code>suma_pares(n)</code> que devuelva la suma de los pares entre 1 y n (incluido).</p>
+<p>Crea <code>tabla(n)</code> que devuelva una lista de 10 textos con el formato <code>"7 x 1 = 7"</code> … <code>"7 x 10 = 70"</code>.</p>
+## start
+def suma_pares(n):
+    pass
+
+
+def tabla(n):
+    pass
+
+
+print(suma_pares(10))
+print(tabla(7))
+## solution
+def suma_pares(n):
+    return sum(i for i in range(2, n + 1, 2))
+
+
+def tabla(n):
+    return [f"{n} x {i} = {n * i}" for i in range(1, 11)]
+
+
+print(suma_pares(10))
+for fila in tabla(7):
+    print(fila)
+## hint
+<code>range(2, n + 1, 2)</code> recorre solo los pares.
+## tests
+suma_pares(10) == 30 ::: suma_pares(10) es 30
+suma_pares(1) == 0 ::: suma_pares(1) es 0
+len(tabla(7)) == 10 ::: tabla devuelve 10 filas
+tabla(7)[2] == "7 x 3 = 21" and tabla(7)[9] == "7 x 10 = 70" ::: El formato es exacto
+
+@@ py-04 | Principiante | Textos y listas
+## theory
+<p>Los textos (<code>str</code>) y las listas comparten operaciones de secuencia: índices, <code>len</code>, <code>in</code> y rebanadas (<em>slicing</em>).</p>
+<ul><li><code>texto[::-1]</code> invierte; <code>texto.lower()</code>, <code>.split()</code>, <code>" ".join(lista)</code>.</li><li>Las listas son mutables: <code>append</code>, <code>pop</code>, <code>sort</code>; los textos no.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> normaliza la entrada (minúsculas, sin espacios extra) antes de comparar. Muchos errores de producción son "Bogotá" contra "bogota ".</p>
+## example
+frase = "  Hola Mundo Python  "
+print(frase.strip().lower())
+print(frase.split())
+print("-".join(["a", "b", "c"]))
+print("Python"[::-1], "Python"[0:3])
+## task
+<ul><li><code>contar_vocales(texto)</code>: cuenta vocales sin importar mayúsculas, incluidas las tildadas (<code>áéíóú</code>).</li><li><code>invertir_palabras(frase)</code>: <code>"hola mundo"</code> → <code>"mundo hola"</code>.</li><li><code>es_palindromo(texto)</code>: ignora espacios y mayúsculas (<code>"Anita lava la tina"</code> → <code>True</code>).</li></ul>
+## start
+def contar_vocales(texto):
+    pass
+
+
+def invertir_palabras(frase):
+    pass
+
+
+def es_palindromo(texto):
+    pass
+## solution
+VOCALES = set("aeiouáéíóú")
+
+
+def contar_vocales(texto):
+    return sum(1 for letra in texto.lower() if letra in VOCALES)
+
+
+def invertir_palabras(frase):
+    return " ".join(frase.split()[::-1])
+
+
+def es_palindromo(texto):
+    limpio = texto.replace(" ", "").lower()
+    return limpio == limpio[::-1]
+
+
+print(contar_vocales("Programación"), invertir_palabras("hola mundo"), es_palindromo("Anita lava la tina"))
+## hint
+Para palíndromos: limpia con <code>.replace(" ", "").lower()</code> y compáralo con su versión <code>[::-1]</code>.
+## tests
+contar_vocales("Programación") == 5 ::: Cuenta vocales con tilde
+contar_vocales("AEIOU") == 5 ::: No importa si son mayúsculas
+invertir_palabras("hola mundo cruel") == "cruel mundo hola" ::: Invierte el orden de las palabras
+es_palindromo("Anita lava la tina") and not es_palindromo("Python") ::: Detecta palíndromos
+
+@@ py-05 | Intermedio | Diccionarios y conteos
+## theory
+<p>Un <code>dict</code> asocia claves con valores y busca en tiempo casi constante. Es la estructura más usada en Python profesional (JSON, configuración, caché, agrupaciones).</p>
+<ul><li><code>d.get(clave, defecto)</code> evita errores con claves ausentes.</li><li><code>d.items()</code> recorre pares clave-valor.</li><li><code>sorted(iterable, key=..., reverse=True)</code> ordena con criterio propio.</li><li><code>collections.Counter</code> cuenta elementos en una línea.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> conoce la librería estándar. <code>Counter</code>, <code>defaultdict</code> y <code>itertools</code> te ahorran código y errores.</p>
+## example
+precios = {"café": 3500, "pan": 800}
+precios["leche"] = 4200
+print(precios.get("té", "no hay"))
+for producto, valor in precios.items():
+    print(producto, valor)
+print(sorted(precios.items(), key=lambda par: par[1], reverse=True))
+## task
+<ul><li><code>frecuencia(texto)</code>: diccionario con cuántas veces aparece cada palabra (en minúsculas).</li><li><code>top_n(texto, n)</code>: lista de tuplas <code>(palabra, veces)</code> con las n más frecuentes, de mayor a menor; los empates se ordenan alfabéticamente.</li></ul>
+## start
+def frecuencia(texto):
+    pass
+
+
+def top_n(texto, n):
+    pass
+
+
+print(frecuencia("el sol y el mar"))
+## solution
+def frecuencia(texto):
+    conteo = {}
+    for palabra in texto.lower().split():
+        conteo[palabra] = conteo.get(palabra, 0) + 1
+    return conteo
+
+
+def top_n(texto, n):
+    pares = frecuencia(texto).items()
+    return sorted(pares, key=lambda par: (-par[1], par[0]))[:n]
+
+
+print(frecuencia("el sol y el mar"))
+print(top_n("sol luna sol mar luna sol", 2))
+## hint
+Para ordenar por veces descendente y palabra ascendente usa la clave <code>lambda p: (-p[1], p[0])</code>.
+## tests
+frecuencia("a b a") == {"a": 2, "b": 1} ::: Cuenta palabras
+frecuencia("Hola hola") == {"hola": 2} ::: No distingue mayúsculas
+top_n("sol luna sol mar luna sol", 2) == [("sol", 3), ("luna", 2)] ::: top_n devuelve las más frecuentes
+top_n("b a c", 2) == [("a", 1), ("b", 1)] ::: Los empates van en orden alfabético
+
+@@ py-06 | Intermedio | Comprensiones y funciones de primera clase
+## theory
+<p>Las comprensiones crean listas, diccionarios y conjuntos en una línea legible: <code>[expresión for x in datos if condición]</code>.</p>
+<ul><li>Lista: <code>[n * n for n in nums]</code>.</li><li>Diccionario: <code>{k: v for k, v in pares}</code>.</li><li><code>lambda</code> crea funciones pequeñas; <code>*args</code> y <code>**kwargs</code> reciben argumentos variables.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> si una comprensión no cabe en una línea clara, conviértela en un bucle. La legibilidad cuenta más que la brevedad.</p>
+## example
+nums = [1, 2, 3, 4, 5, 6]
+print([n * 10 for n in nums if n % 2 == 0])
+print({n: n ** 2 for n in nums[:3]})
+
+def resumen(*args, **kwargs):
+    return f"{len(args)} posicionales, claves: {list(kwargs)}"
+print(resumen(1, 2, color="rojo"))
+## task
+<ul><li><code>cuadrados_pares(nums)</code>: cuadrados de los números pares, en orden.</li><li><code>invertir_diccionario(d)</code>: intercambia claves y valores.</li><li><code>aplanar(matriz)</code>: <code>[[1, 2], [3]]</code> → <code>[1, 2, 3]</code>.</li></ul>
+Usa comprensiones en las tres.
+## start
+def cuadrados_pares(nums):
+    pass
+
+
+def invertir_diccionario(d):
+    pass
+
+
+def aplanar(matriz):
+    pass
+## solution
+def cuadrados_pares(nums):
+    return [n * n for n in nums if n % 2 == 0]
+
+
+def invertir_diccionario(d):
+    return {valor: clave for clave, valor in d.items()}
+
+
+def aplanar(matriz):
+    return [x for fila in matriz for x in fila]
+
+
+print(cuadrados_pares(range(10)), aplanar([[1, 2], [3]]))
+## hint
+Para aplanar, los dos <code>for</code> van en el mismo orden que si fueran bucles anidados: <code>[x for fila in matriz for x in fila]</code>.
+## tests
+cuadrados_pares([1, 2, 3, 4]) == [4, 16] ::: cuadrados_pares es correcto
+cuadrados_pares([]) == [] ::: Funciona con lista vacía
+invertir_diccionario({"a": 1, "b": 2}) == {1: "a", 2: "b"} ::: invertir_diccionario intercambia
+aplanar([[1, 2], [3], []]) == [1, 2, 3] ::: aplanar une las filas
+
+@@ py-07 | Intermedio | Excepciones propias
+## theory
+<p>Las excepciones señalan situaciones anormales. Con <code>try/except/else/finally</code> decides cómo recuperarte, y con <code>raise</code> lanzas las tuyas.</p>
+<ul><li>Captura excepciones concretas (<code>ValueError</code>, <code>ZeroDivisionError</code>), nunca un <code>except:</code> vacío.</li><li>Crea las tuyas heredando de <code>Exception</code>.</li><li><code>raise NuevoError(...) from e</code> conserva la causa original.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> las excepciones propias expresan el dominio: <code>SaldoInsuficienteError</code> dice mucho más que un <code>ValueError</code> genérico.</p>
+## example
+def convertir(texto):
+    try:
+        return int(texto)
+    except ValueError:
+        print(f"'{texto}' no es un entero")
+        return None
+    finally:
+        print("conversión intentada")
+
+print(convertir("42"), convertir("cuarenta"))
+## task
+<ul><li><code>dividir_seguro(a, b)</code>: devuelve <code>a / b</code>, o <code>None</code> si <code>b</code> es 0.</li><li>Clase <code>EdadInvalidaError(Exception)</code>.</li><li><code>validar_edad(valor)</code>: convierte a <code>int</code> (acepta textos como <code>"25"</code>) y la devuelve; lanza <code>EdadInvalidaError</code> si no es convertible o está fuera de 0 a 120.</li></ul>
+## start
+def dividir_seguro(a, b):
+    pass
+
+
+class EdadInvalidaError(Exception):
+    pass
+
+
+def validar_edad(valor):
+    pass
+## solution
+def dividir_seguro(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None
+
+
+class EdadInvalidaError(Exception):
+    pass
+
+
+def validar_edad(valor):
+    try:
+        edad = int(valor)
+    except (TypeError, ValueError) as e:
+        raise EdadInvalidaError(f"'{valor}' no es una edad") from e
+    if not 0 <= edad <= 120:
+        raise EdadInvalidaError(f"{edad} está fuera de rango")
+    return edad
+
+
+print(validar_edad("25"), dividir_seguro(1, 0))
+## hint
+Envuelve <code>int(valor)</code> en <code>try</code>, captura <code>ValueError</code> y <code>TypeError</code>, y relanza con <code>raise EdadInvalidaError(...) from e</code>.
+## tests
+dividir_seguro(10, 4) == 2.5 ::: Divide normalmente
+dividir_seguro(1, 0) is None ::: Devuelve None al dividir por cero
+issubclass(EdadInvalidaError, Exception) ::: EdadInvalidaError hereda de Exception
+validar_edad("25") == 25 and validar_edad(40) == 40 ::: validar_edad convierte y devuelve
+_lanza(lambda: validar_edad("abc"), EdadInvalidaError) ::: Rechaza textos no numéricos
+_lanza(lambda: validar_edad(150), EdadInvalidaError) and _lanza(lambda: validar_edad(-1), EdadInvalidaError) ::: Rechaza edades fuera de rango
+
+@@ py-08 | Avanzado | Programación orientada a objetos
+## theory
+<p>Las clases agrupan datos y comportamiento. En Python, <code>__init__</code> inicializa, <code>self</code> es la instancia y los métodos especiales (<code>__str__</code>, <code>__len__</code>, <code>__eq__</code>) integran tus objetos con el lenguaje.</p>
+<ul><li><code>@property</code> crea atributos calculados de solo lectura.</li><li>Un guion bajo (<code>_stock</code>) indica "uso interno".</li><li>Composición: un <code>Inventario</code> <em>tiene</em> productos.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> valida en el constructor. Un objeto que no puede existir en un estado inválido elimina toda una clase de errores.</p>
+## example
+class Punto:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    @property
+    def distancia_origen(self):
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+
+    def __str__(self):
+        return f"Punto({self.x}, {self.y})"
+
+p = Punto(3, 4)
+print(p, p.distancia_origen)
+## task
+<ul><li><code>Producto(nombre, precio, stock)</code>: lanza <code>ValueError</code> si precio o stock son negativos; <code>valor</code> es una propiedad = precio × stock; <code>str(p)</code> → <code>"Teclado ($120000)"</code>.</li><li><code>Inventario()</code> con <code>agregar(producto)</code>, <code>buscar(nombre)</code> (sin importar mayúsculas, <code>None</code> si no existe), <code>valor_total()</code> y <code>bajo_stock(limite=5)</code> que devuelve los nombres con stock menor al límite.</li></ul>
+## start
+class Producto:
+    pass
+
+
+class Inventario:
+    pass
+## solution
+class Producto:
+    def __init__(self, nombre, precio, stock):
+        if precio < 0 or stock < 0:
+            raise ValueError("Precio y stock no pueden ser negativos")
+        self.nombre = nombre
+        self.precio = precio
+        self.stock = stock
+
+    @property
+    def valor(self):
+        return self.precio * self.stock
+
+    def __str__(self):
+        return f"{self.nombre} (${self.precio})"
+
+
+class Inventario:
+    def __init__(self):
+        self._productos = []
+
+    def agregar(self, producto):
+        self._productos.append(producto)
+
+    def buscar(self, nombre):
+        return next((p for p in self._productos if p.nombre.lower() == nombre.lower()), None)
+
+    def valor_total(self):
+        return sum(p.valor for p in self._productos)
+
+    def bajo_stock(self, limite=5):
+        return [p.nombre for p in self._productos if p.stock < limite]
+
+
+inv = Inventario()
+inv.agregar(Producto("Teclado", 120000, 3))
+inv.agregar(Producto("Mouse", 45000, 10))
+print(inv.valor_total(), inv.bajo_stock(), inv.buscar("mouse"))
+## hint
+<code>next((p for p in lista if condición), None)</code> devuelve el primero que cumpla, o <code>None</code>.
+## tests
+Producto("Teclado", 120000, 3).valor == 360000 ::: valor es precio × stock
+str(Producto("Teclado", 120000, 3)) == "Teclado ($120000)" ::: __str__ tiene el formato pedido
+_lanza(lambda: Producto("x", -1, 1), ValueError) ::: Rechaza precios negativos
+(lambda i: (i.agregar(Producto("Mouse", 45000, 10)), i.buscar("MOUSE").nombre == "Mouse" and i.buscar("nada") is None)[1])(Inventario()) ::: buscar ignora mayúsculas y devuelve None si no existe
+(lambda i: (i.agregar(Producto("A", 10, 2)), i.agregar(Producto("B", 5, 10)), i.valor_total() == 70)[2])(Inventario()) ::: valor_total suma todo el inventario
+(lambda i: (i.agregar(Producto("A", 10, 2)), i.agregar(Producto("B", 5, 10)), i.bajo_stock() == ["A"])[2])(Inventario()) ::: bajo_stock lista los productos escasos
+
+@@ py-09 | Avanzado | Decoradores y generadores
+## theory
+<p>Un <b>decorador</b> envuelve una función para añadirle comportamiento (registro, caché, permisos, medición de tiempo) sin tocar su código. Un <b>generador</b> usa <code>yield</code> para producir valores uno a uno, sin cargar todo en memoria.</p>
+<ul><li><code>@functools.wraps(fn)</code> conserva el nombre y la documentación de la función original.</li><li>Los generadores se recorren con <code>for</code> o <code>next()</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> Flask, FastAPI y Django usan decoradores para rutas y permisos. Los generadores procesan archivos de gigabytes línea por línea.</p>
+## example
+import functools, time
+
+def cronometrar(fn):
+    @functools.wraps(fn)
+    def envoltura(*args, **kwargs):
+        inicio = time.perf_counter()
+        resultado = fn(*args, **kwargs)
+        print(f"{fn.__name__} tardó {time.perf_counter() - inicio:.5f}s")
+        return resultado
+    return envoltura
+
+@cronometrar
+def sumar_mucho():
+    return sum(range(100000))
+
+def contar_hasta(n):
+    for i in range(1, n + 1):
+        yield i
+
+print(sumar_mucho(), list(contar_hasta(5)))
+## task
+<ul><li>Decorador <code>contar_llamadas</code>: la función decorada expone el atributo <code>llamadas</code> con cuántas veces se ha llamado. Usa <code>functools.wraps</code>.</li><li>Decora con él una función <code>sumar(a, b)</code>.</li><li>Generador <code>fibonacci(n)</code> que produzca los primeros n números: 0, 1, 1, 2, 3, 5…</li></ul>
+## start
+import functools
+
+
+def contar_llamadas(fn):
+    pass
+
+
+def sumar(a, b):
+    return a + b
+
+
+def fibonacci(n):
+    pass
+## solution
+import functools
+
+
+def contar_llamadas(fn):
+    @functools.wraps(fn)
+    def envoltura(*args, **kwargs):
+        envoltura.llamadas += 1
+        return fn(*args, **kwargs)
+    envoltura.llamadas = 0
+    return envoltura
+
+
+@contar_llamadas
+def sumar(a, b):
+    return a + b
+
+
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+
+sumar(1, 2)
+sumar(3, 4)
+print(sumar.llamadas, list(fibonacci(10)))
+## hint
+Dentro del decorador, guarda el contador como atributo de la envoltura: <code>envoltura.llamadas = 0</code>, y súmale 1 en cada llamada.
+## tests
+(lambda f: (f(), f(), f.llamadas)[2])(contar_llamadas(lambda: 1)) == 2 ::: contar_llamadas cuenta las llamadas
+sumar(2, 3) == 5 and hasattr(sumar, "llamadas") ::: sumar está decorada y sigue funcionando
+sumar.__name__ == "sumar" ::: Se conserva el nombre con functools.wraps
+list(fibonacci(7)) == [0, 1, 1, 2, 3, 5, 8] ::: fibonacci produce la serie correcta
+hasattr(fibonacci(3), "__next__") ::: fibonacci es un generador
+
+@@ py-10 | Profesional | Procesamiento de datos con csv y dataclasses
+## theory
+<p>Gran parte del trabajo real es leer datos, limpiarlos y resumirlos. La librería estándar trae <code>csv</code> para leer tablas y <code>dataclasses</code> para modelar registros con tipos, sin escribir constructores.</p>
+<ul><li><code>csv.DictReader(io.StringIO(texto))</code> lee filas como diccionarios.</li><li><code>@dataclass</code> genera <code>__init__</code>, <code>__repr__</code> y <code>__eq__</code>.</li><li>Las anotaciones (<code>cantidad: int</code>) documentan, pero <b>no</b> convierten: tú conviertes los textos.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> separa cargar, transformar y resumir en funciones distintas (patrón ETL). Cada etapa se prueba por separado.</p>
+## example
+from dataclasses import dataclass
+
+@dataclass
+class Cliente:
+    nombre: str
+    compras: int = 0
+
+c = Cliente("Ana", 3)
+print(c, c == Cliente("Ana", 3))
+## task
+<p>Con el texto <code>VENTAS</code> ya definido:</p>
+<ul><li><code>@dataclass Venta</code> con <code>vendedor</code>, <code>producto</code>, <code>cantidad: int</code>, <code>precio: int</code> y la propiedad <code>total</code>.</li><li><code>cargar_ventas(texto)</code> → lista de <code>Venta</code> con números convertidos a <code>int</code>.</li><li><code>resumen_por_vendedor(ventas)</code> → dict vendedor → total vendido, ordenado de mayor a menor.</li><li><code>mejor_vendedor(ventas)</code> → nombre de quien más vendió.</li></ul>
+## start
+import csv
+import io
+from dataclasses import dataclass
+
+VENTAS = """vendedor,producto,cantidad,precio
+Ana,Teclado,2,120000
+Luis,Mouse,5,45000
+Ana,Monitor,1,800000
+Sofía,Mouse,3,45000
+Luis,Teclado,1,120000"""
+
+
+@dataclass
+class Venta:
+    pass
+
+
+def cargar_ventas(texto):
+    pass
+
+
+def resumen_por_vendedor(ventas):
+    pass
+
+
+def mejor_vendedor(ventas):
+    pass
+## solution
+import csv
+import io
+from dataclasses import dataclass
+
+VENTAS = """vendedor,producto,cantidad,precio
+Ana,Teclado,2,120000
+Luis,Mouse,5,45000
+Ana,Monitor,1,800000
+Sofía,Mouse,3,45000
+Luis,Teclado,1,120000"""
+
+
+@dataclass
+class Venta:
+    vendedor: str
+    producto: str
+    cantidad: int
+    precio: int
+
+    @property
+    def total(self) -> int:
+        return self.cantidad * self.precio
+
+
+def cargar_ventas(texto: str) -> list[Venta]:
+    lector = csv.DictReader(io.StringIO(texto))
+    return [
+        Venta(f["vendedor"], f["producto"], int(f["cantidad"]), int(f["precio"]))
+        for f in lector
+    ]
+
+
+def resumen_por_vendedor(ventas: list[Venta]) -> dict[str, int]:
+    totales: dict[str, int] = {}
+    for v in ventas:
+        totales[v.vendedor] = totales.get(v.vendedor, 0) + v.total
+    return dict(sorted(totales.items(), key=lambda par: par[1], reverse=True))
+
+
+def mejor_vendedor(ventas: list[Venta]) -> str:
+    return next(iter(resumen_por_vendedor(ventas)))
+
+
+ventas = cargar_ventas(VENTAS)
+for vendedor, total in resumen_por_vendedor(ventas).items():
+    print(f"{vendedor:<8} ${total:>12,}")
+print("Mejor:", mejor_vendedor(ventas))
+## hint
+<code>DictReader</code> devuelve textos: convierte con <code>int(fila["cantidad"])</code>. Para ordenar un dict: <code>dict(sorted(d.items(), key=lambda p: p[1], reverse=True))</code>.
+## tests
+len(cargar_ventas(VENTAS)) == 5 ::: Carga las 5 ventas
+isinstance(cargar_ventas(VENTAS)[0].cantidad, int) and isinstance(cargar_ventas(VENTAS)[0].precio, int) ::: Convierte cantidad y precio a int
+cargar_ventas(VENTAS)[0].total == 240000 ::: La propiedad total funciona
+resumen_por_vendedor(cargar_ventas(VENTAS)) == {"Ana": 1040000, "Luis": 345000, "Sofía": 135000} ::: El resumen por vendedor es correcto
+list(resumen_por_vendedor(cargar_ventas(VENTAS)))[0] == "Ana" ::: El resumen está ordenado de mayor a menor
+mejor_vendedor(cargar_ventas(VENTAS)) == "Ana" ::: mejor_vendedor es Ana
+
+@@ py-11 | Profesional | Proyecto: sistema de biblioteca
+## theory
+<p>Proyecto integrador: modelado con dataclasses, reglas de negocio con excepciones específicas y búsquedas. Es el tipo de módulo que sostiene una API con FastAPI o Django.</p>
+<ul><li><code>LookupError</code>: lo que buscas no existe.</li><li><code>RuntimeError</code> o un error propio: la operación no es posible en el estado actual.</li><li>Un diccionario por ISBN da búsquedas instantáneas.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> cada regla de negocio merece una prueba. Si alguien cambia el código y rompe "no se puede prestar un libro prestado", una prueba debe fallar de inmediato.</p>
+## example
+from dataclasses import dataclass, field
+
+@dataclass
+class Socio:
+    nombre: str
+    libros: list = field(default_factory=list)   # nunca uses [] como valor por defecto
+
+print(Socio("Ana"))
+## task
+<ul><li><code>@dataclass Libro(isbn, titulo, autor, disponible=True)</code>.</li><li><code>Biblioteca</code> con: <code>agregar(libro)</code> (<code>ValueError</code> si el ISBN ya existe); <code>prestar(isbn, usuario)</code> (<code>LookupError</code> si no existe, <code>RuntimeError</code> si ya está prestado); <code>devolver(isbn)</code>; <code>buscar(texto)</code> que devuelva los títulos cuyo título o autor contenga el texto, sin importar mayúsculas; y el diccionario <code>prestamos</code> isbn → usuario.</li></ul>
+## start
+from dataclasses import dataclass
+
+
+@dataclass
+class Libro:
+    pass
+
+
+class Biblioteca:
+    pass
+## solution
+from dataclasses import dataclass
+
+
+@dataclass
+class Libro:
+    isbn: str
+    titulo: str
+    autor: str
+    disponible: bool = True
+
+
+class Biblioteca:
+    def __init__(self):
+        self._libros: dict[str, Libro] = {}
+        self.prestamos: dict[str, str] = {}
+
+    def agregar(self, libro: Libro) -> None:
+        if libro.isbn in self._libros:
+            raise ValueError(f"ISBN duplicado: {libro.isbn}")
+        self._libros[libro.isbn] = libro
+
+    def _obtener(self, isbn: str) -> Libro:
+        if isbn not in self._libros:
+            raise LookupError(f"No existe el libro {isbn}")
+        return self._libros[isbn]
+
+    def prestar(self, isbn: str, usuario: str) -> None:
+        libro = self._obtener(isbn)
+        if not libro.disponible:
+            raise RuntimeError(f"'{libro.titulo}' ya está prestado")
+        libro.disponible = False
+        self.prestamos[isbn] = usuario
+
+    def devolver(self, isbn: str) -> None:
+        libro = self._obtener(isbn)
+        libro.disponible = True
+        self.prestamos.pop(isbn, None)
+
+    def buscar(self, texto: str) -> list[str]:
+        t = texto.lower()
+        return [l.titulo for l in self._libros.values() if t in l.titulo.lower() or t in l.autor.lower()]
+
+
+b = Biblioteca()
+b.agregar(Libro("1", "Cien años de soledad", "Gabriel García Márquez"))
+b.agregar(Libro("2", "Clean Code", "Robert C. Martin"))
+b.prestar("1", "ana")
+print(b.prestamos, b.buscar("garcía"))
+## hint
+Guarda los libros en un dict <code>{isbn: Libro}</code>. Un método privado <code>_obtener(isbn)</code> centraliza el <code>LookupError</code>.
+## tests
+Libro("1", "T", "A").disponible is True ::: Libro nace disponible
+(lambda b: (b.agregar(Libro("1", "T", "A")), _lanza(lambda: b.agregar(Libro("1", "X", "Y")), ValueError))[1])(Biblioteca()) ::: No permite ISBN duplicado
+_lanza(lambda: Biblioteca().prestar("999", "ana"), LookupError) ::: Prestar un libro inexistente lanza LookupError
+(lambda b: (b.agregar(Libro("1", "T", "A")), b.prestar("1", "ana"), b.prestamos == {"1": "ana"} and _lanza(lambda: b.prestar("1", "luis"), RuntimeError))[2])(Biblioteca()) ::: Registra el préstamo e impide prestarlo dos veces
+(lambda b: (b.agregar(Libro("1", "T", "A")), b.prestar("1", "ana"), b.devolver("1"), b.prestamos == {}, b.prestar("1", "luis"), b.prestamos == {"1": "luis"}))(Biblioteca())[3::2] == (True, True) ::: devolver libera el libro
+(lambda b: (b.agregar(Libro("1", "Cien años de soledad", "Gabriel García Márquez")), b.agregar(Libro("2", "Clean Code", "Robert Martin")), b.buscar("GARCÍA") == ["Cien años de soledad"] and b.buscar("code") == ["Clean Code"])[2])(Biblioteca()) ::: buscar encuentra por título o autor
+</script>
+
+<!-- ================= CONTENIDO: HTML ================= -->
+<script type="text/plain" id="d-html">
+@@ html-01 | Principiante | Estructura de un documento HTML
+## theory
+<p>HTML describe la <em>estructura</em> y el significado del contenido. Todo documento tiene la misma base: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> (metadatos que no se ven) y <code>&lt;body&gt;</code> (lo que se ve).</p>
+<ul><li><code>lang="es"</code> le dice al navegador y a los lectores de pantalla en qué idioma está la página.</li><li><code>&lt;meta charset="utf-8"&gt;</code> garantiza tildes y eñes correctas.</li><li>Títulos de <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>, párrafos con <code>&lt;p&gt;</code>, énfasis con <code>&lt;strong&gt;</code> y <code>&lt;em&gt;</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> un solo <code>&lt;h1&gt;</code> por página y los títulos en orden, sin saltar niveles. Es clave para SEO y accesibilidad.</p>
+## example
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Ejemplo</title>
+</head>
+<body>
+  <h1>Hola, mundo</h1>
+  <p>Este es mi <strong>primer</strong> párrafo.</p>
+</body>
+</html>
+## task
+<p>Completa el documento: atributo <code>lang="es"</code>, el título de pestaña exactamente <code>Mi primera página</code>, un único <code>&lt;h1&gt;</code>, al menos dos párrafos y una palabra en <code>&lt;strong&gt;</code> dentro de un párrafo.</p>
+## start
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title></title>
+</head>
+<body>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mi primera página</title>
+</head>
+<body>
+  <h1>Aprendiendo HTML</h1>
+  <p>HTML define la <strong>estructura</strong> de la página.</p>
+  <p>CSS le da estilo y JavaScript le da comportamiento.</p>
+</body>
+</html>
+## hint
+El título de pestaña va dentro de <code>&lt;title&gt;</code> en el <code>&lt;head&gt;</code>; el idioma en <code>&lt;html lang="es"&gt;</code>.
+## tests
+d.documentElement.lang === "es" ::: El documento declara lang="es"
+d.title === "Mi primera página" ::: El título de pestaña es exacto
+d.querySelectorAll("h1").length === 1 ::: Hay exactamente un h1
+d.querySelectorAll("p").length >= 2 ::: Hay al menos dos párrafos
+!!d.querySelector("p strong") ::: Hay un strong dentro de un párrafo
+
+@@ html-02 | Principiante | Listas, enlaces y anclas
+## theory
+<p>Las listas organizan contenido: <code>&lt;ul&gt;</code> sin orden, <code>&lt;ol&gt;</code> numerada, cada elemento en <code>&lt;li&gt;</code>. Los enlaces usan <code>&lt;a href="..."&gt;</code>.</p>
+<ul><li>Enlace externo en otra pestaña: <code>target="_blank" rel="noopener"</code> (protege tu página).</li><li>Ancla interna: <code>href="#contacto"</code> salta al elemento con <code>id="contacto"</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> los menús de navegación son listas de enlaces. Así los lectores de pantalla anuncian "lista de 5 elementos".</p>
+## example
+<h2>Ingredientes</h2>
+<ul>
+  <li>Arepa</li>
+  <li>Queso</li>
+</ul>
+<ol>
+  <li>Asar la arepa</li>
+  <li>Agregar queso</li>
+</ol>
+<a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener">Documentación MDN</a>
+## task
+<ul><li>Un <code>&lt;ul&gt;</code> con al menos 3 tecnologías que quieras aprender.</li><li>Un <code>&lt;ol&gt;</code> con exactamente 3 pasos de tu plan de estudio.</li><li>Un enlace a <code>https://developer.mozilla.org</code> que abra en otra pestaña con <code>rel="noopener"</code>.</li><li>Un enlace con <code>href="#contacto"</code> y una sección con <code>id="contacto"</code>.</li></ul>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Mi plan</title></head>
+<body>
+  <h1>Mi plan de estudio</h1>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Mi plan</title></head>
+<body>
+  <h1>Mi plan de estudio</h1>
+  <a href="#contacto">Ir a contacto</a>
+
+  <h2>Tecnologías</h2>
+  <ul>
+    <li>JavaScript</li>
+    <li>Python</li>
+    <li>Java</li>
+  </ul>
+
+  <h2>Pasos</h2>
+  <ol>
+    <li>Fundamentos</li>
+    <li>Proyectos pequeños</li>
+    <li>Portafolio</li>
+  </ol>
+
+  <a href="https://developer.mozilla.org" target="_blank" rel="noopener">Referencia en MDN</a>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>Escríbeme para colaborar.</p>
+  </section>
+</body>
+</html>
+## hint
+Revisa que el <code>id</code> de la sección coincida exactamente con lo que va después de <code>#</code> en el enlace.
+## tests
+d.querySelectorAll("ul > li").length >= 3 ::: La lista sin orden tiene al menos 3 elementos
+d.querySelectorAll("ol > li").length === 3 ::: La lista numerada tiene 3 pasos
+(() => { const a = d.querySelector('a[href^="https://developer.mozilla.org"]'); return !!a && a.target === "_blank" && /noopener/.test(a.rel); })() ::: El enlace a MDN abre en otra pestaña con rel="noopener"
+!!d.querySelector('a[href="#contacto"]') && !!d.getElementById("contacto") ::: El ancla #contacto apunta a un elemento existente
+
+@@ html-03 | Principiante | Imágenes, figuras y tablas
+## theory
+<p>Las imágenes necesitan <code>alt</code>: el texto que leen los lectores de pantalla y que aparece si la imagen falla. <code>width</code> y <code>height</code> evitan que la página "salte" al cargar.</p>
+<ul><li><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> agrupan una imagen con su descripción.</li><li>Tablas: <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code> con <code>&lt;th&gt;</code> y <code>&lt;tbody&gt;</code> con filas <code>&lt;tr&gt;</code> y celdas <code>&lt;td&gt;</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> las tablas son solo para datos tabulares, nunca para maquetar. Para el diseño se usa CSS Grid o Flexbox.</p>
+## example
+<figure>
+  <img src="logo.png" alt="Logo de la empresa" width="120" height="60">
+  <figcaption>Nuestro logo</figcaption>
+</figure>
+<table>
+  <caption>Notas</caption>
+  <thead><tr><th>Materia</th><th>Nota</th></tr></thead>
+  <tbody><tr><td>Lógica</td><td>4.5</td></tr></tbody>
+</table>
+## task
+<ul><li>Un <code>&lt;figure&gt;</code> con una <code>&lt;img&gt;</code> que tenga <code>alt</code> descriptivo, <code>width</code> y <code>height</code>, y un <code>&lt;figcaption&gt;</code>.</li><li>Una tabla con <code>&lt;caption&gt;</code>, un <code>&lt;thead&gt;</code> con 3 columnas <code>&lt;th&gt;</code> y al menos 3 filas en <code>&lt;tbody&gt;</code>.</li></ul>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Productos</title></head>
+<body>
+  <h1>Catálogo</h1>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Productos</title></head>
+<body>
+  <h1>Catálogo</h1>
+  <figure>
+    <img src="teclado.jpg" alt="Teclado mecánico negro con luces rojas" width="320" height="180">
+    <figcaption>Producto destacado del mes</figcaption>
+  </figure>
+
+  <table>
+    <caption>Precios vigentes</caption>
+    <thead>
+      <tr><th>Producto</th><th>Precio</th><th>Stock</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Teclado</td><td>$120.000</td><td>8</td></tr>
+      <tr><td>Mouse</td><td>$45.000</td><td>20</td></tr>
+      <tr><td>Monitor</td><td>$800.000</td><td>3</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
+## hint
+La imagen no cargará en la vista previa (no hay archivo); lo que importa es su marcado. Revisa que <code>&lt;th&gt;</code> esté dentro de <code>&lt;thead&gt;</code>.
+## tests
+(() => { const i = d.querySelector("figure img"); return !!i && i.getAttribute("alt")?.trim().length > 3; })() ::: La imagen está en un figure y tiene alt descriptivo
+(() => { const i = d.querySelector("figure img"); return !!i && i.hasAttribute("width") && i.hasAttribute("height"); })() ::: La imagen declara width y height
+!!d.querySelector("figure figcaption") ::: La figura tiene figcaption
+!!d.querySelector("table caption") ::: La tabla tiene caption
+d.querySelectorAll("table thead th").length === 3 ::: El encabezado tiene 3 columnas
+d.querySelectorAll("table tbody tr").length >= 3 ::: El cuerpo tiene al menos 3 filas
+
+@@ html-04 | Intermedio | Formularios con validación nativa
+## theory
+<p>Los formularios recogen datos. HTML trae validación incorporada que funciona sin una línea de JavaScript.</p>
+<ul><li>Cada campo necesita un <code>&lt;label for="id"&gt;</code> asociado: al hacer clic en el texto se enfoca el campo.</li><li>Tipos útiles: <code>email</code>, <code>password</code>, <code>number</code>, <code>date</code>, <code>tel</code>.</li><li>Reglas: <code>required</code>, <code>minlength</code>, <code>maxlength</code>, <code>min</code>, <code>max</code>, <code>pattern</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> la validación del navegador mejora la experiencia, pero el servidor <b>siempre</b> debe validar de nuevo. Nunca confíes en datos del cliente.</p>
+## example
+<form>
+  <label for="correo">Correo</label>
+  <input id="correo" name="correo" type="email" required>
+  <label for="edad">Edad</label>
+  <input id="edad" name="edad" type="number" min="18" max="99">
+  <button type="submit">Enviar</button>
+</form>
+## task
+<p>Crea <code>&lt;form id="registro"&gt;</code> con:</p>
+<ul><li><code>#nombre</code> de texto, obligatorio.</li><li><code>#email</code> de tipo email, obligatorio.</li><li><code>#clave</code> de tipo password con <code>minlength="8"</code>.</li><li><code>&lt;select id="plan"&gt;</code> con 3 opciones.</li><li>Una casilla <code>#terminos</code> (checkbox) obligatoria.</li><li>Un botón de tipo submit.</li></ul>
+<p>Todos los campos deben tener su <code>&lt;label for&gt;</code>.</p>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Registro</title></head>
+<body>
+  <h1>Crea tu cuenta</h1>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Registro</title></head>
+<body>
+  <h1>Crea tu cuenta</h1>
+  <form id="registro">
+    <p><label for="nombre">Nombre</label><br>
+      <input id="nombre" name="nombre" type="text" required autocomplete="name"></p>
+    <p><label for="email">Correo</label><br>
+      <input id="email" name="email" type="email" required autocomplete="email"></p>
+    <p><label for="clave">Contraseña</label><br>
+      <input id="clave" name="clave" type="password" minlength="8" required autocomplete="new-password"></p>
+    <p><label for="plan">Plan</label><br>
+      <select id="plan" name="plan">
+        <option value="basico">Básico</option>
+        <option value="pro">Pro</option>
+        <option value="empresa">Empresa</option>
+      </select></p>
+    <p><input id="terminos" name="terminos" type="checkbox" required>
+      <label for="terminos">Acepto los términos</label></p>
+    <button type="submit">Registrarme</button>
+  </form>
+</body>
+</html>
+## hint
+El atributo <code>for</code> del label debe ser idéntico al <code>id</code> del campo.
+## tests
+!!d.querySelector("form#registro") ::: Existe el formulario #registro
+d.querySelector("#nombre")?.required === true ::: El nombre es obligatorio
+d.querySelector("#email")?.type === "email" && d.querySelector("#email").required ::: El email es de tipo email y obligatorio
+d.querySelector("#clave")?.type === "password" && d.querySelector("#clave").minLength === 8 ::: La contraseña exige 8 caracteres
+d.querySelectorAll("select#plan option").length === 3 ::: El select tiene 3 opciones
+d.querySelector("#terminos")?.type === "checkbox" && d.querySelector("#terminos").required ::: La casilla de términos es obligatoria
+!!d.querySelector('#registro button[type="submit"], #registro input[type="submit"]') ::: Hay un botón de envío
+["nombre", "email", "clave", "plan", "terminos"].every(id => d.querySelector(`label[for="${id}"]`)) ::: Todos los campos tienen label asociado
+
+@@ html-05 | Intermedio | HTML semántico
+## theory
+<p>Las etiquetas semánticas dicen <em>qué es</em> cada parte, no cómo se ve. Los buscadores, lectores de pantalla y otros desarrolladores entienden tu página mucho mejor.</p>
+<ul><li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> (uno por página), <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li><li><code>&lt;div&gt;</code> y <code>&lt;span&gt;</code> son contenedores sin significado: úsalos solo para estilo.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> la "sopa de divs" es una señal típica de código junior en una revisión de código. La semántica es gratis y suma mucho.</p>
+## example
+<header><h1>Blog</h1><nav><a href="#">Inicio</a></nav></header>
+<main>
+  <article><h2>Mi primer artículo</h2><p>...</p></article>
+</main>
+<footer><p>© 2026</p></footer>
+## task
+<p>Reescribe la "sopa de divs" con: <code>&lt;header&gt;</code> que contenga el único <code>&lt;h1&gt;</code> y un <code>&lt;nav&gt;</code> con una lista de 3 enlaces; <code>&lt;main&gt;</code> con 2 <code>&lt;article&gt;</code>, cada uno con su <code>&lt;h2&gt;</code>; un <code>&lt;aside&gt;</code> y un <code>&lt;footer&gt;</code>. No dejes ningún <code>div</code> con clase <code>header</code>, <code>nav</code> o <code>footer</code>.</p>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Noticias Tech</title></head>
+<body>
+  <div class="header">
+    <div class="titulo">Noticias Tech</div>
+    <div class="nav">
+      <a href="#">Inicio</a> <a href="#">IA</a> <a href="#">Web</a>
+    </div>
+  </div>
+  <div class="contenido">
+    <div class="post"><div class="post-titulo">Python 3.14 ya está aquí</div><p>Novedades del lenguaje.</p></div>
+    <div class="post"><div class="post-titulo">CSS sin frameworks</div><p>Grid y variables nativas.</p></div>
+  </div>
+  <div class="lateral">Lo más leído</div>
+  <div class="footer">© 2026 Noticias Tech</div>
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Noticias Tech</title></head>
+<body>
+  <header>
+    <h1>Noticias Tech</h1>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">IA</a></li>
+        <li><a href="#">Web</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <h2>Python 3.14 ya está aquí</h2>
+      <p>Novedades del lenguaje.</p>
+    </article>
+    <article>
+      <h2>CSS sin frameworks</h2>
+      <p>Grid y variables nativas.</p>
+    </article>
+  </main>
+  <aside><h2>Lo más leído</h2></aside>
+  <footer><p>© 2026 Noticias Tech</p></footer>
+</body>
+</html>
+## hint
+Cambia cada <code>div</code> por la etiqueta que describe su papel, y convierte el título principal en <code>&lt;h1&gt;</code> y los de los posts en <code>&lt;h2&gt;</code>.
+## tests
+d.querySelectorAll("h1").length === 1 && !!d.querySelector("header h1") ::: El único h1 está dentro del header
+d.querySelectorAll("header nav li a").length === 3 || d.querySelectorAll("header nav ul a").length === 3 ::: El nav del header tiene una lista de 3 enlaces
+d.querySelectorAll("main").length === 1 ::: Hay un único main
+d.querySelectorAll("main article").length === 2 && [...d.querySelectorAll("main article")].every(a => a.querySelector("h2")) ::: main tiene 2 artículos con su h2
+!!d.querySelector("aside") && !!d.querySelector("footer") ::: Hay aside y footer
+!d.querySelector("div.header, div.nav, div.footer") ::: No quedan divs que reemplazar
+
+@@ html-06 | Avanzado | Metadatos, SEO y redes sociales
+## theory
+<p>El <code>&lt;head&gt;</code> define cómo te encuentran los buscadores y cómo se ve tu enlace cuando lo comparten en WhatsApp, LinkedIn o X.</p>
+<ul><li><code>meta viewport</code>: indispensable para que la página se vea bien en celulares.</li><li><code>meta description</code>: el resumen que muestra Google (entre 50 y 160 caracteres).</li><li>Open Graph: <code>og:title</code>, <code>og:description</code>, <code>og:image</code>.</li><li><code>link rel="canonical"</code>: la URL oficial, evita contenido duplicado.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> revisa tus páginas con Lighthouse (en las herramientas de desarrollador de Chrome). Mide SEO, rendimiento y accesibilidad.</p>
+## example
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursos de programación | MiMarca</title>
+  <meta name="description" content="Aprende a programar con proyectos reales.">
+  <meta property="og:title" content="Cursos de programación">
+</head>
+## task
+<p>Completa el <code>&lt;head&gt;</code>:</p>
+<ul><li><code>meta viewport</code> con <code>width=device-width</code>.</li><li><code>&lt;title&gt;</code> de 10 a 60 caracteres.</li><li><code>meta description</code> de 50 a 160 caracteres.</li><li><code>og:title</code> y <code>og:description</code>.</li><li><code>link rel="canonical"</code> con una URL https.</li></ul>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+
+</head>
+<body>
+  <h1>Desarrollo de software a la medida</h1>
+  <p>Creamos aplicaciones web para pequeñas empresas.</p>
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desarrollo de software a la medida | Estudio Dev</title>
+  <meta name="description" content="Creamos aplicaciones web rápidas y seguras para pequeñas empresas en toda Colombia.">
+  <meta property="og:title" content="Desarrollo de software a la medida">
+  <meta property="og:description" content="Aplicaciones web rápidas y seguras para pequeñas empresas.">
+  <link rel="canonical" href="https://www.ejemplo.com/">
+</head>
+<body>
+  <h1>Desarrollo de software a la medida</h1>
+  <p>Creamos aplicaciones web para pequeñas empresas.</p>
+</body>
+</html>
+## hint
+Las etiquetas Open Graph usan <code>property</code>, no <code>name</code>: <code>&lt;meta property="og:title" content="..."&gt;</code>.
+## tests
+/width=device-width/.test(d.querySelector('meta[name="viewport"]')?.content || "") ::: Tiene meta viewport correcto
+d.title.length >= 10 && d.title.length <= 60 ::: El título mide entre 10 y 60 caracteres
+(() => { const c = d.querySelector('meta[name="description"]')?.content || ""; return c.length >= 50 && c.length <= 160; })() ::: La descripción mide entre 50 y 160 caracteres
+!!d.querySelector('meta[property="og:title"]')?.content && !!d.querySelector('meta[property="og:description"]')?.content ::: Tiene og:title y og:description
+/^https:\/\//.test(d.querySelector('link[rel="canonical"]')?.getAttribute("href") || "") ::: Tiene URL canónica https
+
+@@ html-07 | Avanzado | Accesibilidad (a11y)
+## theory
+<p>Una página accesible la puede usar cualquier persona: con lector de pantalla, solo con teclado o con baja visión. En Colombia y en muchos países también es un requisito legal para entidades públicas.</p>
+<ul><li>Usa <code>&lt;button&gt;</code> para acciones: es enfocable y responde a Enter y Espacio. Un <code>&lt;div onclick&gt;</code> no.</li><li>Los botones solo con ícono necesitan <code>aria-label</code>.</li><li>Los enlaces deben describir su destino: "Ver precios", nunca "clic aquí".</li><li>Todo campo lleva su <code>&lt;label&gt;</code> y toda imagen su <code>alt</code> (vacío si es decorativa).</li></ul>
+<p class="pro"><b>Práctica profesional:</b> prueba tu página navegando solo con Tab. Si no puedes completar una tarea sin el mouse, hay un problema de accesibilidad.</p>
+## example
+<button type="button" aria-label="Cerrar menú">✕</button>
+<a href="/precios">Ver planes y precios</a>
+<img src="decoracion.svg" alt="">
+## task
+<p>Corrige los 6 problemas de accesibilidad:</p>
+<ul><li>Falta el idioma del documento.</li><li>Una imagen sin <code>alt</code>.</li><li>Un <code>div</code> con <code>onclick</code> que hace de botón: cámbialo por <code>&lt;button&gt;</code>.</li><li>El botón con clase <code>icono</code> no tiene nombre accesible.</li><li>El campo <code>#buscar</code> no tiene label.</li><li>Un enlace dice "clic aquí".</li></ul>
+## start
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Tienda</title></head>
+<body>
+  <h1>Tienda</h1>
+  <img src="banner.jpg">
+  <input id="buscar" type="search" placeholder="Buscar">
+  <button class="icono">🔍</button>
+  <div class="boton" onclick="console.log('enviado')">Enviar</div>
+  <p>Para ver los precios haz <a href="/precios">clic aquí</a>.</p>
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Tienda</title></head>
+<body>
+  <h1>Tienda</h1>
+  <img src="banner.jpg" alt="Promoción: 20 % de descuento en tecnología">
+  <label for="buscar">Buscar productos</label>
+  <input id="buscar" type="search" placeholder="Ej.: teclado">
+  <button class="icono" type="button" aria-label="Buscar">🔍</button>
+  <button type="button" class="boton">Enviar</button>
+  <p><a href="/precios">Ver la lista de precios</a></p>
+</body>
+</html>
+## hint
+Al cambiar el <code>div</code> por <code>&lt;button&gt;</code>, elimina el atributo <code>onclick</code> (en un proyecto real se conecta con <code>addEventListener</code>).
+## tests
+d.documentElement.lang.startsWith("es") ::: El documento declara su idioma
+[...d.querySelectorAll("img")].every(i => i.hasAttribute("alt")) ::: Todas las imágenes tienen alt
+!d.querySelector("[onclick]") && !!d.querySelector("button.boton, button:not(.icono)") ::: La acción usa un button real y no un div con onclick
+!!d.querySelector("button.icono")?.getAttribute("aria-label")?.trim() ::: El botón de ícono tiene aria-label
+!!d.querySelector('label[for="buscar"]') ::: El buscador tiene label
+![...d.querySelectorAll("a")].some(a => /clic aqu[ií]|click aqu[ií]/i.test(a.textContent)) ::: Ningún enlace dice "clic aquí"
+
+@@ html-08 | Profesional | Proyecto: landing page completa
+## theory
+<p>Proyecto integrador: una landing page real con navegación interna, sección principal, servicios, formulario y pie de página. Junta todo lo anterior: estructura, semántica, formularios, accesibilidad y metadatos.</p>
+<p class="pro"><b>Práctica profesional:</b> antes de escribir HTML, dibuja las secciones en papel y nómbralas. Cada sección con un <code>id</code> claro se vuelve un destino de navegación.</p>
+## example
+<section id="inicio">
+  <h1>Software que hace crecer tu negocio</h1>
+  <a class="cta" href="#contacto">Agenda una llamada</a>
+</section>
+## task
+<ul><li><code>&lt;header&gt;</code> con <code>&lt;nav&gt;</code> de al menos 3 enlaces internos (<code>#...</code>) que apunten a secciones que existan.</li><li><code>section#inicio</code> con el <code>&lt;h1&gt;</code> y un enlace con clase <code>cta</code>.</li><li><code>section#servicios</code> con al menos 3 <code>&lt;article&gt;</code>, cada uno con <code>&lt;h3&gt;</code> y <code>&lt;p&gt;</code>.</li><li><code>section#contacto</code> con un formulario: email obligatorio, <code>&lt;textarea&gt;</code> con label y botón submit.</li><li><code>&lt;footer&gt;</code> con el símbolo ©.</li><li><code>lang="es"</code>, meta viewport y meta description.</li></ul>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mi marca</title>
+</head>
+<body>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Desarrollo de software a la medida: sitios web, aplicaciones y automatizaciones para empresas.">
+  <title>Mi marca | Desarrollo de software</title>
+</head>
+<body>
+  <header>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio">
+      <h1>Software a la medida para tu empresa</h1>
+      <p>Automatizamos procesos y construimos aplicaciones web seguras.</p>
+      <a class="cta" href="#contacto">Agenda una llamada</a>
+    </section>
+
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <article><h3>Sitios web</h3><p>Rápidos, accesibles y optimizados para buscadores.</p></article>
+      <article><h3>Aplicaciones</h3><p>Paneles administrativos, inventarios y ventas.</p></article>
+      <article><h3>Automatización</h3><p>Flujos e integraciones que ahorran horas de trabajo.</p></article>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <form>
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" required>
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4"></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer><p>© 2026 Mi marca</p></footer>
+</body>
+</html>
+## hint
+Comprueba que cada <code>href="#algo"</code> del menú tenga una sección con <code>id="algo"</code>.
+## tests
+d.documentElement.lang.startsWith("es") && /width=device-width/.test(d.querySelector('meta[name="viewport"]')?.content || "") && !!d.querySelector('meta[name="description"]')?.content ::: Tiene idioma, viewport y descripción
+(() => { const as = [...d.querySelectorAll('header nav a[href^="#"]')]; return as.length >= 3 && as.every(a => a.getAttribute("href").length > 1 && d.querySelector(a.getAttribute("href"))); })() ::: El menú tiene 3+ enlaces internos que funcionan
+!!d.querySelector("section#inicio h1") && !!d.querySelector("section#inicio a.cta") ::: La sección inicio tiene h1 y botón de llamada a la acción
+(() => { const a = d.querySelectorAll("section#servicios article"); return a.length >= 3 && [...a].every(x => x.querySelector("h3") && x.querySelector("p")); })() ::: Hay 3+ servicios con h3 y p
+(() => { const f = d.querySelector("section#contacto form"); if (!f) return false; const e = f.querySelector('input[type="email"]'); const t = f.querySelector("textarea"); return !!e && e.required && !!t && !!d.querySelector(`label[for="${t.id}"]`) && !!f.querySelector('[type="submit"]'); })() ::: El formulario de contacto está completo
+/©/.test(d.querySelector("footer")?.textContent || "") ::: El footer incluye ©
+</script>
+
+<!-- ================= CONTENIDO: CSS ================= -->
+<script type="text/plain" id="d-css">
+@@ css-01 | Principiante | Selectores, colores y especificidad
+## theory
+<p>CSS aplica estilos a los elementos que eligen sus <b>selectores</b>. Una regla es <code>selector { propiedad: valor; }</code>.</p>
+<ul><li>Por etiqueta <code>p</code>, por clase <code>.titulo</code>, por id <code>#destacado</code>, por estado <code>a:hover</code>.</li><li>Especificidad: id &gt; clase &gt; etiqueta. Si empatan, gana la regla que aparece después.</li><li>Colores: <code>#e8251a</code>, <code>rgb(232 37 26)</code>, <code>hsl(...)</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> estiliza con clases, casi nunca con ids, y evita <code>!important</code>. Mantener la especificidad baja hace el CSS fácil de cambiar.</p>
+## html
+<h1 class="titulo">Bienvenido</h1>
+<p>Primer párrafo de la página.</p>
+<p id="destacado">Párrafo destacado.</p>
+<a href="#">Un enlace</a>
+## example
+h1 { color: navy; }
+.titulo { color: teal; }     /* gana: la clase es más específica */
+p { line-height: 1.6; }
+a:hover { color: crimson; }
+## task
+<ul><li><code>.titulo</code> de color <code>#e8251a</code>.</li><li>Todos los <code>p</code> con <code>font-size: 18px</code>.</li><li><code>#destacado</code> con fondo <code>#fff3cd</code> y texto en negrita.</li><li>Los enlaces sin subrayado.</li></ul>
+## start
+/* Escribe tu CSS aquí */
+## solution
+.titulo { color: #e8251a; }
+
+p { font-size: 18px; }
+
+#destacado {
+  background-color: #fff3cd;
+  font-weight: bold;
+}
+
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+## hint
+El subrayado de los enlaces se quita con <code>text-decoration: none</code>.
+## tests
+gs(".titulo", "color") === "rgb(232, 37, 26)" ::: .titulo es #e8251a
+gs("p", "font-size") === "18px" ::: Los párrafos miden 18px
+gs("#destacado", "background-color") === "rgb(255, 243, 205)" ::: #destacado tiene fondo #fff3cd
+Number(gs("#destacado", "font-weight")) >= 700 ::: #destacado va en negrita
+gs("a", "text-decoration-line") === "none" ::: Los enlaces no tienen subrayado
+
+@@ css-02 | Principiante | El modelo de caja
+## theory
+<p>Todo elemento es una caja con cuatro capas: contenido, <code>padding</code> (relleno interno), <code>border</code> y <code>margin</code> (espacio externo).</p>
+<ul><li>Por defecto, <code>width</code> mide solo el contenido: padding y borde se suman encima.</li><li><code>box-sizing: border-box</code> hace que <code>width</code> incluya padding y borde. Mucho más predecible.</li><li><code>margin: 0 auto</code> centra horizontalmente un bloque con ancho definido.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> casi todos los proyectos empiezan con <code>*, *::before, *::after { box-sizing: border-box; }</code>.</p>
+## html
+<div class="caja">Contenido de la caja</div>
+## example
+.caja {
+  width: 200px;
+  padding: 10px;
+  border: 5px solid black;
+  /* sin border-box mide 200 + 20 + 10 = 230px */
+}
+## task
+<p>A <code>.caja</code> dale: ancho de 300px <b>total</b> (usa border-box), padding de 20px, borde de 2px sólido <code>#333</code>, margen de 24px arriba y abajo centrada horizontalmente, y bordes redondeados de 8px.</p>
+## start
+.caja {
+
+}
+## solution
+.caja {
+  box-sizing: border-box;
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #333;
+  margin: 24px auto;
+  border-radius: 8px;
+}
+## hint
+<code>margin: 24px auto</code> pone 24px arriba y abajo y centra a los lados.
+## tests
+d.querySelector(".caja").offsetWidth === 300 ::: La caja mide 300px en total
+gs(".caja", "box-sizing") === "border-box" ::: Usa box-sizing: border-box
+gs(".caja", "padding-top") === "20px" && gs(".caja", "padding-left") === "20px" ::: Padding de 20px
+gs(".caja", "border-top-width") === "2px" && gs(".caja", "border-top-style") === "solid" ::: Borde de 2px sólido
+gs(".caja", "margin-top") === "24px" && gs(".caja", "margin-left") === gs(".caja", "margin-right") && gs(".caja", "margin-left") !== "0px" ::: Margen de 24px y centrada
+gs(".caja", "border-top-left-radius") === "8px" ::: Bordes redondeados de 8px
+
+@@ css-03 | Principiante | Flexbox: barra de navegación
+## theory
+<p>Flexbox alinea elementos en <b>una dimensión</b> (fila o columna). Se activa en el contenedor con <code>display: flex</code>.</p>
+<ul><li><code>justify-content</code>: reparte en el eje principal (<code>space-between</code>, <code>center</code>…).</li><li><code>align-items</code>: alinea en el eje cruzado (<code>center</code>).</li><li><code>gap</code>: espacio entre hijos, sin márgenes raros.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> usa <code>gap</code> en lugar de márgenes en los hijos. No tienes que quitarle el margen al último elemento.</p>
+## html
+<nav class="nav">
+  <span class="logo">MiMarca</span>
+  <ul class="menu">
+    <li>Inicio</li>
+    <li>Servicios</li>
+    <li>Contacto</li>
+  </ul>
+</nav>
+## example
+.fila {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+## task
+<ul><li><code>.nav</code>: flex, logo a la izquierda y menú a la derecha (<code>space-between</code>), centrados verticalmente, padding de <code>12px 24px</code>.</li><li><code>.menu</code>: flex con <code>gap</code> de 16px, sin viñetas, sin margen ni padding.</li></ul>
+## start
+.nav {
+
+}
+
+.menu {
+
+}
+## solution
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #0b0d0f;
+  color: #fff;
+}
+
+.menu {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+## hint
+Las viñetas se quitan con <code>list-style: none</code>; las listas traen padding y margen por defecto.
+## tests
+gs(".nav", "display") === "flex" && gs(".nav", "justify-content") === "space-between" ::: .nav reparte con space-between
+gs(".nav", "align-items") === "center" ::: .nav centra verticalmente
+gs(".nav", "padding-top") === "12px" && gs(".nav", "padding-left") === "24px" ::: .nav tiene padding 12px 24px
+gs(".menu", "display") === "flex" && gs(".menu", "column-gap") === "16px" ::: .menu es flex con gap de 16px
+gs(".menu", "list-style-type") === "none" && gs(".menu", "padding-left") === "0px" && gs(".menu", "margin-top") === "0px" ::: .menu sin viñetas, margen ni padding
+
+@@ css-04 | Intermedio | Flexbox: tarjetas que se adaptan
+## theory
+<p>Con <code>flex-wrap</code> los elementos bajan a la siguiente línea cuando no caben, y con la propiedad <code>flex</code> controlas cómo crecen.</p>
+<ul><li><code>flex: 1 1 200px</code> = crecer, encoger y tamaño base de 200px.</li><li><code>box-shadow</code> da profundidad: <code>0 2px 8px rgb(0 0 0 / .12)</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> este patrón crea rejillas responsivas <em>sin</em> media queries. Menos código, menos casos raros.</p>
+## html
+<div class="cards">
+  <div class="card"><h3>Web</h3><p>Sitios rápidos.</p></div>
+  <div class="card"><h3>Apps</h3><p>Paneles a la medida.</p></div>
+  <div class="card"><h3>Datos</h3><p>Reportes y tableros.</p></div>
+  <div class="card"><h3>Bots</h3><p>Automatización.</p></div>
+</div>
+## example
+.lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.item { flex: 1 1 120px; }
+## task
+<ul><li><code>.cards</code>: flex, que se envuelva, con gap de 16px.</li><li><code>.card</code>: <code>flex: 1 1 200px</code>, padding 16px, radio de 12px, una sombra y fondo blanco.</li></ul>
+## start
+.cards {
+
+}
+
+.card {
+
+}
+## solution
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  background: #eef1f3;
+}
+
+.card {
+  flex: 1 1 200px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+## hint
+<code>flex: 1 1 200px</code> en una sola línea define flex-grow, flex-shrink y flex-basis.
+## tests
+gs(".cards", "display") === "flex" && gs(".cards", "flex-wrap") === "wrap" ::: .cards es flex y se envuelve
+gs(".cards", "row-gap") === "16px" ::: gap de 16px
+gs(".card", "flex-grow") === "1" && gs(".card", "flex-basis") === "200px" ::: .card usa flex: 1 1 200px
+gs(".card", "padding-top") === "16px" && gs(".card", "border-top-left-radius") === "12px" ::: padding 16px y radio de 12px
+gs(".card", "box-shadow") !== "none" ::: Las tarjetas tienen sombra
+
+@@ css-05 | Intermedio | CSS Grid
+## theory
+<p>Grid organiza en <b>dos dimensiones</b>: filas y columnas a la vez. Es la herramienta para maquetar páginas y galerías.</p>
+<ul><li><code>grid-template-columns: repeat(3, 1fr)</code> = 3 columnas iguales.</li><li><code>fr</code> es una fracción del espacio libre.</li><li><code>grid-column: span 2</code> hace que un elemento ocupe dos columnas.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> Grid para la estructura de la página, Flexbox para alinear piezas dentro de los componentes. Se complementan.</p>
+## html
+<div class="galeria">
+  <div class="item destacado">1 destacado</div>
+  <div class="item">2</div><div class="item">3</div>
+  <div class="item">4</div><div class="item">5</div><div class="item">6</div>
+</div>
+<style>:where(.item){background:#d5dbe0;padding:24px;border-radius:8px;font:600 18px system-ui}</style>
+## example
+.rejilla {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 10px;
+}
+## task
+<ul><li><code>.galeria</code>: grid de 3 columnas iguales con gap de 12px.</li><li><code>.destacado</code>: ocupa 2 columnas y tiene fondo <code>#e8251a</code> con texto blanco.</li></ul>
+## start
+.galeria {
+
+}
+
+.destacado {
+
+}
+## solution
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.destacado {
+  grid-column: span 2;
+  background: #e8251a;
+  color: #fff;
+}
+## hint
+<code>grid-column: span 2</code> va en el elemento hijo, no en el contenedor.
+## tests
+gs(".galeria", "display") === "grid" ::: .galeria usa grid
+gs(".galeria", "grid-template-columns").trim().split(/\s+/).length === 3 ::: Tiene 3 columnas
+(() => { const c = gs(".galeria", "grid-template-columns").trim().split(/\s+/).map(parseFloat); return Math.abs(c[0] - c[1]) < 1 && Math.abs(c[1] - c[2]) < 1; })() ::: Las columnas son iguales
+gs(".galeria", "row-gap") === "12px" && gs(".galeria", "column-gap") === "12px" ::: gap de 12px
+d.querySelector(".destacado").offsetWidth > d.querySelectorAll(".item")[1].offsetWidth * 1.8 ::: .destacado ocupa 2 columnas
+gs(".destacado", "background-color") === "rgb(232, 37, 26)" ::: .destacado tiene fondo rojo
+
+@@ css-06 | Intermedio | Diseño responsivo con media queries
+## theory
+<p>Una página responsiva se adapta a cualquier pantalla. Las <code>@media</code> aplican reglas solo cuando se cumple una condición, como el ancho de la ventana.</p>
+<ul><li><code>@media (max-width: 700px) { ... }</code> aplica en pantallas de 700px o menos.</li><li>Mobile-first: estilos base para celular y <code>min-width</code> para pantallas grandes.</li><li><code>img { max-width: 100%; height: auto; }</code> evita imágenes desbordadas.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> prueba con el modo dispositivo de las herramientas de desarrollador (Ctrl+Shift+M en Chrome). Más del 60 % del tráfico web es móvil.</p>
+## html
+<div class="layout">
+  <aside class="sidebar">Menú lateral</aside>
+  <main class="contenido">Contenido principal</main>
+</div>
+<style>.sidebar{background:#d5dbe0;padding:16px}.contenido{background:#eef1f3;padding:16px;min-height:160px}</style>
+## example
+.tarjetas { display: grid; grid-template-columns: 1fr; }
+@media (min-width: 800px) {
+  .tarjetas { grid-template-columns: 1fr 1fr; }
+}
+## task
+<ul><li><code>.layout</code>: grid con columnas <code>240px 1fr</code> y gap de 16px.</li><li>Con <code>@media (max-width: 700px)</code>: <code>.layout</code> pasa a una sola columna (<code>1fr</code>).</li><li>Agrega la regla <code>img { max-width: 100%; }</code>.</li></ul>
+## start
+.layout {
+
+}
+## solution
+img { max-width: 100%; height: auto; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+## hint
+Dentro de la media query solo repites lo que cambia: <code>.layout { grid-template-columns: 1fr; }</code>.
+## tests
+gs(".layout", "display") === "grid" && gs(".layout", "row-gap") === "16px" ::: .layout es grid con gap de 16px
+rules().some(r => r.selectorText === ".layout" && r.style.gridTemplateColumns.replace(/\s+/g, " ").trim() === "240px 1fr") ::: Columnas 240px 1fr en escritorio
+rules().some(r => r.media && /max-width:\s*700px/.test(r.media.mediaText) && [...r.cssRules].some(x => x.selectorText === ".layout" && x.style.gridTemplateColumns.trim() === "1fr")) ::: Una sola columna en pantallas de 700px o menos
+rules().some(r => r.selectorText && /(^|,\s*)img\b/.test(r.selectorText) && r.style.maxWidth === "100%") ::: Las imágenes no se desbordan
+
+@@ css-07 | Avanzado | Variables CSS, estados y transiciones
+## theory
+<p>Las <b>propiedades personalizadas</b> (<code>--primario</code>) guardan valores reutilizables. Se declaran en <code>:root</code> y se leen con <code>var(--primario)</code>. Son la base de los temas y los sistemas de diseño.</p>
+<ul><li>Estados: <code>:hover</code>, <code>:focus-visible</code> (foco con teclado), <code>:active</code>, <code>:disabled</code>.</li><li><code>transition: background-color .2s ease</code> suaviza los cambios.</li><li>Nomenclatura BEM: <code>.btn</code>, <code>.btn--secundario</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> nunca quites el contorno de foco sin poner uno mejor. Las personas que navegan con teclado dependen de él.</p>
+## html
+<button class="btn">Comprar ahora</button>
+<button class="btn btn--secundario">Ver más</button>
+<style>body{display:flex;gap:12px;padding:20px}</style>
+## example
+:root { --acento: #0b5d63; }
+.enlace { color: var(--acento); transition: color .2s; }
+.enlace:hover { color: black; }
+## task
+<ul><li>En <code>:root</code>: <code>--primario: #e8251a</code> y <code>--radio: 8px</code>.</li><li><code>.btn</code>: fondo <code>var(--primario)</code>, texto blanco, sin borde, radio <code>var(--radio)</code>, padding <code>12px 20px</code>, cursor de mano y una transición.</li><li>Un estado <code>.btn:hover</code> y un estado <code>.btn:focus-visible</code> con <code>outline</code>.</li><li><code>.btn--secundario</code>: fondo transparente, texto del color primario y borde de 2px.</li></ul>
+## start
+:root {
+
+}
+
+.btn {
+
+}
+## solution
+:root {
+  --primario: #e8251a;
+  --primario-oscuro: #b5170f;
+  --radio: 8px;
+}
+
+.btn {
+  background: var(--primario);
+  color: #fff;
+  border: none;
+  border-radius: var(--radio);
+  padding: 12px 20px;
+  font: 600 16px system-ui;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover { background: var(--primario-oscuro); }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 3px solid #0b0d0f; outline-offset: 2px; }
+
+.btn--secundario {
+  background: transparent;
+  color: var(--primario);
+  border: 2px solid var(--primario);
+}
+.btn--secundario:hover { background: #fdeceb; }
+## hint
+<code>.btn--secundario</code> va después de <code>.btn</code> para que sus reglas ganen con la misma especificidad.
+## tests
+getComputedStyle(d.documentElement).getPropertyValue("--primario").trim().toLowerCase() === "#e8251a" ::: Existe la variable --primario
+gs(".btn", "background-color") === "rgb(232, 37, 26)" && rules().some(r => r.selectorText === ".btn" && /var\(--primario\)/.test(r.cssText)) ::: .btn usa var(--primario)
+gs(".btn", "color") === "rgb(255, 255, 255)" && gs(".btn", "border-top-style") === "none" ::: Texto blanco y sin borde
+gs(".btn", "border-top-left-radius") === "8px" && gs(".btn", "cursor") === "pointer" ::: Radio de var(--radio) y cursor de mano
+parseFloat(gs(".btn", "transition-duration")) > 0 ::: Tiene transición
+rules().some(r => /\.btn:hover/.test(r.selectorText || "")) && rules().some(r => /\.btn:focus-visible/.test(r.selectorText || "") && /outline/.test(r.cssText)) ::: Define :hover y :focus-visible con outline
+gs(".btn--secundario", "background-color") === "rgba(0, 0, 0, 0)" && gs(".btn--secundario", "border-top-width") === "2px" ::: La variante secundaria es transparente con borde
+
+@@ css-08 | Avanzado | Posicionamiento: una ventana modal
+## theory
+<p><code>position</code> saca elementos del flujo normal:</p>
+<ul><li><code>relative</code>: se mueve respecto a sí mismo y sirve de referencia para sus hijos <code>absolute</code>.</li><li><code>absolute</code>: se ubica respecto al ancestro posicionado más cercano.</li><li><code>fixed</code>: se ubica respecto a la ventana; no se mueve al hacer scroll.</li><li><code>z-index</code> decide qué queda encima. <code>inset: 0</code> equivale a top, right, bottom y left en 0.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> define una escala de z-index (100 menús, 500 alertas, 1000 modales) en lugar de números al azar como 99999.</p>
+## html
+<main><h1>Panel</h1><p>Contenido detrás del modal.</p></main>
+<div class="overlay">
+  <div class="modal">
+    <h2>¿Eliminar el registro?</h2>
+    <p>Esta acción no se puede deshacer.</p>
+    <button class="cerrar" aria-label="Cerrar">×</button>
+  </div>
+</div>
+## example
+.tarjeta { position: relative; }
+.etiqueta { position: absolute; top: 8px; right: 8px; }
+## task
+<ul><li><code>.overlay</code>: fija, cubre toda la ventana (<code>inset: 0</code>), fondo <code>rgb(0 0 0 / .6)</code>, centra su contenido con flex y <code>z-index: 1000</code>.</li><li><code>.modal</code>: relativa, fondo blanco, padding 24px, radio 12px y ancho <code>min(90%, 420px)</code>.</li><li><code>.cerrar</code>: absoluta, a 8px de arriba y 8px de la derecha.</li></ul>
+## start
+.overlay {
+
+}
+
+.modal {
+
+}
+
+.cerrar {
+
+}
+## solution
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  position: relative;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  width: min(90%, 420px);
+}
+
+.cerrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+## hint
+Para que <code>.cerrar</code> se ubique dentro de la ventana, <code>.modal</code> debe ser <code>position: relative</code>.
+## tests
+gs(".overlay", "position") === "fixed" && gs(".overlay", "z-index") === "1000" ::: .overlay es fija con z-index 1000
+Math.round(d.querySelector(".overlay").getBoundingClientRect().width) === w.innerWidth && Math.round(d.querySelector(".overlay").getBoundingClientRect().height) === w.innerHeight ::: .overlay cubre toda la ventana
+gs(".overlay", "display") === "flex" && gs(".overlay", "align-items") === "center" && gs(".overlay", "justify-content") === "center" ::: .overlay centra la ventana
+gs(".modal", "position") === "relative" && gs(".modal", "background-color") === "rgb(255, 255, 255)" ::: .modal es relativa con fondo blanco
+gs(".cerrar", "position") === "absolute" && gs(".cerrar", "top") === "8px" && gs(".cerrar", "right") === "8px" ::: .cerrar está en la esquina superior derecha
+(() => { const m = d.querySelector(".modal").getBoundingClientRect(), o = d.querySelector(".overlay").getBoundingClientRect(); return Math.abs((m.left + m.width / 2) - (o.width / 2)) < 2 && m.width <= 480; })() ::: La ventana está centrada y no excede su ancho máximo
+
+@@ css-09 | Profesional | Proyecto: layout de dashboard con tema oscuro
+## theory
+<p>Proyecto integrador: el esqueleto de un panel administrativo con <code>grid-template-areas</code>, tarjetas KPI que se adaptan solas y un tema oscuro automático con variables.</p>
+<ul><li><code>grid-template-areas</code> dibuja el layout con nombres: muy legible.</li><li><code>repeat(auto-fit, minmax(150px, 1fr))</code>: tantas columnas como quepan.</li><li><code>@media (prefers-color-scheme: dark)</code> detecta el tema del sistema.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> si todos los colores salen de variables, el modo oscuro es solo redefinir esas variables. Cero reglas duplicadas.</p>
+## html
+<div class="app">
+  <header class="cabecera">Panel de ventas</header>
+  <nav class="lateral">Inicio · Ventas · Clientes</nav>
+  <main class="principal">
+    <div class="kpis">
+      <div class="kpi"><small>Ventas hoy</small><b>$4,2 M</b></div>
+      <div class="kpi"><small>Pedidos</small><b>128</b></div>
+      <div class="kpi"><small>Clientes nuevos</small><b>17</b></div>
+    </div>
+  </main>
+  <footer class="pie">© 2026</footer>
+</div>
+<style>body{margin:0;font-family:system-ui}.kpi b{display:block;font-size:24px}</style>
+## example
+.pagina {
+  display: grid;
+  grid-template-areas:
+    "arriba arriba"
+    "menu   centro";
+}
+.encabezado { grid-area: arriba; }
+## task
+<ul><li>En <code>:root</code> define <code>--fondo</code>, <code>--texto</code> y <code>--panel</code>, y redefínelas dentro de <code>@media (prefers-color-scheme: dark)</code>.</li><li><code>.app</code>: grid con áreas <code>"cab cab" "lat prin" "pie pie"</code>, columnas <code>220px 1fr</code>, <code>min-height: 100vh</code> y fondo <code>var(--fondo)</code>.</li><li>Asigna <code>grid-area</code>: cabecera → <code>cab</code>, lateral → <code>lat</code>, principal → <code>prin</code>, pie → <code>pie</code>.</li><li><code>.kpis</code>: grid con <code>repeat(auto-fit, minmax(150px, 1fr))</code> y gap.</li></ul>
+## start
+:root {
+
+}
+
+.app {
+
+}
+## solution
+:root {
+  --fondo: #eef1f3;
+  --texto: #0b0d0f;
+  --panel: #ffffff;
+  --acento: #e8251a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #16191c;
+    --texto: #eef1f3;
+    --panel: #22272b;
+  }
+}
+
+.app {
+  display: grid;
+  grid-template-areas:
+    "cab cab"
+    "lat prin"
+    "pie pie";
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.cabecera { grid-area: cab; padding: 16px; background: var(--acento); color: #fff; font-weight: 700; }
+.lateral  { grid-area: lat; padding: 16px; background: var(--panel); }
+.principal { grid-area: prin; padding: 16px; }
+.pie      { grid-area: pie; padding: 12px 16px; font-size: 14px; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.kpi { background: var(--panel); padding: 16px; border-radius: 10px; }
+## hint
+Cada cadena de <code>grid-template-areas</code> es una fila; los nombres repetidos hacen que el área ocupe varias columnas.
+## tests
+gs(".app", "display") === "grid" && /cab/.test(gs(".app", "grid-template-areas")) && /prin/.test(gs(".app", "grid-template-areas")) ::: .app usa grid-template-areas
+gs(".cabecera", "grid-row-start") === "cab" && gs(".lateral", "grid-row-start") === "lat" && gs(".principal", "grid-row-start") === "prin" && gs(".pie", "grid-row-start") === "pie" ::: Cada zona tiene su grid-area
+parseFloat(gs(".app", "grid-template-columns").split(" ")[0]) === 220 ::: La columna lateral mide 220px
+d.querySelector(".app").offsetHeight >= w.innerHeight ::: .app ocupa al menos el alto de la ventana
+rules().some(r => r.selectorText === ".kpis" && /auto-fit/.test(r.style.gridTemplateColumns) && /minmax\(\s*150px/.test(r.style.gridTemplateColumns)) ::: .kpis usa auto-fit con minmax(150px, 1fr)
+["--fondo", "--texto", "--panel"].every(v => getComputedStyle(d.documentElement).getPropertyValue(v).trim()) ::: Define --fondo, --texto y --panel
+rules().some(r => r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText) && /--fondo/.test(r.cssText)) ::: Redefine las variables para el tema oscuro
+rules().some(r => r.selectorText === ".app" && /var\(--fondo\)/.test(r.cssText)) ::: .app usa var(--fondo)
+</script>
+
+<!-- ================= CONTENIDO: JAVA ================= -->
+<script type="text/plain" id="d-java">
+@@ java-01 | Principiante | Estructura de un programa y salida por consola
+## theory
+<p>En Java todo vive dentro de una clase. El programa arranca en el método <code>main</code>. Es un lenguaje compilado y de tipado estático: <code>javac</code> revisa los tipos antes de ejecutar y atrapa muchos errores temprano.</p>
+<ul><li>El nombre de la clase pública debe coincidir con el del archivo: <code>Main</code> → <code>Main.java</code>.</li><li><code>System.out.println</code> imprime con salto de línea; <code>printf</code> imprime con formato (<code>%d</code> enteros, <code>%s</code> textos, <code>%.2f</code> decimales).</li><li>Cada instrucción termina en <code>;</code> y los bloques van entre <code>{ }</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> clases en PascalCase (<code>CuentaBancaria</code>), métodos y variables en camelCase, constantes en MAYÚSCULAS.</p>
+## example
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hola desde Java");
+        System.out.printf("Tengo %d años y mido %.2f m%n", 25, 1.75);
+    }
+}
+## task
+<p>Escribe la clase pública <code>Main</code> con su método <code>main</code> que:</p>
+<ul><li>Imprima exactamente <code>Hola, Java</code> con <code>println</code>.</li><li>Imprima tu nombre con otro <code>println</code>.</li><li>Use <code>printf</code> con <code>%d</code> para mostrar un número.</li></ul>
+## output
+Hola, Java
+Ana
+Este es mi programa número 1
+## start
+// Escribe la clase Main aquí
+## solution
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hola, Java");
+        System.out.println("Ana");
+        System.out.printf("Este es mi programa número %d%n", 1);
+    }
+}
+## hint
+La firma exacta es <code>public static void main(String[] args)</code>.
+## tests
+/public\s+class\s+Main\s*\{/ ::: Existe la clase pública Main
+/public\s+static\s+void\s+main\s*\(\s*String\s*(\[\s*\]\s*\w+|\.\.\.\s*\w+|\w+\s*\[\s*\])\s*\)/ ::: El método main tiene la firma correcta
+/System\.out\.println\(\s*"Hola, Java"\s*\)\s*;/ ::: Imprime exactamente "Hola, Java"
+/System\.out\.println\([^;]*\)\s*;[\s\S]*System\.out\.println\([^;]*\)\s*;/ ::: Usa println al menos dos veces
+/System\.out\.printf\(\s*"[^"]*%d[^"]*"\s*,/ ::: Usa printf con %d
+
+@@ java-02 | Principiante | Variables, tipos primitivos y conversión
+## theory
+<p>Java exige declarar el tipo de cada variable. Los tipos primitivos más usados son <code>int</code>, <code>long</code>, <code>double</code>, <code>boolean</code> y <code>char</code>; <code>String</code> es un objeto.</p>
+<ul><li><code>final</code> crea una constante que no se puede reasignar.</li><li>Conversión explícita (<em>cast</em>): <code>(int) 9.99</code> da <code>9</code>, porque trunca.</li><li><code>var</code> (Java 10+) infiere el tipo en variables locales: <code>var total = 0.0;</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> para dinero real usa <code>BigDecimal</code>, no <code>double</code>: <code>0.1 + 0.2</code> no da exactamente <code>0.3</code>. Aquí usamos double por simplicidad.</p>
+## example
+public class Main {
+    public static void main(String[] args) {
+        final int DIAS_SEMANA = 7;
+        double promedio = 4.37;
+        int redondeado = (int) Math.round(promedio);
+        String mensaje = "Promedio: " + promedio;
+        System.out.println(mensaje + " → " + redondeado + " (" + DIAS_SEMANA + " días)");
+    }
+}
+## task
+<p>Dentro de <code>main</code> declara:</p>
+<ul><li><code>int edad</code>, <code>double precio</code>, <code>boolean activo</code> y <code>String nombre</code> con valores.</li><li>La constante <code>final double IVA = 0.19;</code>.</li><li><code>double total = precio * (1 + IVA);</code></li><li>Imprime el total convertido a <code>int</code> con un cast.</li></ul>
+## output
+Ana (25) - activo: true
+Total: 23789
+## start
+public class Main {
+    public static void main(String[] args) {
+
+    }
+}
+## solution
+public class Main {
+    public static void main(String[] args) {
+        final double IVA = 0.19;
+        int edad = 25;
+        double precio = 19990.5;
+        boolean activo = true;
+        String nombre = "Ana";
+
+        double total = precio * (1 + IVA);
+
+        System.out.println(nombre + " (" + edad + ") - activo: " + activo);
+        System.out.println("Total: " + (int) total);
+    }
+}
+## hint
+El cast se escribe antes del valor: <code>(int) total</code>.
+## tests
+/\bint\s+edad\s*=\s*\d+\s*;/ ::: Declara int edad
+/\bdouble\s+precio\s*=\s*[\d.]+\s*;/ ::: Declara double precio
+/\bboolean\s+activo\s*=\s*(true|false)\s*;/ ::: Declara boolean activo
+/\bString\s+nombre\s*=\s*"[^"]*"\s*;/ ::: Declara String nombre
+/\bfinal\s+double\s+IVA\s*=\s*0\.19\s*;/ ::: Declara la constante IVA
+/\bdouble\s+total\s*=\s*precio\s*\*\s*\(\s*1\s*\+\s*IVA\s*\)\s*;/ ::: Calcula el total con IVA
+/\(\s*int\s*\)\s*\(?\s*total/ ::: Convierte el total con un cast a int
+
+@@ java-03 | Principiante | Condicionales y switch moderno
+## theory
+<p><code>if / else if / else</code> funciona igual que en otros lenguajes. Desde Java 14, el <code>switch</code> con flechas (<code>-&gt;</code>) es una <em>expresión</em>: devuelve un valor y no necesita <code>break</code>.</p>
+<ul><li>Compara textos con <code>.equals()</code>, nunca con <code>==</code> (compara referencias, no contenido).</li><li>Varios casos en una línea: <code>case "SABADO", "DOMINGO" -&gt; ...</code>.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> los métodos <code>static</code> que reciben datos y devuelven un resultado son fáciles de probar con JUnit.</p>
+## example
+public class Main {
+    static String tipo(int n) {
+        return n % 2 == 0 ? "par" : "impar";
+    }
+    public static void main(String[] args) {
+        String color = "ROJO";
+        String accion = switch (color) {
+            case "VERDE" -> "Avanza";
+            case "AMARILLO" -> "Precaución";
+            default -> "Detente";
+        };
+        System.out.println(tipo(7) + " / " + accion);
+    }
+}
+## task
+<ul><li><code>static String clasificarNota(double nota)</code>: <code>"Inválida"</code> fuera de 0–5, <code>"Excelente"</code> desde 4.5, <code>"Aprobado"</code> desde 3.0, si no <code>"Reprobado"</code>. Usa <code>if / else if</code>.</li><li><code>static String tipoDia(String dia)</code> con un <b>switch de flechas</b> que devuelva <code>"Fin de semana"</code> para <code>"SABADO"</code> y <code>"DOMINGO"</code>, y <code>"Laboral"</code> para el resto.</li><li>Llama a ambos desde <code>main</code>.</li></ul>
+## output
+Excelente
+Fin de semana
+## start
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+}
+## solution
+public class Main {
+
+    static String clasificarNota(double nota) {
+        if (nota < 0 || nota > 5) {
+            return "Inválida";
+        } else if (nota >= 4.5) {
+            return "Excelente";
+        } else if (nota >= 3.0) {
+            return "Aprobado";
+        }
+        return "Reprobado";
+    }
+
+    static String tipoDia(String dia) {
+        return switch (dia) {
+            case "SABADO", "DOMINGO" -> "Fin de semana";
+            default -> "Laboral";
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(clasificarNota(4.8));
+        System.out.println(tipoDia("SABADO"));
+    }
+}
+## hint
+<code>return switch (dia) { case "SABADO", "DOMINGO" -&gt; "Fin de semana"; default -&gt; "Laboral"; };</code> (fíjate en el <code>;</code> final).
+## tests
+/static\s+String\s+clasificarNota\s*\(\s*double\s+\w+\s*\)/ ::: Existe clasificarNota(double)
+/else\s+if\s*\(/ ::: Usa else if
+/"Inválida"[\s\S]*"Excelente"|"Excelente"[\s\S]*"Inválida"/ ::: Devuelve "Inválida" y "Excelente"
+/"Aprobado"/.test(code) && /"Reprobado"/.test(code) ::: Devuelve "Aprobado" y "Reprobado"
+/static\s+String\s+tipoDia\s*\(\s*String\s+\w+\s*\)/ ::: Existe tipoDia(String)
+/switch\s*\(\s*\w+\s*\)\s*\{[\s\S]*?case\s+"SABADO"\s*,\s*"DOMINGO"\s*->/ ::: Usa switch con flechas y casos agrupados
+/default\s*->\s*"Laboral"/ ::: El caso por defecto es "Laboral"
+/clasificarNota\s*\([^)]*\)[\s\S]*tipoDia\s*\(|tipoDia\s*\([^)]*\)[\s\S]*clasificarNota\s*\(/ ::: main llama a los dos métodos
+
+@@ java-04 | Principiante | Bucles y arreglos
+## theory
+<p>Un arreglo tiene tamaño fijo y un solo tipo: <code>int[] notas = {4, 3, 5};</code>. Su longitud está en <code>notas.length</code> (sin paréntesis).</p>
+<ul><li><code>for (int i = 0; i &lt; arr.length; i++)</code> cuando necesitas el índice.</li><li><code>for (int n : arr)</code> (for-each) para recorrer valores.</li><li><code>while</code> y <code>do-while</code> para repeticiones con condición.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> el error <code>ArrayIndexOutOfBoundsException</code> casi siempre viene de usar <code>&lt;=</code> en lugar de <code>&lt;</code> con <code>length</code>.</p>
+## example
+public class Main {
+    public static void main(String[] args) {
+        String[] frutas = {"mango", "lulo", "guayaba"};
+        for (int i = 0; i < frutas.length; i++) {
+            System.out.println(i + ": " + frutas[i]);
+        }
+        for (String f : frutas) System.out.print(f.toUpperCase() + " ");
+    }
+}
+## task
+<ul><li>En <code>main</code> crea <code>int[] notas = {4, 3, 5, 2, 4};</code>.</li><li><code>static double promedio(int[] arr)</code> usando <b>for-each</b>.</li><li><code>static int maximo(int[] arr)</code> usando un <b>for clásico</b> con índice.</li><li>Una cuenta regresiva del 3 al 1 con <code>while</code>.</li></ul>
+## output
+Promedio: 3.6
+Máximo: 5
+3
+2
+1
+## start
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+}
+## solution
+public class Main {
+
+    static double promedio(int[] arr) {
+        int suma = 0;
+        for (int n : arr) {
+            suma += n;
+        }
+        return (double) suma / arr.length;
+    }
+
+    static int maximo(int[] arr) {
+        int max = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) max = arr[i];
+        }
+        return max;
+    }
+
+    public static void main(String[] args) {
+        int[] notas = {4, 3, 5, 2, 4};
+        System.out.println("Promedio: " + promedio(notas));
+        System.out.println("Máximo: " + maximo(notas));
+
+        int cuenta = 3;
+        while (cuenta > 0) {
+            System.out.println(cuenta);
+            cuenta--;
+        }
+    }
+}
+## hint
+Para no perder decimales en el promedio convierte antes de dividir: <code>(double) suma / arr.length</code>.
+## tests
+/int\s*\[\s*\]\s*notas\s*=\s*\{[^}]*\}/ ::: Declara el arreglo notas
+/static\s+double\s+promedio\s*\(\s*int\s*\[\s*\]\s*\w+\s*\)/ ::: Existe promedio(int[])
+/for\s*\(\s*int\s+\w+\s*:\s*\w+\s*\)/ ::: Usa un for-each
+/static\s+int\s+maximo\s*\(\s*int\s*\[\s*\]\s*\w+\s*\)/ ::: Existe maximo(int[])
+/for\s*\(\s*int\s+\w+\s*=\s*\d+\s*;\s*\w+\s*<\s*\w+\.length\s*;/ ::: Usa un for clásico con .length
+/while\s*\([^)]*\)/ ::: Usa un while
+/\(\s*double\s*\)/ ::: Evita la división entera con un cast a double
+
+@@ java-05 | Intermedio | Clases, constructores y encapsulamiento
+## theory
+<p>Encapsular es ocultar los datos (<code>private</code>) y exponer solo operaciones seguras (<code>public</code>). Así el objeto controla sus propias reglas.</p>
+<ul><li>El constructor tiene el nombre de la clase y no devuelve nada.</li><li><code>this.nombre = nombre;</code> distingue el atributo del parámetro.</li><li>Los <em>getters</em> exponen valores; los métodos de negocio (<code>vender</code>) los cambian con validación.</li><li><code>@Override toString()</code> define cómo se imprime el objeto.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> no generes setters para todo por costumbre. Expón solo lo que el negocio necesita; un <code>setStock</code> libre permitiría stock negativo.</p>
+## example
+class Persona {
+    private final String nombre;
+    Persona(String nombre) { this.nombre = nombre; }
+    public String getNombre() { return nombre; }
+    @Override
+    public String toString() { return "Persona(" + nombre + ")"; }
+}
+## task
+<p>Crea la clase <code>Producto</code> (puede ir en el mismo archivo, sin <code>public</code>):</p>
+<ul><li>Atributos privados: <code>String nombre</code>, <code>double precio</code>, <code>int stock</code>.</li><li>Constructor que lance <code>IllegalArgumentException</code> si el precio es negativo.</li><li>Getters <code>getNombre()</code>, <code>getPrecio()</code>, <code>getStock()</code>.</li><li><code>void vender(int cantidad)</code> que lance <code>IllegalStateException</code> si no hay stock suficiente.</li><li><code>@Override public String toString()</code>.</li></ul>
+<p>En <code>Main</code>, crea un producto, véndelo e imprímelo.</p>
+## output
+Teclado - $120000.0 (quedan 3)
+## start
+class Producto {
+
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+    }
+}
+## solution
+class Producto {
+    private final String nombre;
+    private double precio;
+    private int stock;
+
+    public Producto(String nombre, double precio, int stock) {
+        if (precio < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo");
+        }
+        this.nombre = nombre;
+        this.precio = precio;
+        this.stock = stock;
+    }
+
+    public String getNombre() { return nombre; }
+    public double getPrecio() { return precio; }
+    public int getStock() { return stock; }
+
+    public void vender(int cantidad) {
+        if (cantidad > stock) {
+            throw new IllegalStateException("Stock insuficiente");
+        }
+        stock -= cantidad;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " - $" + precio + " (quedan " + stock + ")";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Producto teclado = new Producto("Teclado", 120000, 5);
+        teclado.vender(2);
+        System.out.println(teclado);
+    }
+}
+## hint
+Lanza la excepción al inicio del constructor: <code>if (precio &lt; 0) throw new IllegalArgumentException("...");</code>.
+## tests
+/class\s+Producto\s*\{/ ::: Existe la clase Producto
+/private\s+(final\s+)?String\s+nombre\s*;/.test(code) && /private\s+(final\s+)?double\s+precio\s*;/.test(code) && /private\s+(final\s+)?int\s+stock\s*;/.test(code) ::: Los tres atributos son privados
+/(public\s+)?Producto\s*\(\s*String\s+\w+\s*,\s*double\s+\w+\s*,\s*int\s+\w+\s*\)\s*\{/ ::: Tiene constructor (String, double, int)
+/this\.nombre\s*=/ ::: Usa this para asignar atributos
+/throw\s+new\s+IllegalArgumentException\s*\(/ ::: Valida el precio con IllegalArgumentException
+/getNombre\s*\(\s*\)/.test(code) && /getPrecio\s*\(\s*\)/.test(code) && /getStock\s*\(\s*\)/.test(code) ::: Tiene los tres getters
+/void\s+vender\s*\(\s*int\s+\w+\s*\)[\s\S]*throw\s+new\s+IllegalStateException/ ::: vender valida el stock con IllegalStateException
+/@Override\s*public\s+String\s+toString\s*\(\s*\)/ ::: Sobrescribe toString
+/new\s+Producto\s*\(/ ::: main crea un Producto
+
+@@ java-06 | Intermedio | Herencia, interfaces y polimorfismo
+## theory
+<p>Una <b>interfaz</b> es un contrato: dice <em>qué</em> métodos existen sin decir <em>cómo</em>. Cada clase que la implementa da su propia versión. El <b>polimorfismo</b> permite tratar objetos distintos con el mismo tipo.</p>
+<ul><li><code>interface Figura { double area(); }</code></li><li><code>class Circulo implements Figura</code></li><li><code>abstract class</code> + <code>extends</code> comparten código entre clases parecidas.</li><li><code>@Override</code> pide al compilador que verifique que sí estás sobrescribiendo.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> programa contra interfaces (<code>List&lt;Figura&gt;</code>), no contra implementaciones. Puedes agregar figuras nuevas sin tocar el código que las usa (principio abierto/cerrado de SOLID).</p>
+## example
+interface Saludador { String saludar(); }
+class Formal implements Saludador {
+    @Override public String saludar() { return "Buenos días"; }
+}
+class Informal implements Saludador {
+    @Override public String saludar() { return "¡Quiubo!"; }
+}
+## task
+<ul><li><code>interface Figura</code> con <code>double area();</code> y <code>String nombre();</code>.</li><li><code>class Circulo implements Figura</code> (radio) y <code>class Rectangulo implements Figura</code> (base, altura), con <code>@Override</code>. Usa <code>Math.PI</code>.</li><li>En <code>main</code>: una <code>List&lt;Figura&gt;</code> con ambas figuras y un for-each que imprima nombre y área con <code>printf</code>.</li></ul>
+## output
+Círculo: 78.54
+Rectángulo: 12.00
+## start
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+
+    }
+}
+## solution
+import java.util.List;
+
+interface Figura {
+    double area();
+    String nombre();
+}
+
+class Circulo implements Figura {
+    private final double radio;
+    Circulo(double radio) { this.radio = radio; }
+
+    @Override public double area() { return Math.PI * radio * radio; }
+    @Override public String nombre() { return "Círculo"; }
+}
+
+class Rectangulo implements Figura {
+    private final double base, altura;
+    Rectangulo(double base, double altura) { this.base = base; this.altura = altura; }
+
+    @Override public double area() { return base * altura; }
+    @Override public String nombre() { return "Rectángulo"; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List<Figura> figuras = List.of(new Circulo(5), new Rectangulo(3, 4));
+        for (Figura f : figuras) {
+            System.out.printf("%s: %.2f%n", f.nombre(), f.area());
+        }
+    }
+}
+## hint
+<code>List.of(new Circulo(5), new Rectangulo(3, 4))</code> crea una lista inmutable del tipo <code>List&lt;Figura&gt;</code>.
+## tests
+/interface\s+Figura\s*\{[\s\S]*double\s+area\s*\(\s*\)\s*;[\s\S]*\}/ ::: La interfaz Figura declara area()
+/String\s+nombre\s*\(\s*\)\s*;/ ::: La interfaz declara nombre()
+/class\s+Circulo\s+implements\s+Figura/ ::: Circulo implementa Figura
+/class\s+Rectangulo\s+implements\s+Figura/ ::: Rectangulo implementa Figura
+(code.match(/@Override/g) || []).length >= 4 ::: Usa @Override en las implementaciones
+/Math\.PI/ ::: Usa Math.PI
+/List\s*<\s*Figura\s*>\s+\w+\s*=/ ::: Declara una List<Figura>
+/for\s*\(\s*Figura\s+\w+\s*:\s*\w+\s*\)/ ::: Recorre las figuras de forma polimórfica
+
+@@ java-07 | Intermedio | Colecciones y genéricos
+## theory
+<p>Las colecciones crecen dinámicamente. Las tres que más usarás:</p>
+<ul><li><code>List&lt;T&gt;</code> (<code>ArrayList</code>): ordenada y con duplicados.</li><li><code>Set&lt;T&gt;</code> (<code>HashSet</code>): sin duplicados.</li><li><code>Map&lt;K, V&gt;</code> (<code>HashMap</code>): pares clave-valor; <code>getOrDefault</code> y <code>merge</code> facilitan los conteos.</li></ul>
+<p>Los <b>genéricos</b> (<code>&lt;T&gt;</code>) dejan escribir código reutilizable con tipos seguros.</p>
+<p class="pro"><b>Práctica profesional:</b> declara la variable con la interfaz (<code>List&lt;String&gt; x = new ArrayList&lt;&gt;()</code>) para poder cambiar la implementación sin tocar el resto del código.</p>
+## example
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> edades = new HashMap<>();
+        edades.put("Ana", 30);
+        edades.merge("Ana", 1, Integer::sum);
+        System.out.println(edades.getOrDefault("Luis", 0) + " " + edades);
+    }
+}
+## task
+<ul><li><code>List&lt;String&gt; palabras = new ArrayList&lt;&gt;()</code> con al menos 5 palabras (algunas repetidas).</li><li>Un <code>Map&lt;String, Integer&gt;</code> con <code>HashMap</code> que cuente cuántas veces aparece cada una (usa <code>merge</code> o <code>getOrDefault</code>).</li><li>Un <code>Set&lt;String&gt;</code> con <code>HashSet</code> de palabras únicas.</li><li>Un método genérico <code>static &lt;T&gt; T primero(List&lt;T&gt; lista)</code>.</li></ul>
+## output
+{java=2, python=2, html=1}
+Únicas: 3
+Primera: java
+## start
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+}
+## solution
+import java.util.*;
+
+public class Main {
+
+    static <T> T primero(List<T> lista) {
+        if (lista.isEmpty()) throw new NoSuchElementException("Lista vacía");
+        return lista.get(0);
+    }
+
+    public static void main(String[] args) {
+        List<String> palabras = new ArrayList<>(List.of("java", "python", "java", "html", "python"));
+
+        Map<String, Integer> conteo = new HashMap<>();
+        for (String p : palabras) {
+            conteo.merge(p, 1, Integer::sum);
+        }
+
+        Set<String> unicas = new HashSet<>(palabras);
+
+        System.out.println(conteo);
+        System.out.println("Únicas: " + unicas.size());
+        System.out.println("Primera: " + primero(palabras));
+    }
+}
+## hint
+<code>conteo.merge(p, 1, Integer::sum)</code> pone 1 si la clave no existe o suma 1 si ya existe.
+## tests
+/import\s+java\.util\.(\*|List|ArrayList)/ ::: Importa java.util
+/List\s*<\s*String\s*>\s+\w+\s*=\s*new\s+ArrayList\s*<\s*>/ ::: Declara List<String> con ArrayList
+/Map\s*<\s*String\s*,\s*Integer\s*>\s+\w+\s*=\s*new\s+HashMap\s*<\s*>/ ::: Declara Map<String, Integer> con HashMap
+/\.merge\s*\(|\.getOrDefault\s*\(/ ::: Cuenta con merge o getOrDefault
+/Set\s*<\s*String\s*>\s+\w+\s*=\s*new\s+HashSet\s*<\s*>/ ::: Declara Set<String> con HashSet
+/static\s+<\s*T\s*>\s+T\s+primero\s*\(\s*List\s*<\s*T\s*>\s+\w+\s*\)/ ::: Existe el método genérico primero
+
+@@ java-08 | Avanzado | Excepciones propias y Streams
+## theory
+<p><b>Excepciones verificadas</b> (extienden <code>Exception</code>) obligan a quien llama a manejarlas con <code>try/catch</code> o a declararlas con <code>throws</code>. Úsalas para fallos de negocio esperables.</p>
+<p>La <b>API de Streams</b> procesa colecciones de forma declarativa: <code>filter</code>, <code>map</code>, <code>sorted</code>, <code>collect</code>, <code>mapToDouble(...).sum()</code>.</p>
+<p class="pro"><b>Práctica profesional:</b> los streams brillan en transformaciones de datos; para lógica con muchos efectos secundarios, un bucle normal suele ser más claro.</p>
+## example
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<Integer> nums = List.of(5, 12, 8, 21);
+        List<Integer> dobles = nums.stream()
+                .filter(n -> n > 6)
+                .map(n -> n * 2)
+                .toList();
+        System.out.println(dobles);
+    }
+}
+## task
+<ul><li><code>class SaldoInsuficienteException extends Exception</code> con constructor que reciba el mensaje.</li><li><code>static double retirar(double saldo, double monto) throws SaldoInsuficienteException</code>.</li><li>En <code>main</code>, llama a <code>retirar</code> dentro de <code>try/catch/finally</code>.</li><li>Con <code>record Empleado(String nombre, double salario)</code> y una lista: obtén con streams los nombres de quienes ganan más de 3.000.000 (<code>filter</code> + <code>map</code> + <code>toList</code> o <code>collect</code>) y la nómina total con <code>mapToDouble(...).sum()</code>.</li></ul>
+## output
+Error: Saldo insuficiente para retirar 500000.0
+Operación finalizada
+[Ana, Sofía]
+Nómina: 1.04E7
+## start
+import java.util.List;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+}
+## solution
+import java.util.List;
+
+class SaldoInsuficienteException extends Exception {
+    public SaldoInsuficienteException(String mensaje) {
+        super(mensaje);
+    }
+}
+
+record Empleado(String nombre, double salario) {}
+
+public class Main {
+
+    static double retirar(double saldo, double monto) throws SaldoInsuficienteException {
+        if (monto > saldo) {
+            throw new SaldoInsuficienteException("Saldo insuficiente para retirar " + monto);
+        }
+        return saldo - monto;
+    }
+
+    public static void main(String[] args) {
+        try {
+            retirar(100000, 500000);
+        } catch (SaldoInsuficienteException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Operación finalizada");
+        }
+
+        List<Empleado> equipo = List.of(
+                new Empleado("Ana", 4200000),
+                new Empleado("Luis", 2500000),
+                new Empleado("Sofía", 3700000));
+
+        List<String> altos = equipo.stream()
+                .filter(e -> e.salario() > 3_000_000)
+                .map(Empleado::nombre)
+                .toList();
+
+        double nomina = equipo.stream().mapToDouble(Empleado::salario).sum();
+
+        System.out.println(altos);
+        System.out.println("Nómina: " + nomina);
+    }
+}
+## hint
+Un <code>record</code> genera automáticamente constructor y accesores: <code>e.salario()</code>, <code>Empleado::nombre</code>.
+## tests
+/class\s+SaldoInsuficienteException\s+extends\s+Exception/ ::: La excepción propia extiende Exception
+/super\s*\(\s*\w+\s*\)/ ::: El constructor llama a super(mensaje)
+/static\s+double\s+retirar\s*\([^)]*\)\s*throws\s+SaldoInsuficienteException/ ::: retirar declara throws
+/throw\s+new\s+SaldoInsuficienteException\s*\(/ ::: retirar lanza la excepción
+/try\s*\{[\s\S]*\}\s*catch\s*\(\s*SaldoInsuficienteException\s+\w+\s*\)[\s\S]*finally\s*\{/ ::: Usa try/catch/finally
+/record\s+Empleado\s*\(\s*String\s+\w+\s*,\s*double\s+\w+\s*\)/ ::: Declara el record Empleado
+/\.stream\(\)[\s\S]*?\.filter\s*\([\s\S]*?\.map\s*\([\s\S]*?\.(toList\s*\(\s*\)|collect\s*\()/ ::: Usa stream con filter, map y toList/collect
+/\.mapToDouble\s*\([\s\S]*?\.sum\s*\(\s*\)/ ::: Suma la nómina con mapToDouble().sum()
+
+@@ java-09 | Profesional | Proyecto: inventario por capas
+## theory
+<p>Proyecto integrador con la arquitectura que verás en Spring Boot: <b>modelo</b> (record), <b>repositorio</b> (interfaz + implementación) y <b>servicio</b> (reglas de negocio) con inyección de dependencias por constructor.</p>
+<ul><li><code>Optional&lt;T&gt;</code> expresa "puede que no exista" sin devolver <code>null</code>.</li><li>El servicio depende de la <em>interfaz</em>, no de la clase concreta: mañana cambias memoria por MySQL sin tocar el servicio.</li></ul>
+<p class="pro"><b>Práctica profesional:</b> esto es la "D" de SOLID (inversión de dependencias). Es exactamente lo que hace Spring cuando ves <code>@Service</code> y <code>@Repository</code>.</p>
+## example
+import java.util.Optional;
+
+public class Main {
+    static Optional<String> buscar(String clave) {
+        return clave.equals("a") ? Optional.of("Encontrado") : Optional.empty();
+    }
+    public static void main(String[] args) {
+        System.out.println(buscar("a").orElse("No existe"));
+        System.out.println(buscar("z").orElse("No existe"));
+    }
+}
+## task
+<ul><li><code>record Producto(String sku, String nombre, double precio, int stock)</code>.</li><li><code>interface ProductoRepositorio</code> con <code>void guardar(Producto p)</code>, <code>Optional&lt;Producto&gt; buscarPorSku(String sku)</code> y <code>List&lt;Producto&gt; todos()</code>.</li><li><code>class RepositorioEnMemoria implements ProductoRepositorio</code> con un <code>Map</code>.</li><li><code>class InventarioServicio</code> con <code>private final ProductoRepositorio repo</code> recibido por constructor; métodos <code>double valorTotal()</code> (stream) y <code>List&lt;Producto&gt; bajoStock(int limite)</code>.</li><li><code>main</code> que arme todo, use <code>buscarPorSku(...).orElseThrow()</code> o <code>orElse</code>, e imprima resultados.</li></ul>
+## output
+Valor total: $2205000.0
+Bajo stock: [Monitor]
+Encontrado: Teclado
+## start
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+    }
+}
+## solution
+import java.util.*;
+
+record Producto(String sku, String nombre, double precio, int stock) {}
+
+interface ProductoRepositorio {
+    void guardar(Producto p);
+    Optional<Producto> buscarPorSku(String sku);
+    List<Producto> todos();
+}
+
+class RepositorioEnMemoria implements ProductoRepositorio {
+    private final Map<String, Producto> datos = new LinkedHashMap<>();
+
+    @Override public void guardar(Producto p) { datos.put(p.sku(), p); }
+    @Override public Optional<Producto> buscarPorSku(String sku) { return Optional.ofNullable(datos.get(sku)); }
+    @Override public List<Producto> todos() { return List.copyOf(datos.values()); }
+}
+
+class InventarioServicio {
+    private final ProductoRepositorio repo;
+
+    InventarioServicio(ProductoRepositorio repo) {
+        this.repo = repo;
+    }
+
+    double valorTotal() {
+        return repo.todos().stream().mapToDouble(p -> p.precio() * p.stock()).sum();
+    }
+
+    List<Producto> bajoStock(int limite) {
+        return repo.todos().stream().filter(p -> p.stock() < limite).toList();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ProductoRepositorio repo = new RepositorioEnMemoria();
+        repo.guardar(new Producto("T-01", "Teclado", 120000, 10));
+        repo.guardar(new Producto("M-02", "Mouse", 45000, 9));
+        repo.guardar(new Producto("P-03", "Monitor", 800000, 1));
+
+        InventarioServicio servicio = new InventarioServicio(repo);
+
+        System.out.println("Valor total: $" + servicio.valorTotal());
+        System.out.println("Bajo stock: " + servicio.bajoStock(3).stream().map(Producto::nombre).toList());
+
+        Producto p = repo.buscarPorSku("T-01").orElseThrow();
+        System.out.println("Encontrado: " + p.nombre());
+    }
+}
+## hint
+<code>Optional.ofNullable(mapa.get(sku))</code> convierte un posible <code>null</code> en un Optional.
+## tests
+/record\s+Producto\s*\(\s*String\s+sku\s*,\s*String\s+nombre\s*,\s*double\s+precio\s*,\s*int\s+stock\s*\)/ ::: Declara el record Producto
+/interface\s+ProductoRepositorio\s*\{/ ::: Declara la interfaz ProductoRepositorio
+/Optional\s*<\s*Producto\s*>\s+buscarPorSku\s*\(\s*String\s+\w+\s*\)/ ::: buscarPorSku devuelve Optional<Producto>
+/List\s*<\s*Producto\s*>\s+todos\s*\(\s*\)/ ::: La interfaz declara todos()
+/class\s+RepositorioEnMemoria\s+implements\s+ProductoRepositorio/ ::: RepositorioEnMemoria implementa la interfaz
+/Map\s*<\s*String\s*,\s*Producto\s*>/ ::: El repositorio guarda en un Map
+/private\s+final\s+ProductoRepositorio\s+\w+\s*;/ ::: El servicio depende de la interfaz (final)
+/InventarioServicio\s*\(\s*ProductoRepositorio\s+\w+\s*\)/ ::: Inyección por constructor
+/double\s+valorTotal\s*\(\s*\)[\s\S]*?\.stream\(\)/ ::: valorTotal usa streams
+/List\s*<\s*Producto\s*>\s+bajoStock\s*\(\s*int\s+\w+\s*\)/ ::: Existe bajoStock(int)
+/\.orElseThrow\s*\(|\.orElse\s*\(|\.ifPresent\s*\(/ ::: Maneja el Optional sin get() inseguro
+</script>
+
+<!-- ================= APLICACIÓN ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LANGS = [
+  { k: "js", n: "JavaScript", mode: "javascript", ind: 2, d: "El lenguaje de la web: lógica, DOM, asincronía y patrones que se usan en React y Node." },
+  { k: "py", n: "Python", mode: "python", ind: 4, d: "Sintaxis limpia para automatizar, analizar datos y construir APIs. Se ejecuta aquí mismo." },
+  { k: "html", n: "HTML", mode: "htmlmixed", ind: 2, d: "Estructura, semántica, formularios, accesibilidad y SEO con vista previa en vivo." },
+  { k: "css", n: "CSS", mode: "css", ind: 2, d: "Caja, Flexbox, Grid, responsive, variables y temas, comprobados sobre la vista previa." },
+  { k: "java", n: "Java", mode: "text/x-java", ind: 4, d: "Tipado estático, POO, colecciones, streams y arquitectura por capas como en Spring." },
+];
+const LEVELS = ["Principiante", "Intermedio", "Avanzado", "Profesional"];
+const PYURL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+
+function parse(lang) {
+  const txt = document.getElementById("d-" + lang).textContent;
+  return txt.split(/^@@ /m).slice(1).map(b => {
+    const nl = b.indexOf("\n");
+    const [id, lv, t] = b.slice(0, nl).split("|").map(s => s.trim());
+    const L = { id, lv, t, lang };
+    const parts = b.slice(nl + 1).split(/^## (\w+)[ \t]*$/m);
+    for (let i = 1; i < parts.length; i += 2) L[parts[i]] = parts[i + 1].replace(/^\n/, "").replace(/\s+$/, "");
+    L.tests = (L.tests || "").split("\n").filter(x => x.trim()).map(x => {
+      const j = x.lastIndexOf(" ::: ");
+      return { e: x.slice(0, j).trim(), m: x.slice(j + 5).trim() };
+    });
+    return L;
+  });
+}
+const DATA = {}; const ALL = [];
+for (const l of LANGS) { DATA[l.k] = parse(l.k); ALL.push(...DATA[l.k]); }
+const byId = id => ALL.find(x => x.id === id);
+
+let P = { done: {}, code: {}, last: null };
+try { const s = JSON.parse(localStorage.getItem("taller-codigo-v1")); if (s && s.done) P = Object.assign(P, s); } catch (e) {}
+const save = () => { try { localStorage.setItem("taller-codigo-v1", JSON.stringify(P)); } catch (e) {} };
+
+/* ---------- barra superior y tablero ---------- */
+function renderTop(active) {
+  $("#tabs").innerHTML = LANGS.map(l => `<a href="#${nextOf(l.k)}" aria-current="${active === l.k}">${l.n}</a>`).join("");
+  const n = ALL.filter(x => P.done[x.id]).length;
+  $("#mnum").textContent = n; $("#mtot").textContent = ALL.length;
+  $("#mfill").style.width = (n / ALL.length * 100) + "%";
+}
+function nextOf(k, lv) {
+  const list = DATA[k].filter(x => !lv || x.lv === lv);
+  return (list.find(x => !P.done[x.id]) || list[0]).id;
+}
+function renderHome() {
+  let g = `<div></div>` + LEVELS.map(l => `<div class="h">${l}</div>`).join("");
+  for (const l of LANGS) {
+    g += `<div class="l">${l.n}</div>`;
+    for (const lv of LEVELS) {
+      const items = DATA[l.k].filter(x => x.lv === lv);
+      const d = items.filter(x => P.done[x.id]).length;
+      const full = d === items.length;
+      g += `<button class="cell${full ? " full" : ""}" data-go="${nextOf(l.k, lv)}" aria-label="${l.n}, nivel ${lv}: ${d} de ${items.length}"><b>${d}/${items.length}</b><small>${full ? "Completo" : d ? "En curso" : "Sin empezar"}</small><span class="f"><span style="width:${d / items.length * 100}%"></span></span></button>`;
+    }
+  }
+  $("#grid").innerHTML = g;
+  $("#langs").innerHTML = LANGS.map(l => {
+    const items = DATA[l.k]; const d = items.filter(x => P.done[x.id]).length;
+    return `<div class="lc"><h3>${l.n}</h3><p>${l.d}</p><div class="row"><span>${d} de ${items.length} lecciones</span><a class="btn" style="text-decoration:none" href="#${nextOf(l.k)}">${d ? "Continuar" : "Empezar"}</a></div></div>`;
+  }).join("");
+}
+$("#grid").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) location.hash = b.dataset.go; });
+$("#go").addEventListener("click", () => { location.hash = P.last && byId(P.last) ? P.last : nextOf("js"); });
+
+/* ---------- editor ---------- */
+let cm = null; const ta = $("#code"); let cur = null; let saveT = null; let liveT = null;
+function onEdit() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { if (cur) { P.code[cur.id] = getCode(); save(); } }, 400);
+  if (cur && (cur.lang === "html" || cur.lang === "css")) { clearTimeout(liveT); liveT = setTimeout(() => preview(getCode()), 500); }
+}
+if (window.CodeMirror) {
+  cm = CodeMirror.fromTextArea(ta, {
+    lineNumbers: true, theme: "tc", indentUnit: 2, tabSize: 4, autoCloseBrackets: true, matchBrackets: true,
+    extraKeys: {
+      "Ctrl-Enter": () => run(false), "Cmd-Enter": () => run(false),
+      "Shift-Ctrl-Enter": () => run(true), "Shift-Cmd-Enter": () => run(true),
+      Tab: c => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection(" ".repeat(c.getOption("indentUnit"))),
+    },
+  });
+  cm.on("change", onEdit);
+} else {
+  ta.addEventListener("input", onEdit);
+  ta.addEventListener("keydown", e => {
+    if (e.key === "Tab") { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText("  ", s, ta.selectionEnd, "end"); onEdit(); }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(e.shiftKey); }
+  });
+}
+const getCode = () => cm ? cm.getValue() : ta.value;
+const setCode = v => { if (cm) { cm.setValue(v); cm.clearHistory(); } else ta.value = v; };
+
+/* ---------- salida ---------- */
+function tab(p) {
+  document.querySelectorAll(".otabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.p === p));
+  document.querySelectorAll(".pane").forEach(x => x.classList.toggle("on", x.id === "p-" + p));
+}
+document.querySelector(".otabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) tab(b.dataset.p); });
+function consoleOut(lines, err, note) {
+  let h = "";
+  if (note) h += `<span class="m">${esc(note)}</span>\n`;
+  h += lines.map(l => /^✖/.test(l) ? `<span class="e">${esc(l)}</span>` : esc(l)).join("\n");
+  if (err) h += (h ? "\n" : "") + `<span class="e">✖ ${esc(err)}</span>`;
+  if (!lines.length && !err && !note) h = `<span class="m">(sin salida)</span>`;
+  $("#console").innerHTML = h;
+}
+const stat = t => { $("#stat").textContent = t; };
+
+/* ---------- ejecutores ---------- */
+async function core(code, tests) {
+  const logs = [];
+  const fmt = v => {
+    if (typeof v === "string") return v;
+    if (v instanceof Error) return v.name + ": " + v.message;
+    if (typeof v === "function") return "ƒ " + (v.name || "anónima");
+    try { const s = JSON.stringify(v, (k, x) => x instanceof Map ? Object.fromEntries(x) : x instanceof Set ? [...x] : x); return s === undefined ? String(v) : s; } catch (_) { return String(v); }
+  };
+  const mk = p => (...a) => logs.push(p + a.map(fmt).join(" "));
+  const con = { log: mk(""), info: mk(""), debug: mk(""), warn: mk("⚠ "), error: mk("✖ "), table: mk("") };
+  const AF = Object.getPrototypeOf(async function () {}).constructor;
+  const body = code + "\n;return [" + tests.map(t => "await (async()=>{try{return !!(" + t + ")}catch(__e){return false}})()").join(",") + "];";
+  try {
+    const r = await new AF("console", "__out", body)(con, () => logs.join("\n"));
+    return { logs, err: null, res: r };
+  } catch (x) {
+    return { logs, err: x && x.name ? x.name + ": " + x.message : String(x), res: tests.map(() => false) };
+  }
+}
+const WSRC = "const core=" + core.toString() + ";self.onmessage=async e=>postMessage(await core(e.data.code,e.data.tests));";
+function runJS(code, tests) {
+  return new Promise(res => {
+    let w;
+    try { w = new Worker(URL.createObjectURL(new Blob([WSRC], { type: "text/javascript" }))); }
+    catch (x) { return core(code, tests).then(res); }
+    const to = setTimeout(() => { w.terminate(); res({ logs: [], err: "Tiempo agotado (5 s): ¿hay un bucle infinito?", res: tests.map(() => false) }); }, 5000);
+    w.onmessage = e => { clearTimeout(to); w.terminate(); res(e.data); };
+    w.onerror = e => { e.preventDefault(); clearTimeout(to); w.terminate(); core(code, tests).then(res); };
+    w.postMessage({ code, tests });
+  });
+}
+
+const SC = "</" + "script>";
+function frame(html) {
+  return new Promise(r => {
+    const f = $("#preview");
+    const done = () => { f.onload = null; setTimeout(() => r(f), 60); };
+    f.onload = done; f.srcdoc = html;
+  });
+}
+function buildDoc(L, code) {
+  if (L.lang === "html") return code;
+  if (L.lang === "css") return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>body{font-family:system-ui,sans-serif;margin:16px;color:#0b0d0f}</style><style>${code.replace(/<\/style/gi, "<\\/style")}</style></head><body>${L.html || ""}</body></html>`;
+  const cap = `<script>window.__logs=[];window.__err=null;(function(){var f=function(v){if(typeof v==='string')return v;try{return JSON.stringify(v)}catch(e){return String(v)}};['log','info','warn','error'].forEach(function(k){console[k]=function(){__logs.push((k==='error'?'✖ ':k==='warn'?'⚠ ':'')+[].map.call(arguments,f).join(' '))}});window.onerror=function(m,s,l){__err=String(m)+(l?' (línea '+(l)+')':'');return true}})();${SC}`;
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">${cap}</head><body>${L.html || ""}<script>${code.replace(/<\/script/gi, "<\\/script")}${SC}</body></html>`;
+}
+async function frameTests(f, tests) {
+  const d = f.contentDocument, w = f.contentWindow;
+  const gs = (sel, p) => { const el = d.querySelector(sel); return el ? w.getComputedStyle(el).getPropertyValue(p).trim() : ""; };
+  const rules = () => { const out = []; for (const s of d.styleSheets) { try { for (const r of s.cssRules) out.push(r); } catch (e) {} } return out; };
+  const AF = Object.getPrototypeOf(async function () {}).constructor;
+  const res = [];
+  for (const t of tests) {
+    try { res.push(!!(await new AF("d", "w", "gs", "rules", "return (" + t + ")")(d, w, gs, rules))); } catch (e) { res.push(false); }
+  }
+  return res;
+}
+async function preview(code) { if (cur) await frame(buildDoc(cur, code)); }
+
+let pyP = null;
+function pyLoad() {
+  if (pyP) return pyP;
+  stat("Cargando Python…");
+  pyP = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = PYURL + "pyodide.js";
+    s.onload = async () => { try { const py = await loadPyodide({ indexURL: PYURL }); stat("Python listo"); res(py); } catch (e) { rej(e); } };
+    s.onerror = () => rej(new Error("No se pudo descargar Python. Revisa tu conexión."));
+    document.head.appendChild(s);
+  });
+  pyP.catch(e => { pyP = null; stat("Python no disponible"); });
+  return pyP;
+}
+const PYRUN = [
+  "import sys, io, json, traceback",
+  "_ns = {'__name__': '__main__'}",
+  "def _lanza(f, e=Exception):",
+  "    try:",
+  "        f()",
+  "    except e:",
+  "        return True",
+  "    except Exception:",
+  "        return False",
+  "    return False",
+  "_ns['_lanza'] = _lanza",
+  "_ns['input'] = lambda p='': (print(p, end=''), '')[1]",
+  "_buf = io.StringIO()",
+  "_old = sys.stdout",
+  "sys.stdout = _buf",
+  "_err = None",
+  "try:",
+  "    exec(compile(_CODE, 'main.py', 'exec'), _ns)",
+  "except BaseException as _e:",
+  "    _tb = [f for f in traceback.extract_tb(_e.__traceback__) if f.filename == 'main.py']",
+  "    _ln = (' (línea %d)' % _tb[-1].lineno) if _tb else ''",
+  "    _err = ''.join(traceback.format_exception_only(type(_e), _e)).strip() + _ln",
+  "finally:",
+  "    sys.stdout = _old",
+  "_out = _buf.getvalue()",
+  "_ns['__out'] = _out",
+  "_res = []",
+  "for _t in _TESTS:",
+  "    try:",
+  "        _res.append(bool(eval(_t, _ns)))",
+  "    except Exception:",
+  "        _res.append(False)",
+  "json.dumps({'out': _out, 'err': _err, 'res': _res})",
+].join("\n");
+async function runPy(code, tests) {
+  const py = await pyLoad();
+  py.globals.set("_CODE", code);
+  py.globals.set("_TESTS", py.toPy(tests));
+  const r = JSON.parse(py.runPython(PYRUN));
+  return { logs: r.out ? r.out.replace(/\n$/, "").split("\n") : [], err: r.err, res: r.res };
+}
+
+function runJava(code, tests) {
+  const noStr = code.replace(/"(?:\\.|[^"\\])*"/g, '""').replace(/'(?:\\.|[^'\\])'/g, "''");
+  const clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"])\/\/[^\n]*/g, "$1");
+  const bal = (o, c) => { let n = 0; for (const ch of noStr.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "")) { if (ch === o) n++; if (ch === c && --n < 0) return false; } return n === 0; };
+  const res = tests.map(t => {
+    const m = t.match(/^(!?)\/(.+)\/([a-z]*)$/s);
+    try {
+      if (m) { const ok = new RegExp(m[2], m[3]).test(clean); return m[1] ? !ok : ok; }
+      return !!new Function("code", "return (" + t + ")")(clean);
+    } catch (e) { return false; }
+  });
+  const errs = [];
+  if (!bal("{", "}")) errs.push("Las llaves { } no están balanceadas");
+  if (!bal("(", ")")) errs.push("Los paréntesis ( ) no están balanceados");
+  return { res, errs };
+}
+
+/* ---------- acciones ---------- */
+let busy = false;
+async function run(check, codeOverride) {
+  if (!cur || busy) return;
+  busy = true;
+  const L = cur, code = codeOverride ?? getCode();
+  const tests = check ? L.tests.map(t => t.e) : [];
+  stat(check ? "Comprobando…" : "Ejecutando…");
+  $("#win").innerHTML = "";
+  try {
+    let res = [], logs = [], err = null, note = "";
+    if (L.lang === "js" && !L.html) {
+      ({ logs, err, res } = await runJS(code, tests));
+      tab(check && !err ? "tests" : "console");
+    } else if (L.lang === "js" || L.lang === "html" || L.lang === "css") {
+      tab("prev");
+      const f = await frame(buildDoc(L, code));
+      if (L.lang === "js") { logs = f.contentWindow.__logs || []; err = f.contentWindow.__err; }
+      if (check) res = await frameTests(f, tests);
+      tab(check ? "tests" : (L.lang === "js" && (logs.length || err) ? "console" : "prev"));
+      if (L.lang !== "js" && !check) note = "Vista previa actualizada.";
+    } else if (L.lang === "py") {
+      ({ logs, err, res } = await runPy(code, check ? tests : []));
+      tab(check && !err ? "tests" : "console");
+    } else if (L.lang === "java") {
+      const j = runJava(code, L.tests.map(t => t.e));
+      res = check ? j.res : [];
+      err = j.errs.join(" · ") || null;
+      note = "Java no se puede compilar dentro del navegador: aquí se revisa la estructura del código. Para ver la salida real, guarda el archivo como Main.java y ejecuta:  javac Main.java && java Main" + (L.output ? "\n\nSalida esperada:\n" + L.output : "");
+      tab(check ? "tests" : "console");
+    }
+    consoleOut(logs, err, note);
+    if (check) showTests(L, res);
+    else stat(err ? "Con errores" : "Listo");
+  } catch (e) {
+    consoleOut([], e.message || String(e)); tab("console"); stat("Error");
+  }
+  busy = false;
+}
+function showTests(L, res) {
+  const ok = res.filter(Boolean).length, all = L.tests.length;
+  $("#tcount").textContent = `${ok}/${all}`;
+  $("#tests").innerHTML = L.tests.map((t, i) => `<li class="${res[i] ? "ok" : ""}"><span class="ic">${res[i] ? "✓" : "✕"}</span><span>${esc(t.m)}</span></li>`).join("");
+  if (ok === all) {
+    const first = !P.done[L.id];
+    P.done[L.id] = true; save(); renderTop(L.lang); renderList(); doneTag();
+    const nx = neighbor(L, 1);
+    $("#win").innerHTML = `<div class="win"><span><b>¡Lección superada!</b> ${first ? "Sumaste una lección a tu ruta." : "Todas las pruebas pasan."}</span>${nx ? `<a class="btn" href="#${nx.id}" style="text-decoration:none">Siguiente: ${esc(nx.t)} →</a>` : `<a class="btn" href="#inicio" style="text-decoration:none">Ver mi ruta</a>`}</div>`;
+    stat("Todo correcto");
+  } else stat(`${ok} de ${all} pruebas`);
+}
+const neighbor = (L, d) => { const a = DATA[L.lang]; return a[a.indexOf(L) + d] || null; };
+
+$("#run").addEventListener("click", () => run(false));
+$("#check").addEventListener("click", () => run(true));
+$("#sol").addEventListener("click", () => {
+  const b = $("#sol");
+  if (b.dataset.arm !== "1") { b.dataset.arm = "1"; b.textContent = "¿Mostrar? Clic otra vez"; setTimeout(() => { b.dataset.arm = ""; b.textContent = "Solución"; }, 3000); return; }
+  b.dataset.arm = ""; b.textContent = "Solución";
+  setCode(cur.solution); onEdit(); stat("Solución cargada: léela y explícala con tus palabras");
+});
+$("#reset").addEventListener("click", () => {
+  const b = $("#reset");
+  if (b.dataset.arm !== "1") { b.dataset.arm = "1"; b.textContent = "¿Borrar tu código?"; setTimeout(() => { b.dataset.arm = ""; b.textContent = "Reiniciar"; }, 3000); return; }
+  b.dataset.arm = ""; b.textContent = "Reiniciar";
+  setCode(cur.start); delete P.code[cur.id]; save(); onEdit(); stat("Código reiniciado");
+});
+$("#copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(getCode()); stat("Código copiado"); } catch (e) { stat("No se pudo copiar"); } });
+
+/* ---------- lección ---------- */
+function renderList() {
+  if (!cur) return;
+  const q = $("#q").value.trim().toLowerCase();
+  const items = DATA[cur.lang];
+  $("#list").innerHTML = LEVELS.map(lv => {
+    const g = items.filter(x => x.lv === lv && (!q || x.t.toLowerCase().includes(q)));
+    if (!g.length) return "";
+    const d = items.filter(x => x.lv === lv && P.done[x.id]).length, n = items.filter(x => x.lv === lv).length;
+    return `<h4><span>${lv}</span><span>${d}/${n}</span></h4>` + g.map(x => `<a href="#${x.id}" aria-current="${x.id === cur.id}"><span class="dot${P.done[x.id] ? " ok" : ""}">${P.done[x.id] ? "✓" : ""}</span><span>${esc(x.t)}</span></a>`).join("");
+  }).join("") || `<p style="padding:8px;color:var(--mute)">Sin resultados.</p>`;
+}
+$("#q").addEventListener("input", renderList);
+function doneTag() { const t = $("#dtag"); if (t && cur) { t.className = "tag" + (P.done[cur.id] ? " done" : ""); t.textContent = P.done[cur.id] ? "Completada" : "Pendiente"; } }
+
+function openLesson(L) {
+  cur = L; P.last = L.id; save();
+  const lg = LANGS.find(x => x.k === L.lang);
+  const prev = neighbor(L, -1), next = neighbor(L, 1);
+  const runnableEx = L.lang !== "java" && L.example;
+  $("#doc").innerHTML = `
+    <div class="crumb"><button class="btn menu-btn" id="menu">☰ Temario</button><span>${lg.n}</span>·<span class="tag">${L.lv}</span><span id="dtag" class="tag"></span></div>
+    <h1>${esc(L.t)}</h1>
+    ${L.theory || ""}
+    <h2>Ejemplo</h2>
+    <pre class="ex"><code>${esc(L.example || "")}</code></pre>
+    ${runnableEx ? `<div class="exbar"><button class="btn dark" id="exrun">▶ Ejecutar ejemplo</button></div>` : ""}
+    <h2>Tu reto</h2>
+    <div class="task">${L.task || ""}${L.output ? `<p><b>Salida esperada:</b></p><pre class="ex"><code>${esc(L.output)}</code></pre>` : ""}</div>
+    <div class="exbar"><button class="btn" id="hintb">Ver pista</button></div>
+    <div class="hint pro" id="hint">${L.hint || ""}</div>
+    <h2>Lo que se comprueba</h2>
+    <ul>${L.tests.map(t => `<li>${esc(t.m)}</li>`).join("")}</ul>
+    <div class="nav2">${prev ? `<a class="btn" href="#${prev.id}" style="text-decoration:none">← ${esc(prev.t)}</a>` : "<span></span>"}${next ? `<a class="btn" href="#${next.id}" style="text-decoration:none">${esc(next.t)} →</a>` : `<a class="btn" href="#inicio" style="text-decoration:none">Volver a la ruta</a>`}</div>`;
+  doneTag();
+  $("#hintb").addEventListener("click", () => $("#hint").classList.toggle("on"));
+  $("#menu").addEventListener("click", e => { e.stopPropagation(); $("#side").classList.toggle("open"); });
+  if (runnableEx) $("#exrun").addEventListener("click", () => {
+    const code = L.lang === "css" ? L.example : L.example;
+    run(false, code).then(() => stat("Ejemplo ejecutado (tu código no cambió)"));
+  });
+  if (cm) { cm.setOption("mode", lg.mode); cm.setOption("indentUnit", lg.ind); }
+  setCode(P.code[L.id] ?? L.start ?? "");
+  $("#tprev").style.display = (L.lang === "html" || L.lang === "css" || L.html) ? "" : "none";
+  $("#tests").innerHTML = L.tests.map(t => `<li><span class="ic" style="background:#2a3036;color:#9eabb5">·</span><span>${esc(t.m)}</span></li>`).join("");
+  $("#tcount").textContent = ""; $("#win").innerHTML = "";
+  consoleOut([], null, L.lang === "java" ? "Escribe tu código y pulsa Comprobar para revisar su estructura." : "Pulsa Ejecutar (Ctrl+Enter) para ver la salida o Comprobar (Ctrl+Shift+Enter) para pasar las pruebas.");
+  stat("");
+  if (L.lang === "html" || L.lang === "css") { tab("prev"); preview(getCode()); }
+  else if (L.html) { tab("prev"); frame(buildDoc(L, "")); }
+  else tab("console");
+  if (L.lang === "py") pyLoad();
+  renderList(); renderTop(L.lang);
+  $("#side").classList.remove("open");
+  $("#doc").scrollTop = 0;
+  if (cm) setTimeout(() => cm.refresh(), 0);
+}
+document.addEventListener("click", e => { const s = $("#side"); if (s.classList.contains("open") && !s.contains(e.target)) s.classList.remove("open"); });
+
+/* ---------- rutas ---------- */
+function route() {
+  const id = location.hash.slice(1);
+  const L = byId(id);
+  if (L) {
+    $("#home").style.display = "none"; $("#lesson").style.display = "grid";
+    openLesson(L); document.title = L.t + " · Taller de Código";
+  } else {
+    cur = null;
+    $("#lesson").style.display = "none"; $("#home").style.display = "block";
+    renderHome(); renderTop(null); document.title = "Taller de Código";
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const h = a.getAttribute("href");
+  if (location.hash === h) route(); else location.hash = h;
+});
+route();
+}
+</script>
+</body>
+</html>
