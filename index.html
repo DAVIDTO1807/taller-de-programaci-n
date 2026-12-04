@@ -33,6 +33,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .tabs a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px;opacity:.78}
 .tabs a:hover{opacity:1;background:color-mix(in srgb,var(--bg) 12%,transparent)}
 .tabs a[aria-current=true]{opacity:1;background:var(--bg);color:var(--ink)}
+.glink{color:inherit;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}.glink:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
 .meter{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
 .meter b{font:700 20px "Inter Tight",sans-serif}
 .mbar{width:110px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--bg) 22%,transparent);overflow:hidden}.mbar span{display:block;height:100%;background:var(--red)}
@@ -40,7 +41,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 </style>
 <header class="top">
   <a class="brand" href="#inicio"><i></i>Taller de Código</a>
-  <nav class="tabs" id="tabs" aria-label="Lenguajes"></nav>
+  <nav class="tabs" id="tabs" aria-label="Lenguajes"></nav><a class="glink" href="#glosario">Glosario</a>
   <div class="meter"><span class="mbar"><span id="mfill" style="width:0"></span></span><span><b id="mnum">0</b> / <span id="mtot">0</span> lecciones</span></div>
 </header>
 
@@ -52,7 +53,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .hero .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .board{background:var(--bg);border-radius:12px;padding:clamp(14px,2vw,22px);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.45)}
 .board h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);margin-bottom:12px}
-.grid{display:grid;grid-template-columns:minmax(84px,1fr) repeat(4,minmax(0,1fr));gap:6px}
+.grid{display:grid;grid-template-columns:minmax(84px,1fr) repeat(5,minmax(0,1fr));gap:6px}
 .grid .h{font-size:13px;color:var(--mute);padding:4px 2px}
 .grid .l{font-weight:600;display:flex;align-items:center;font-size:15px}
 .cell{border:0;min-height:62px;border-radius:8px;background:var(--soft);color:var(--ink);text-align:left;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
@@ -60,7 +61,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .cell .f{position:absolute;inset:auto 0 0 0;height:5px;background:var(--line)}.cell .f span{display:block;height:100%;background:var(--red)}
 .cell.full{background:var(--ink);color:var(--bg)}.cell.full .f span{background:var(--ok)}
 .cell b{font:700 18px "Inter Tight",sans-serif}.cell small{font-size:13px;opacity:.75}
-@media(max-width:600px){.cell small{display:none}.grid{grid-template-columns:70px repeat(4,minmax(0,1fr))}.cell{min-height:50px}}
+@media(max-width:600px){.cell small{display:none}.grid{grid-template-columns:64px repeat(5,minmax(0,1fr));gap:4px}.cell{padding:6px}.cell b{font-size:15px}.grid .h{font-size:11px}.cell{min-height:50px}}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px}
 .how h3{font-size:20px;margin-bottom:6px}.how p{margin:0;color:var(--mute)}
 .how .n{font:700 40px "Inter Tight",sans-serif;color:var(--red);line-height:1}
@@ -73,16 +74,16 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 <main id="home">
   <section class="hero">
     <div>
-      <h1>Aprende a programar escribiendo código de verdad</h1>
-      <p>Cinco lenguajes, cuatro niveles y 49 lecciones prácticas. Cada lección trae una explicación corta, un ejemplo que puedes ejecutar y un ejercicio que se comprueba con pruebas automáticas, igual que en un equipo profesional.</p>
-      <div class="acts"><button class="btn pri" id="go">Continuar donde quedé</button><a class="btn" href="#js-01" style="text-decoration:none">Empezar por JavaScript</a></div>
+      <h1>Aprende a programar desde cero, practicando</h1>
+      <p>¿Nunca has programado? Perfecto: empieza en el nivel <b>Desde cero</b>. Cada lección explica una sola idea con ejemplos de la vida diaria, y tú solo completas los espacios <code>___</code>. Son <span id="ntot">muchas</span> lecciones en cinco lenguajes, de cero a nivel profesional.</p>
+      <div class="acts"><a class="btn pri" href="#js-c01" style="text-decoration:none">Empezar desde cero</a><button class="btn" id="go">Continuar donde quedé</button><a class="btn" href="#glosario" style="text-decoration:none">Glosario</a></div>
     </div>
     <div class="board"><h2>Tu ruta: haz clic en una celda para entrar a ese nivel</h2><div class="grid" id="grid"></div></div>
   </section>
   <section class="how">
     <div><div class="n">1</div><h3>Lee lo mínimo</h3><p>Teoría en pocas líneas y una práctica profesional por lección. Ejecuta el ejemplo para ver cómo se comporta.</p></div>
-    <div><div class="n">2</div><h3>Resuelve el reto</h3><p>Escribe en el editor con resaltado de sintaxis. Ctrl+Enter ejecuta y Ctrl+Shift+Enter comprueba.</p></div>
-    <div><div class="n">3</div><h3>Pasa las pruebas</h3><p>Las pruebas te dicen qué falla y por qué. Tu código y tu avance se guardan en este navegador.</p></div>
+    <div><div class="n">2</div><h3>Completa los espacios</h3><p>En el editor llena los <code>___</code>. Botón ▶ Ejecutar para ver qué pasa, ✓ Comprobar para saber si quedó bien.</p></div>
+    <div><div class="n">3</div><h3>Si algo falla, te explicamos</h3><p>Los errores se traducen a palabras simples y aparece una pista. Tu avance se guarda en este navegador.</p></div>
   </section>
   <section class="langs" id="langs"></section>
 </main>
@@ -136,7 +137,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .otabs button[aria-selected=true]{background:#1b2025;color:#fff}
 .pane{flex:1;overflow:auto;background:#1b2025;display:none}.pane.on{display:block}
 #console{margin:0;padding:12px 14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;color:#d5dde3;min-height:100%}
-#console .e{color:#ff8a80}#console .m{color:#7d8a94}
+#console .e{color:#ff8a80}#console .x{display:block;margin-top:8px;padding:8px 10px;border-radius:6px;background:#3a3420;color:#ffe9a8;white-space:normal}#console .m{color:#7d8a94}
 #preview{width:100%;height:100%;border:0;background:#fff;display:block}
 #tests{list-style:none;margin:0;padding:10px 12px}
 #tests li{display:flex;gap:10px;padding:7px 4px;border-bottom:1px solid #262c31;font-size:14.5px}
@@ -144,9 +145,19 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 #tests .ok .ic{background:#163a26;color:#6fe3a0}
 .win{margin:10px 12px;padding:12px 14px;border-radius:8px;background:#163a26;color:#c9f5dc;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .win .btn{background:#6fe3a0;color:#0b2416;border:0}
+.tip{margin:10px 12px;padding:12px 14px;border-radius:8px;background:#3a3420;color:#ffe9a8;font-size:14.5px}.tip code{background:#00000040;padding:1px 4px;border-radius:4px}
 @media(max-width:1280px){#lesson{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.side{position:fixed;inset:60px auto 0 0;width:min(300px,86vw);z-index:15;transform:translateX(-102%);transition:transform .2s;box-shadow:8px 0 30px rgba(0,0,0,.3)}.side.open{transform:none}.menu-btn{display:inline-flex}}
 @media(max-width:900px){#lesson{grid-template-columns:1fr;height:auto}.doc{overflow:visible}.work{border-left:0;min-height:92dvh}.edwrap{min-height:320px}}
 </style>
+<style>
+#gloss{display:none;padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:900px}
+#gloss h1{font-size:clamp(32px,4vw,44px);margin-bottom:8px}
+#gloss>p{color:var(--mute);max-width:60ch}
+#gloss input{width:100%;min-height:48px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:var(--bg);color:var(--ink);margin:16px 0}
+#gloss dl{margin:0}#gloss dt{font:700 20px "Inter Tight",sans-serif;margin-top:22px}#gloss dt code{font-size:16px;color:var(--red);margin-left:8px}
+#gloss dd{margin:4px 0 0;max-width:68ch}#gloss dd i{display:block;color:var(--mute);margin-top:4px;font-style:normal}
+</style>
+<main id="gloss"><h1>Glosario</h1><p>Las palabras raras de la programación, explicadas como se las explicarías a un amigo.</p><input id="gq" type="search" placeholder="Busca una palabra, por ejemplo: return" aria-label="Buscar en el glosario"><dl id="glist"></dl></main>
 <div id="lesson">
   <aside class="side" id="side" aria-label="Temario">
     <input id="q" type="search" placeholder="Buscar lección…" aria-label="Buscar lección">
@@ -178,6 +189,297 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 
 <!-- ================= CONTENIDO: JAVASCRIPT ================= -->
 <script type="text/plain" id="d-js">
+@@ js-c01 | Desde cero | Tu primer programa: mostrar un mensaje
+## theory
+<p>Un <b>programa</b> es una lista de órdenes que la computadora sigue al pie de la letra, de arriba hacia abajo, como una receta de cocina. La computadora no adivina: hace exactamente lo que escribes.</p>
+<p>La primera orden que vas a aprender es <code>console.log( )</code>. Significa: <b>"muestra esto en la pantalla"</b>. Lo que pongas dentro de los paréntesis aparece abajo, en la parte que dice <b>Consola</b>.</p>
+<p>Cuando quieras mostrar un <b>texto</b> (palabras), escríbelo entre comillas: <code>"así"</code>. Las comillas le dicen a la computadora: "esto es texto, cópialo tal cual".</p>
+<p class="pro"><b>Cómo practicar:</b> en el editor verás <code>___</code> (tres guiones bajos). Ese es el espacio que debes llenar. Cuando termines, pulsa <b>✓ Comprobar</b>.</p>
+## example
+console.log("Hola, soy un programa");
+console.log("Esta es la segunda línea");
+## task
+<p>Cambia los <code>___</code> para que en la consola aparezca exactamente: <code>Hola, mundo</code></p>
+## start
+console.log("___");
+## solution
+console.log("Hola, mundo");
+## hint
+Borra los tres guiones bajos y escribe en su lugar <code>Hola, mundo</code>. Deja las comillas. Debe quedar: <code>console.log("Hola, mundo");</code>
+## tests
+__out().includes("Hola, mundo") ::: En la consola aparece "Hola, mundo"
+
+@@ js-c02 | Desde cero | Números y cuentas
+## theory
+<p>La computadora es una calculadora muy rápida. Para hacer cuentas, escribe los números <b>sin comillas</b>:</p>
+<ul><li><code>+</code> suma, <code>-</code> resta, <code>*</code> multiplica (el asterisco) y <code>/</code> divide.</li><li><code>console.log(2 + 3)</code> muestra <code>5</code>.</li></ul>
+<p><b>Cuidado con las comillas:</b> <code>"2" + "3"</code> muestra <code>23</code>, porque con comillas son <em>textos</em> y la computadora solo los pega uno detrás del otro.</p>
+## example
+console.log(2 + 3);      // 5
+console.log(10 - 4);     // 6
+console.log(6 * 7);      // 42
+console.log(20 / 4);     // 5
+console.log("2" + "3");  // 23  (texto pegado, no suma)
+## task
+<p>Haz que la computadora calcule <b>15 + 27</b> y muestre el resultado. No escribas el resultado tú mismo: deja que ella haga la cuenta.</p>
+## start
+console.log(___);
+## solution
+console.log(15 + 27);
+## hint
+Dentro de los paréntesis escribe <code>15 + 27</code>, sin comillas.
+## tests
+__out().includes("42") ::: La consola muestra 42
+/15\s*\+\s*27/.test(__code) ::: La cuenta la hace la computadora (15 + 27)
+
+@@ js-c03 | Desde cero | Variables: cajas con nombre
+## theory
+<p>Imagina una <b>caja con una etiqueta</b>. Guardas algo adentro y, cuando lo necesitas, lo buscas por el nombre de la etiqueta. En programación esa caja se llama <b>variable</b>.</p>
+<ul><li><code>let edad = 20;</code> crea una caja llamada <code>edad</code> y guarda adentro el número 20.</li><li><code>let</code> significa "crea una caja". El signo <code>=</code> significa "guarda esto adentro" (no es "igual" como en matemáticas).</li><li>Para usar lo que hay en la caja escribes su nombre <b>sin comillas</b>: <code>console.log(edad)</code>.</li></ul>
+<p class="pro"><b>Palabras nuevas:</b> <b>variable</b> = caja con nombre donde guardas un dato.</p>
+## example
+let ciudad = "Bogotá";
+let edad = 20;
+console.log(ciudad);
+console.log(edad);
+## task
+<p>Guarda tu nombre en la caja <code>nombre</code> (cambia los <code>___</code>) y luego muéstrala en la consola.</p>
+## start
+let nombre = "___";
+console.log(___);
+## solution
+let nombre = "Ana";
+console.log(nombre);
+## hint
+Primera línea: escribe tu nombre entre las comillas, por ejemplo <code>let nombre = "Ana";</code>. Segunda línea: escribe <code>nombre</code> <b>sin comillas</b> para mostrar lo que hay en la caja.
+## tests
+typeof nombre === "string" && nombre.trim() !== "" && nombre !== "___" ::: La caja "nombre" guarda tu nombre
+__out().trim() === nombre.trim() ::: La consola muestra lo que hay en la caja
+
+@@ js-c04 | Desde cero | Cambiar lo que hay en una caja
+## theory
+<p>Lo que guardas en una caja creada con <code>let</code> puede cambiar. Es como tu billetera: hoy tiene 50.000 pesos y después de comprar tiene menos.</p>
+<ul><li>Para cambiarla escribes el nombre, <code>=</code> y el valor nuevo, <b>sin</b> volver a poner <code>let</code>.</li><li>Puedes usar el valor viejo para calcular el nuevo: <code>puntos = puntos + 5</code> significa "toma lo que había en puntos, súmale 5 y guárdalo otra vez en puntos".</li></ul>
+## example
+let puntos = 10;
+console.log(puntos);   // 10
+puntos = puntos + 5;
+console.log(puntos);   // 15
+## task
+<p>Tienes 50.000 pesos en la caja <code>dinero</code> y gastas 12.000 en el almuerzo. Completa la segunda línea para que <code>dinero</code> quede con lo que te sobra, calculándolo con una resta.</p>
+## start
+let dinero = 50000;
+dinero = ___;
+console.log(dinero);
+## solution
+let dinero = 50000;
+dinero = dinero - 12000;
+console.log(dinero);
+## hint
+Escribe <code>dinero - 12000</code>: "lo que había en dinero, menos 12000".
+## tests
+dinero === 38000 ::: La caja dinero queda con 38000
+/dinero\s*-\s*12000/.test(__code) ::: Se calcula restando a lo que había (dinero - 12000)
+__out().includes("38000") ::: La consola muestra 38000
+
+@@ js-c05 | Desde cero | Juntar texto con variables
+## theory
+<p>Muchas veces quieres armar una frase con datos que tienes en cajas, por ejemplo "Hola, Ana".</p>
+<ul><li>Con <code>+</code> pegas textos: <code>"Hola, " + nombre</code>. Fíjate en el espacio antes de cerrar las comillas: sin él quedaría "Hola,Ana".</li><li>Hay una forma más cómoda: usa <b>comillas invertidas</b> <code>` `</code> (la tecla junto al 1, o AltGr + }) y mete las cajas así: <code>${nombre}</code>.</li></ul>
+## example
+let nombre = "Ana";
+let edad = 20;
+console.log("Hola, " + nombre);
+console.log(`Me llamo ${nombre} y tengo ${edad} años`);
+## task
+<p>Usando las cajas <code>nombre</code> y <code>edad</code>, muestra exactamente: <code>Me llamo Ana y tengo 20 años</code>. No escribas "Ana" ni "20" en la última línea: usa las cajas.</p>
+## start
+let nombre = "Ana";
+let edad = 20;
+console.log(`Me llamo ___ y tengo ___ años`);
+## solution
+let nombre = "Ana";
+let edad = 20;
+console.log(`Me llamo ${nombre} y tengo ${edad} años`);
+## hint
+Cambia el primer <code>___</code> por <code>${nombre}</code> y el segundo por <code>${edad}</code>.
+## tests
+__out().includes("Me llamo Ana y tengo 20 años") ::: Aparece la frase completa
+/\$\{\s*nombre\s*\}|\+\s*nombre/.test(__code) && /\$\{\s*edad\s*\}|\+\s*edad/.test(__code) ::: La frase usa las cajas nombre y edad
+
+@@ js-c06 | Desde cero | Tomar decisiones con if
+## theory
+<p>En la vida decides todo el tiempo: <em>si llueve, llevo sombrilla; si no, voy sin ella</em>. Los programas hacen lo mismo con <code>if</code> ("si") y <code>else</code> ("si no").</p>
+<pre class="ex"><code>if (condición) {
+  // esto pasa si la condición se cumple
+} else {
+  // esto pasa si NO se cumple
+}</code></pre>
+<ul><li>La condición va entre paréntesis y es una pregunta de sí o no: <code>edad >= 18</code> pregunta "¿edad es mayor o igual que 18?".</li><li>Comparaciones: <code>&gt;</code> mayor, <code>&lt;</code> menor, <code>&gt;=</code> mayor o igual, <code>&lt;=</code> menor o igual, <code>===</code> igual, <code>!==</code> diferente.</li><li>Las llaves <code>{ }</code> encierran lo que se hace en cada caso.</li></ul>
+## example
+let temperatura = 30;
+if (temperatura > 25) {
+  console.log("Hace calor");
+} else {
+  console.log("Está fresco");
+}
+## task
+<p>Una discoteca solo deja entrar a mayores de edad (18 años o más). Completa la condición para que con <code>edad = 17</code> salga <code>No puede entrar</code>.</p>
+## start
+let edad = 17;
+
+if (___) {
+  console.log("Puede entrar");
+} else {
+  console.log("No puede entrar");
+}
+## solution
+let edad = 17;
+
+if (edad >= 18) {
+  console.log("Puede entrar");
+} else {
+  console.log("No puede entrar");
+}
+## hint
+La pregunta es "¿la edad es mayor o igual que 18?". En código: <code>edad &gt;= 18</code>.
+## tests
+__out().trim() === "No puede entrar" ::: Con 17 años muestra "No puede entrar"
+/if\s*\(\s*edad\s*(>=\s*18|>\s*17)\s*\)/.test(__code) ::: La condición revisa si la edad es de 18 o más
+
+@@ js-c07 | Desde cero | Repetir con for
+## theory
+<p>Si te piden escribir los números del 1 al 100, no vas a escribir 100 líneas. Le dices a la computadora: <b>"repite esto"</b>. Para eso existe <code>for</code>.</p>
+<pre class="ex"><code>for (let i = 1; i &lt;= 3; i++) {
+  console.log(i);
+}</code></pre>
+<p>Léelo así, por partes:</p>
+<ul><li><code>let i = 1</code>: empieza con una caja <code>i</code> en 1.</li><li><code>i &lt;= 3</code>: sigue repitiendo mientras <code>i</code> sea menor o igual a 3.</li><li><code>i++</code>: después de cada vuelta, súmale 1 a <code>i</code>.</li></ul>
+<p>Resultado: muestra 1, 2 y 3. La letra <code>i</code> es solo un nombre de caja; la usan por costumbre.</p>
+## example
+for (let i = 1; i <= 3; i++) {
+  console.log("Vuelta número " + i);
+}
+## task
+<p>Completa el <code>for</code> para que muestre los números del <b>1 al 5</b>, uno por línea.</p>
+## start
+for (let i = 1; i <= ___; i++) {
+  console.log(___);
+}
+## solution
+for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}
+## hint
+El primer espacio es hasta dónde llegar: <code>5</code>. El segundo es qué mostrar en cada vuelta: la caja <code>i</code>.
+## tests
+__out().trim() === "1\n2\n3\n4\n5" ::: Muestra 1, 2, 3, 4 y 5, uno por línea
+/for\s*\(/.test(__code) ::: Usa un for para repetir
+
+@@ js-c08 | Desde cero | Listas: muchas cosas en una sola caja
+## theory
+<p>A veces necesitas guardar varias cosas juntas, como la lista del mercado. Para eso usas una <b>lista</b> (en JavaScript se llama <b>arreglo</b>), escrita entre corchetes <code>[ ]</code> y con los elementos separados por comas.</p>
+<ul><li><code>let frutas = ["mango", "lulo", "fresa"];</code></li><li><code>frutas.length</code> te dice cuántos elementos hay (3).</li><li><code>frutas[0]</code> es el primero. Ojo: se empieza a contar desde <b>0</b>, no desde 1.</li><li><code>frutas.push("pera")</code> agrega uno al final.</li></ul>
+## example
+let frutas = ["mango", "lulo", "fresa"];
+console.log(frutas[0]);       // mango
+console.log(frutas.length);   // 3
+frutas.push("pera");
+console.log(frutas);
+## task
+<p>Crea la lista <code>colores</code> con <b>3 colores</b> que te gusten y muestra cuántos elementos tiene usando <code>.length</code>.</p>
+## start
+let colores = [___];
+console.log(___);
+## solution
+let colores = ["rojo", "azul", "verde"];
+console.log(colores.length);
+## hint
+Primera línea: <code>["rojo", "azul", "verde"]</code>, cada color entre comillas y separados por comas. Segunda línea: <code>colores.length</code>.
+## tests
+Array.isArray(colores) && colores.length === 3 ::: La lista colores tiene 3 elementos
+__out().trim() === "3" ::: La consola muestra 3
+/colores\.length/.test(__code) ::: Se usa .length para contar
+
+@@ js-c09 | Desde cero | Funciones: recetas que puedes repetir
+## theory
+<p>Una <b>función</b> es como una <b>receta con nombre</b>: escribes los pasos una sola vez y después la "cocinas" cuantas veces quieras con solo decir su nombre.</p>
+<pre class="ex"><code>function saludar(nombre) {
+  console.log("Hola, " + nombre);
+}
+
+saludar("Ana");   // Hola, Ana
+saludar("Luis");  // Hola, Luis</code></pre>
+<ul><li><code>function saludar</code>: crea una receta llamada <code>saludar</code>.</li><li><code>(nombre)</code>: el <b>ingrediente</b> que recibe. Se llama <b>parámetro</b>.</li><li>Entre llaves <code>{ }</code> van los pasos.</li><li><code>saludar("Ana")</code>: usa la receta con el ingrediente "Ana". A esto se le dice <b>llamar</b> la función.</li></ul>
+## example
+function aplaudir() {
+  console.log("¡Bravo!");
+}
+aplaudir();
+aplaudir();
+## task
+<p>Completa la función <code>saludar</code> para que muestre <code>Hola, </code> seguido del nombre que reciba. Abajo ya está usada dos veces.</p>
+## start
+function saludar(nombre) {
+  console.log(___);
+}
+
+saludar("Ana");
+saludar("Luis");
+## solution
+function saludar(nombre) {
+  console.log("Hola, " + nombre);
+}
+
+saludar("Ana");
+saludar("Luis");
+## hint
+Dentro de <code>console.log</code> escribe <code>"Hola, " + nombre</code>.
+## tests
+__out().includes("Hola, Ana") ::: Muestra "Hola, Ana"
+__out().includes("Hola, Luis") ::: Muestra "Hola, Luis"
+typeof saludar === "function" ::: Existe la función saludar
+
+@@ js-c10 | Desde cero | return: la función te entrega un resultado
+## theory
+<p>Piensa en una <b>máquina de jugos</b>: le metes frutas y te <b>devuelve</b> un vaso de jugo que puedes tomarte, guardar o regalar.</p>
+<p>Las funciones pueden hacer lo mismo con <code>return</code>, que significa <b>"devuelve este resultado"</b>.</p>
+<pre class="ex"><code>function doble(numero) {
+  return numero * 2;
+}
+
+let resultado = doble(5);   // la máquina devuelve 10
+console.log(resultado);     // 10</code></pre>
+<ul><li><code>console.log</code> solo <b>muestra</b> algo en pantalla, y ahí se queda.</li><li><code>return</code> <b>entrega</b> el valor a quien llamó la función, para guardarlo en una caja o seguir calculando.</li><li>Cuando la función llega a <code>return</code>, termina.</li></ul>
+<p class="pro"><b>Palabras nuevas:</b> <b>return</b> = "devuelve este resultado". A partir de aquí lo verás mucho.</p>
+## example
+function sumar(a, b) {
+  return a + b;
+}
+let total = sumar(3, 4);
+console.log(total);             // 7
+console.log(sumar(10, 20) + 1); // 31
+## task
+<p>Completa la función <code>doble</code> para que <b>devuelva</b> el número multiplicado por 2.</p>
+## start
+function doble(numero) {
+  return ___;
+}
+
+console.log(doble(4));
+## solution
+function doble(numero) {
+  return numero * 2;
+}
+
+console.log(doble(4));
+## hint
+Después de <code>return</code> escribe la cuenta: <code>numero * 2</code>.
+## tests
+doble(4) === 8 ::: doble(4) devuelve 8
+doble(10) === 20 ::: doble(10) devuelve 20
+doble(0) === 0 ::: doble(0) devuelve 0
+
 @@ js-01 | Principiante | Variables, tipos y plantillas de texto
 ## theory
 <p>Una variable es un nombre que apunta a un valor. Usa <code>const</code> por defecto y <code>let</code> solo cuando el valor vaya a cambiar. Evita <code>var</code>: su alcance de función provoca errores difíciles de rastrear.</p>
@@ -862,6 +1164,284 @@ Usa un objeto <code>{ alta: 0, media: 1, baja: 2 }</code> para ordenar con <code
 
 <!-- ================= CONTENIDO: PYTHON ================= -->
 <script type="text/plain" id="d-py">
+@@ py-c01 | Desde cero | Tu primer programa: mostrar un mensaje
+## theory
+<p>Un <b>programa</b> es una lista de órdenes que la computadora sigue al pie de la letra, de arriba hacia abajo, como una receta. La computadora no adivina: hace exactamente lo que escribes.</p>
+<p>La primera orden de Python es <code>print( )</code>, que significa <b>"imprime"</b>, o sea, <b>"muestra esto en la pantalla"</b>. Lo que pongas dentro de los paréntesis aparece abajo, en la <b>Consola</b>.</p>
+<p>Los <b>textos</b> (palabras) van entre comillas: <code>"así"</code>.</p>
+<p class="pro"><b>Cómo practicar:</b> en el editor verás <code>___</code> (tres guiones bajos). Ese es el espacio que debes llenar. Luego pulsa <b>✓ Comprobar</b>. La primera vez Python tarda unos segundos en cargar.</p>
+## example
+print("Hola, soy un programa")
+print("Esta es la segunda línea")
+## task
+<p>Cambia los <code>___</code> para que en la consola aparezca exactamente: <code>Hola, mundo</code></p>
+## start
+print("___")
+## solution
+print("Hola, mundo")
+## hint
+Borra los tres guiones bajos y escribe <code>Hola, mundo</code>. Deja las comillas: <code>print("Hola, mundo")</code>.
+## tests
+"Hola, mundo" in __out ::: En la consola aparece "Hola, mundo"
+
+@@ py-c02 | Desde cero | Números y cuentas
+## theory
+<p>Python también es una calculadora. Los números se escriben <b>sin comillas</b>:</p>
+<ul><li><code>+</code> suma, <code>-</code> resta, <code>*</code> multiplica, <code>/</code> divide.</li><li><code>print(2 + 3)</code> muestra <code>5</code>.</li></ul>
+<p><b>Cuidado:</b> <code>"2" + "3"</code> muestra <code>23</code>. Con comillas son textos y solo se pegan.</p>
+## example
+print(2 + 3)      # 5
+print(10 - 4)     # 6
+print(6 * 7)      # 42
+print(20 / 4)     # 5.0
+print("2" + "3")  # 23  (texto pegado)
+## task
+<p>Haz que Python calcule <b>15 + 27</b> y muestre el resultado. No escribas el resultado tú: deja que Python haga la cuenta.</p>
+## start
+print(___)
+## solution
+print(15 + 27)
+## hint
+Dentro de los paréntesis escribe <code>15 + 27</code>, sin comillas.
+## tests
+"42" in __out ::: La consola muestra 42
+"15" in __code and "27" in __code and "+" in __code ::: La cuenta la hace Python (15 + 27)
+
+@@ py-c03 | Desde cero | Variables: cajas con nombre
+## theory
+<p>Imagina una <b>caja con una etiqueta</b>: guardas algo adentro y luego lo buscas por su nombre. En programación esa caja se llama <b>variable</b>.</p>
+<ul><li><code>edad = 20</code> crea una caja llamada <code>edad</code> y guarda el número 20.</li><li>El <code>=</code> significa <b>"guarda esto adentro"</b>, no "igual" como en matemáticas.</li><li>Para usar lo que hay en la caja escribes su nombre <b>sin comillas</b>: <code>print(edad)</code>.</li></ul>
+<p class="pro"><b>Palabras nuevas:</b> <b>variable</b> = caja con nombre donde guardas un dato.</p>
+## example
+ciudad = "Cali"
+edad = 20
+print(ciudad)
+print(edad)
+## task
+<p>Guarda tu nombre en la caja <code>nombre</code> y luego muéstrala.</p>
+## start
+nombre = "___"
+print(___)
+## solution
+nombre = "Ana"
+print(nombre)
+## hint
+Primera línea: tu nombre entre comillas, <code>nombre = "Ana"</code>. Segunda línea: <code>print(nombre)</code>, sin comillas.
+## tests
+isinstance(nombre, str) and nombre.strip() != "" and nombre != "___" ::: La caja nombre guarda tu nombre
+__out.strip() == nombre.strip() ::: La consola muestra lo que hay en la caja
+
+@@ py-c04 | Desde cero | Cambiar lo que hay en una caja
+## theory
+<p>Lo que hay en una caja puede cambiar, como tu billetera después de comprar algo.</p>
+<ul><li>Para cambiarla escribes el nombre, <code>=</code> y el valor nuevo.</li><li><code>puntos = puntos + 5</code> significa: "toma lo que había en puntos, súmale 5 y guárdalo otra vez en puntos".</li></ul>
+## example
+puntos = 10
+print(puntos)   # 10
+puntos = puntos + 5
+print(puntos)   # 15
+## task
+<p>Tienes 50.000 pesos en <code>dinero</code> y gastas 12.000. Completa la segunda línea para que <code>dinero</code> quede con lo que sobra, usando una resta.</p>
+## start
+dinero = 50000
+dinero = ___
+print(dinero)
+## solution
+dinero = 50000
+dinero = dinero - 12000
+print(dinero)
+## hint
+Escribe <code>dinero - 12000</code>.
+## tests
+dinero == 38000 ::: La caja dinero queda con 38000
+"dinero - 12000" in __code.replace("  ", " ") or "dinero-12000" in __code ::: Se calcula restando (dinero - 12000)
+"38000" in __out ::: La consola muestra 38000
+
+@@ py-c05 | Desde cero | Juntar texto con variables
+## theory
+<p>Para armar frases con datos de tus cajas, Python tiene una forma muy cómoda: las <b>f-strings</b>. Pones una <code>f</code> antes de las comillas y metes las cajas entre llaves <code>{ }</code>.</p>
+<ul><li><code>f"Hola, {nombre}"</code> → <code>Hola, Ana</code>.</li><li>También puedes pegar textos con <code>+</code>, pero los números hay que convertirlos con <code>str( )</code>. Por eso la f-string es más fácil.</li></ul>
+## example
+nombre = "Ana"
+edad = 20
+print(f"Hola, {nombre}")
+print(f"Me llamo {nombre} y tengo {edad} años")
+## task
+<p>Usando las cajas <code>nombre</code> y <code>edad</code>, muestra exactamente: <code>Me llamo Ana y tengo 20 años</code>.</p>
+## start
+nombre = "Ana"
+edad = 20
+print(f"Me llamo ___ y tengo ___ años")
+## solution
+nombre = "Ana"
+edad = 20
+print(f"Me llamo {nombre} y tengo {edad} años")
+## hint
+Cambia el primer <code>___</code> por <code>{nombre}</code> y el segundo por <code>{edad}</code>.
+## tests
+"Me llamo Ana y tengo 20 años" in __out ::: Aparece la frase completa
+"{nombre}" in __code and "{edad}" in __code ::: La frase usa las cajas nombre y edad
+
+@@ py-c06 | Desde cero | Tomar decisiones con if
+## theory
+<p>En la vida decides todo el tiempo: <em>si llueve, llevo sombrilla; si no, voy sin ella</em>. En Python eso se escribe con <code>if</code> ("si") y <code>else</code> ("si no").</p>
+<pre class="ex"><code>if edad >= 18:
+    print("Es mayor de edad")
+else:
+    print("Es menor de edad")</code></pre>
+<ul><li>Después de la condición van <b>dos puntos</b> <code>:</code>.</li><li>Lo que pasa en cada caso va <b>corrido 4 espacios a la derecha</b>. A eso se le llama <b>sangría</b> y en Python es obligatoria: así sabe qué está "dentro" del if.</li><li>Comparaciones: <code>&gt;</code> mayor, <code>&lt;</code> menor, <code>&gt;=</code> mayor o igual, <code>&lt;=</code> menor o igual, <code>==</code> igual, <code>!=</code> diferente.</li></ul>
+## example
+temperatura = 30
+if temperatura > 25:
+    print("Hace calor")
+else:
+    print("Está fresco")
+## task
+<p>Una discoteca solo deja entrar a mayores de edad (18 o más). Completa la condición para que con <code>edad = 17</code> salga <code>No puede entrar</code>.</p>
+## start
+edad = 17
+
+if ___:
+    print("Puede entrar")
+else:
+    print("No puede entrar")
+## solution
+edad = 17
+
+if edad >= 18:
+    print("Puede entrar")
+else:
+    print("No puede entrar")
+## hint
+La pregunta es "¿la edad es mayor o igual que 18?": <code>edad &gt;= 18</code>.
+## tests
+__out.strip() == "No puede entrar" ::: Con 17 años muestra "No puede entrar"
+"edad >= 18" in __code or "edad > 17" in __code or "edad>=18" in __code ::: La condición revisa si la edad es de 18 o más
+
+@@ py-c07 | Desde cero | Repetir con for
+## theory
+<p>Para no escribir la misma orden muchas veces, le dices a Python <b>"repite esto"</b> con <code>for</code>.</p>
+<pre class="ex"><code>for numero in range(1, 4):
+    print(numero)</code></pre>
+<ul><li><code>range(1, 4)</code> genera los números 1, 2 y 3. El último (4) <b>no</b> se incluye: es "hasta antes de".</li><li><code>for numero in ...</code>: en cada vuelta, la caja <code>numero</code> toma el siguiente valor.</li><li>Igual que en el if: dos puntos <code>:</code> y lo que se repite va con sangría de 4 espacios.</li></ul>
+## example
+for numero in range(1, 4):
+    print("Vuelta número", numero)
+## task
+<p>Completa el <code>for</code> para que muestre los números del <b>1 al 5</b>, uno por línea.</p>
+## start
+for numero in range(1, ___):
+    print(___)
+## solution
+for numero in range(1, 6):
+    print(numero)
+## hint
+Como el último número no se incluye, para llegar hasta 5 escribe <code>6</code>. En el print va la caja <code>numero</code>.
+## tests
+__out.strip() == "1\n2\n3\n4\n5" ::: Muestra 1, 2, 3, 4 y 5, uno por línea
+"for " in __code ::: Usa for para repetir
+
+@@ py-c08 | Desde cero | Listas: muchas cosas en una caja
+## theory
+<p>Una <b>lista</b> guarda varias cosas en orden, como la lista del mercado. Se escribe entre corchetes <code>[ ]</code> con los elementos separados por comas.</p>
+<ul><li><code>frutas = ["mango", "lulo", "fresa"]</code></li><li><code>len(frutas)</code> te dice cuántos elementos hay (3). <code>len</code> viene de <em>length</em>, "largo".</li><li><code>frutas[0]</code> es el primero: se cuenta desde <b>0</b>.</li><li><code>frutas.append("pera")</code> agrega uno al final.</li></ul>
+## example
+frutas = ["mango", "lulo", "fresa"]
+print(frutas[0])     # mango
+print(len(frutas))   # 3
+frutas.append("pera")
+print(frutas)
+## task
+<p>Crea la lista <code>colores</code> con <b>3 colores</b> y muestra cuántos elementos tiene usando <code>len</code>.</p>
+## start
+colores = [___]
+print(___)
+## solution
+colores = ["rojo", "azul", "verde"]
+print(len(colores))
+## hint
+<code>colores = ["rojo", "azul", "verde"]</code> y luego <code>print(len(colores))</code>.
+## tests
+isinstance(colores, list) and len(colores) == 3 ::: La lista colores tiene 3 elementos
+__out.strip() == "3" ::: La consola muestra 3
+"len(colores)" in __code ::: Se usa len para contar
+
+@@ py-c09 | Desde cero | Funciones: recetas que puedes repetir
+## theory
+<p>Una <b>función</b> es una <b>receta con nombre</b>: escribes los pasos una vez y la usas cuantas veces quieras.</p>
+<pre class="ex"><code>def saludar(nombre):
+    print("Hola, " + nombre)
+
+saludar("Ana")    # Hola, Ana
+saludar("Luis")   # Hola, Luis</code></pre>
+<ul><li><code>def</code> viene de "definir": crea la receta.</li><li><code>(nombre)</code> es el <b>ingrediente</b> que recibe. Se llama <b>parámetro</b>.</li><li>Los pasos van con sangría de 4 espacios.</li><li><code>saludar("Ana")</code> usa la receta. A esto se le dice <b>llamar</b> la función.</li></ul>
+## example
+def aplaudir():
+    print("¡Bravo!")
+
+aplaudir()
+aplaudir()
+## task
+<p>Completa <code>saludar</code> para que muestre <code>Hola, </code> seguido del nombre. Abajo ya se usa dos veces.</p>
+## start
+def saludar(nombre):
+    print(___)
+
+
+saludar("Ana")
+saludar("Luis")
+## solution
+def saludar(nombre):
+    print("Hola, " + nombre)
+
+
+saludar("Ana")
+saludar("Luis")
+## hint
+Dentro del print escribe <code>"Hola, " + nombre</code>.
+## tests
+"Hola, Ana" in __out ::: Muestra "Hola, Ana"
+"Hola, Luis" in __out ::: Muestra "Hola, Luis"
+callable(saludar) ::: Existe la función saludar
+
+@@ py-c10 | Desde cero | return: la función te entrega un resultado
+## theory
+<p>Piensa en una <b>máquina de jugos</b>: le metes frutas y te <b>devuelve</b> un vaso que puedes tomarte, guardar o regalar. Las funciones hacen eso con <code>return</code>, que significa <b>"devuelve este resultado"</b>.</p>
+<pre class="ex"><code>def doble(numero):
+    return numero * 2
+
+resultado = doble(5)   # la máquina devuelve 10
+print(resultado)       # 10</code></pre>
+<ul><li><code>print</code> solo <b>muestra</b> en pantalla.</li><li><code>return</code> <b>entrega</b> el valor para guardarlo en una caja o seguir calculando.</li><li>Cuando la función llega a <code>return</code>, termina.</li></ul>
+<p class="pro"><b>Palabras nuevas:</b> <b>return</b> = "devuelve este resultado". De aquí en adelante lo usarás mucho.</p>
+## example
+def sumar(a, b):
+    return a + b
+
+total = sumar(3, 4)
+print(total)              # 7
+print(sumar(10, 20) + 1)  # 31
+## task
+<p>Completa <code>doble</code> para que <b>devuelva</b> el número multiplicado por 2.</p>
+## start
+def doble(numero):
+    return ___
+
+
+print(doble(4))
+## solution
+def doble(numero):
+    return numero * 2
+
+
+print(doble(4))
+## hint
+Después de <code>return</code> escribe <code>numero * 2</code>.
+## tests
+doble(4) == 8 ::: doble(4) devuelve 8
+doble(10) == 20 ::: doble(10) devuelve 20
+doble(0) == 0 ::: doble(0) devuelve 0
+
 @@ py-01 | Principiante | Variables, tipos y f-strings
 ## theory
 <p>En Python no declaras el tipo: la variable toma el tipo del valor que le asignas. Los nombres van en <code>snake_case</code> y las constantes en MAYÚSCULAS por convención.</p>
@@ -1548,6 +2128,253 @@ _lanza(lambda: Biblioteca().prestar("999", "ana"), LookupError) ::: Prestar un l
 
 <!-- ================= CONTENIDO: HTML ================= -->
 <script type="text/plain" id="d-html">
+@@ html-c01 | Desde cero | ¿Qué es HTML? Tu primer título
+## theory
+<p>Todas las páginas web están hechas con <b>HTML</b>. No es para hacer cuentas: es para decir <b>qué es cada cosa</b> en la página (esto es un título, esto es un párrafo, esto es una imagen).</p>
+<p>Para eso se usan <b>etiquetas</b>, que son palabras entre los signos <code>&lt;</code> y <code>&gt;</code>. Casi siempre van en pareja, como un sándwich:</p>
+<pre class="ex"><code>&lt;h1&gt;Este es el título&lt;/h1&gt;</code></pre>
+<ul><li><code>&lt;h1&gt;</code> abre el título.</li><li><code>&lt;/h1&gt;</code>, con la barra <code>/</code>, lo cierra.</li><li>Lo de en medio es lo que se ve.</li></ul>
+<p class="pro"><b>Cómo practicar:</b> escribe solo donde dice <code>___</code> y mira la <b>Vista previa</b>: cambia mientras escribes. No te preocupes por las otras líneas del editor; las explicamos en la lección 6.</p>
+## example
+<h1>Bienvenidos a mi página</h1>
+## task
+<p>Cambia los <code>___</code> para que el título grande diga <code>Mi página</code>.</p>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+
+  <h1>___</h1>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+
+  <h1>Mi página</h1>
+
+</body>
+</html>
+## hint
+Entre <code>&lt;h1&gt;</code> y <code>&lt;/h1&gt;</code> escribe <code>Mi página</code>.
+## tests
+d.querySelector("h1")?.textContent.trim() === "Mi página" ::: El título dice "Mi página"
+
+@@ html-c02 | Desde cero | Párrafos y palabras en negrita
+## theory
+<p>El texto normal va en <b>párrafos</b> con la etiqueta <code>&lt;p&gt;</code> (de "párrafo").</p>
+<ul><li><code>&lt;p&gt;Hola, este es un párrafo.&lt;/p&gt;</code></li><li>Para resaltar palabras importantes en <b>negrita</b> se usa <code>&lt;strong&gt;</code> ("fuerte"): <code>&lt;p&gt;Esto es &lt;strong&gt;muy&lt;/strong&gt; importante.&lt;/p&gt;</code></li></ul>
+<p>Una etiqueta puede ir <b>dentro</b> de otra, como cajas dentro de cajas.</p>
+## example
+<h1>Recetas</h1>
+<p>Hoy vamos a preparar arepas.</p>
+<p>Es <strong>muy</strong> fácil.</p>
+## task
+<p>Debajo del título, agrega <b>dos párrafos</b> sobre ti. En uno de ellos pon alguna palabra en negrita con <code>&lt;strong&gt;</code>.</p>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+  <h1>Sobre mí</h1>
+
+  <p>___</p>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+  <h1>Sobre mí</h1>
+
+  <p>Me llamo Ana y vivo en Medellín.</p>
+  <p>Estoy aprendiendo a <strong>programar</strong>.</p>
+
+</body>
+</html>
+## hint
+Copia la línea del párrafo para tener dos. En uno escribe algo como <code>Estoy aprendiendo a &lt;strong&gt;programar&lt;/strong&gt;.</code>
+## tests
+[...d.querySelectorAll("p")].filter(p => p.textContent.trim() && !p.textContent.includes("___")).length >= 2 ::: Hay dos párrafos con texto
+!!d.querySelector("p strong") ::: Hay una palabra en negrita dentro de un párrafo
+
+@@ html-c03 | Desde cero | Enlaces: ir a otra página
+## theory
+<p>Un <b>enlace</b> es un texto en el que haces clic para ir a otra página. Se hace con la etiqueta <code>&lt;a&gt;</code>.</p>
+<pre class="ex"><code>&lt;a href="https://www.google.com"&gt;Ir a Google&lt;/a&gt;</code></pre>
+<ul><li><code>href</code> es la <b>dirección</b> a la que lleva. Va dentro de la etiqueta de apertura, con <code>=</code> y entre comillas.</li><li>A esos datos extra dentro de una etiqueta se les llama <b>atributos</b>.</li><li>Lo que va entre <code>&lt;a&gt;</code> y <code>&lt;/a&gt;</code> es el texto en el que se hace clic.</li></ul>
+## example
+<p>Busca lo que quieras en <a href="https://www.google.com">Google</a>.</p>
+## task
+<p>Crea un enlace que diga <code>Ver Wikipedia</code> y lleve a <code>https://es.wikipedia.org</code>.</p>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+  <h1>Mis sitios favoritos</h1>
+
+  <a href="___">___</a>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+  <h1>Mis sitios favoritos</h1>
+
+  <a href="https://es.wikipedia.org">Ver Wikipedia</a>
+
+</body>
+</html>
+## hint
+El primer <code>___</code> (dentro de las comillas) es la dirección <code>https://es.wikipedia.org</code>. El segundo es el texto <code>Ver Wikipedia</code>.
+## tests
+/^https:\/\/es\.wikipedia\.org\/?$/.test(d.querySelector("a")?.getAttribute("href") || "") ::: El enlace lleva a https://es.wikipedia.org
+d.querySelector("a")?.textContent.trim() === "Ver Wikipedia" ::: El enlace dice "Ver Wikipedia"
+
+@@ html-c04 | Desde cero | Imágenes
+## theory
+<p>Para poner una imagen se usa <code>&lt;img&gt;</code>. Esta etiqueta es especial: <b>no se cierra</b>, porque no lleva nada adentro.</p>
+<pre class="ex"><code>&lt;img src="foto.jpg" alt="Mi perro en el parque"&gt;</code></pre>
+<ul><li><code>src</code> ("fuente") es la dirección de la imagen.</li><li><code>alt</code> es una descripción de la imagen. La leen las personas ciegas con programas especiales y aparece si la imagen no carga. Siempre ponla.</li></ul>
+## example
+<img src="https://picsum.photos/300/180" alt="Paisaje de ejemplo">
+## task
+<p>Completa la imagen: usa la dirección <code>https://picsum.photos/300/200</code> y escribe una descripción en <code>alt</code>.</p>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+  <h1>Mi galería</h1>
+
+  <img src="___" alt="___">
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+  <h1>Mi galería</h1>
+
+  <img src="https://picsum.photos/300/200" alt="Foto de un paisaje">
+
+</body>
+</html>
+## hint
+En <code>src</code> pega <code>https://picsum.photos/300/200</code> y en <code>alt</code> escribe algo como <code>Foto de un paisaje</code>.
+## tests
+d.querySelector("img")?.getAttribute("src") === "https://picsum.photos/300/200" ::: La imagen usa la dirección indicada
+(() => { const a = d.querySelector("img")?.getAttribute("alt") || ""; return a.trim().length > 2 && !a.includes("___"); })() ::: La imagen tiene una descripción en alt
+
+@@ html-c05 | Desde cero | Listas con viñetas
+## theory
+<p>Para hacer una lista con puntos (viñetas) se usan dos etiquetas:</p>
+<ul><li><code>&lt;ul&gt;</code> es la lista completa (de "lista sin orden").</li><li><code>&lt;li&gt;</code> es cada elemento (de "list item", elemento de lista).</li></ul>
+<pre class="ex"><code>&lt;ul&gt;
+  &lt;li&gt;Arroz&lt;/li&gt;
+  &lt;li&gt;Huevos&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p>Si cambias <code>ul</code> por <code>ol</code>, la lista sale con números.</p>
+## example
+<h2>Lista del mercado</h2>
+<ul>
+  <li>Arroz</li>
+  <li>Huevos</li>
+  <li>Plátano</li>
+</ul>
+## task
+<p>Haz una lista con <b>3 cosas que te gusten</b>. Ya tienes el primer elemento: agrega dos más.</p>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+  <h1>Cosas que me gustan</h1>
+
+  <ul>
+    <li>___</li>
+  </ul>
+
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Práctica</title></head>
+<body>
+  <h1>Cosas que me gustan</h1>
+
+  <ul>
+    <li>Programar</li>
+    <li>El fútbol</li>
+    <li>La música</li>
+  </ul>
+
+</body>
+</html>
+## hint
+Cada elemento es una línea <code>&lt;li&gt;algo&lt;/li&gt;</code> dentro del <code>&lt;ul&gt;</code>. Copia la línea dos veces y cambia el texto.
+## tests
+d.querySelectorAll("ul li").length >= 3 ::: La lista tiene al menos 3 elementos
+[...d.querySelectorAll("ul li")].every(li => li.textContent.trim() && !li.textContent.includes("___")) ::: Ningún elemento quedó vacío
+
+@@ html-c06 | Desde cero | Las partes de una página completa
+## theory
+<p>Ahora sí, las líneas que venían "de regalo". Toda página tiene la misma estructura, como una persona con <b>cabeza</b> y <b>cuerpo</b>:</p>
+<ul><li><code>&lt;!DOCTYPE html&gt;</code>: le avisa al navegador "esto es una página web moderna".</li><li><code>&lt;html lang="es"&gt;</code>: envuelve todo; <code>lang="es"</code> dice que está en español.</li><li><code>&lt;head&gt;</code> (cabeza): información que <b>no</b> se ve dentro de la página, como el título que aparece en la pestaña del navegador (<code>&lt;title&gt;</code>).</li><li><code>&lt;body&gt;</code> (cuerpo): todo lo que <b>sí</b> se ve.</li></ul>
+## example
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Título de la pestaña</title>
+</head>
+<body>
+  <h1>Contenido visible</h1>
+</body>
+</html>
+## task
+<p>Completa la página: el título de la pestaña debe ser <code>Mi primera web</code> y dentro del cuerpo pon un <code>&lt;h1&gt;</code> con tu nombre.</p>
+## start
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>___</title>
+</head>
+<body>
+  ___
+</body>
+</html>
+## solution
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mi primera web</title>
+</head>
+<body>
+  <h1>Ana</h1>
+</body>
+</html>
+## hint
+En <code>&lt;title&gt;</code> escribe <code>Mi primera web</code>. En el body cambia <code>___</code> por <code>&lt;h1&gt;Tu nombre&lt;/h1&gt;</code>.
+## tests
+d.title === "Mi primera web" ::: La pestaña se llama "Mi primera web"
+(() => { const h = d.querySelector("body h1"); return !!h && h.textContent.trim().length > 0 && !h.textContent.includes("___"); })() ::: El cuerpo tiene un h1 con tu nombre
+
 @@ html-01 | Principiante | Estructura de un documento HTML
 ## theory
 <p>HTML describe la <em>estructura</em> y el significado del contenido. Todo documento tiene la misma base: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> (metadatos que no se ven) y <code>&lt;body&gt;</code> (lo que se ve).</p>
@@ -2046,6 +2873,182 @@ d.documentElement.lang.startsWith("es") && /width=device-width/.test(d.querySele
 
 <!-- ================= CONTENIDO: CSS ================= -->
 <script type="text/plain" id="d-css">
+@@ css-c01 | Desde cero | ¿Qué es CSS? Cambiar un color
+## theory
+<p>HTML dice <b>qué es</b> cada cosa; <b>CSS</b> dice <b>cómo se ve</b>: colores, tamaños, espacios. Es como la ropa y el maquillaje de la página.</p>
+<p>Una regla de CSS tiene tres partes:</p>
+<pre class="ex"><code>h1 {
+  color: blue;
+}</code></pre>
+<ul><li><code>h1</code>: <b>a quién</b> le aplicas el estilo (a todos los títulos h1). Se llama <b>selector</b>.</li><li><code>color</code>: <b>qué</b> cambias. Se llama <b>propiedad</b>.</li><li><code>blue</code>: <b>cómo</b> lo cambias. Es el <b>valor</b>. Termina en punto y coma <code>;</code>.</li></ul>
+<p class="pro"><b>Cómo practicar:</b> aquí el HTML ya está hecho; tú solo escribes CSS y miras la <b>Vista previa</b>. Los colores básicos se escriben en inglés: red, blue, green, orange, purple, black.</p>
+## html
+<h1>Mi página con estilo</h1>
+<p>Este es un párrafo normal.</p>
+## example
+h1 {
+  color: red;
+}
+## task
+<p>Haz que el título <code>h1</code> sea de color <b>azul</b> (<code>blue</code>).</p>
+## start
+h1 {
+  color: ___;
+}
+## solution
+h1 {
+  color: blue;
+}
+## hint
+Cambia <code>___</code> por <code>blue</code>.
+## tests
+gs("h1", "color") === "rgb(0, 0, 255)" ::: El título es azul
+
+@@ css-c02 | Desde cero | El tamaño de la letra
+## theory
+<p>Para cambiar el tamaño del texto se usa la propiedad <code>font-size</code> ("tamaño de fuente").</p>
+<ul><li>El tamaño se mide normalmente en <b>px</b> (píxeles, los puntitos de la pantalla): <code>font-size: 20px;</code></li><li>El número y <code>px</code> van <b>pegados</b>, sin espacio.</li><li>El texto normal de una página suele medir 16px.</li></ul>
+## html
+<h1>Noticias</h1>
+<p>Este párrafo debería verse más grande.</p>
+## example
+p {
+  font-size: 30px;
+}
+## task
+<p>Haz que los párrafos <code>p</code> tengan un tamaño de <b>20px</b>.</p>
+## start
+p {
+  font-size: ___;
+}
+## solution
+p {
+  font-size: 20px;
+}
+## hint
+Escribe <code>20px</code>, con el número y px pegados.
+## tests
+gs("p", "font-size") === "20px" ::: Los párrafos miden 20px
+
+@@ css-c03 | Desde cero | Colores de fondo
+## theory
+<p>El color del texto se cambia con <code>color</code>, y el color de <b>fondo</b> con <code>background-color</code>.</p>
+<ul><li><code>body</code> es toda la página, así que <code>body { background-color: ... }</code> pinta el fondo completo.</li><li>Además de los nombres en inglés, puedes usar códigos como <code>#ffeb3b</code> (amarillo). Ese numeral con 6 letras y números es un <b>código de color</b>; hay miles.</li><li>Una regla puede tener varias propiedades, una por línea.</li></ul>
+## html
+<h1>Fiesta de cumpleaños</h1>
+<p>Sábado a las 3 p. m.</p>
+## example
+body {
+  background-color: black;
+  color: white;
+}
+## task
+<p>Pinta el fondo de la página (<code>body</code>) de amarillo usando el código <code>#ffeb3b</code>.</p>
+## start
+body {
+  background-color: ___;
+}
+## solution
+body {
+  background-color: #ffeb3b;
+}
+## hint
+Cambia <code>___</code> por <code>#ffeb3b</code>, con el numeral incluido.
+## tests
+gs("body", "background-color") === "rgb(255, 235, 59)" ::: El fondo de la página es amarillo #ffeb3b
+
+@@ css-c04 | Desde cero | Clases: darle estilo a algo específico
+## theory
+<p>Si escribes <code>p { ... }</code>, el estilo se aplica a <b>todos</b> los párrafos. ¿Y si solo quieres cambiar uno? Le pones una <b>clase</b>, como un apodo, en el HTML:</p>
+<pre class="ex"><code>&lt;p class="alerta"&gt;Cuidado&lt;/p&gt;</code></pre>
+<p>Y en CSS lo llamas con un <b>punto</b> antes del nombre:</p>
+<pre class="ex"><code>.alerta {
+  color: red;
+}</code></pre>
+## html
+<p>Párrafo normal.</p>
+<p class="importante">Este párrafo es importante.</p>
+<p>Otro párrafo normal.</p>
+## example
+.importante {
+  color: green;
+}
+## task
+<p>Solo el párrafo con la clase <code>importante</code> debe quedar de color rojo (<code>red</code>). Los demás no cambian.</p>
+## start
+___ {
+  color: red;
+}
+## solution
+.importante {
+  color: red;
+}
+## hint
+El selector de una clase empieza con punto: <code>.importante</code>.
+## tests
+gs(".importante", "color") === "rgb(255, 0, 0)" ::: El párrafo importante es rojo
+gs("p:not(.importante)", "color") !== "rgb(255, 0, 0)" ::: Los otros párrafos no cambiaron
+
+@@ css-c05 | Desde cero | Espacio por dentro y bordes
+## theory
+<p>Imagina una caja de regalo:</p>
+<ul><li><code>padding</code> es el <b>relleno por dentro</b>: el espacio entre el borde y lo que hay adentro.</li><li><code>border</code> es el <b>borde</b> de la caja: <code>border: 2px solid black;</code> significa grosor 2px, línea sólida y color negro.</li><li><code>margin</code> es el espacio <b>por fuera</b>, que la separa de las demás cajas.</li></ul>
+## html
+<div class="tarjeta">Soy una tarjeta con espacio por dentro.</div>
+## example
+.tarjeta {
+  border: 3px solid purple;
+  padding: 40px;
+}
+## task
+<p>A la <code>.tarjeta</code> dale un relleno (<code>padding</code>) de <b>20px</b> y un borde de <b>2px</b> sólido negro (<code>2px solid black</code>).</p>
+## start
+.tarjeta {
+  padding: ___;
+  border: ___;
+}
+## solution
+.tarjeta {
+  padding: 20px;
+  border: 2px solid black;
+}
+## hint
+<code>padding: 20px;</code> y <code>border: 2px solid black;</code>
+## tests
+gs(".tarjeta", "padding-top") === "20px" ::: La tarjeta tiene 20px de relleno
+gs(".tarjeta", "border-top-width") === "2px" && gs(".tarjeta", "border-top-style") === "solid" ::: Tiene un borde de 2px sólido
+gs(".tarjeta", "border-top-color") === "rgb(0, 0, 0)" ::: El borde es negro
+
+@@ css-c06 | Desde cero | Centrar texto y redondear esquinas
+## theory
+<p>Dos detalles que hacen que todo se vea más profesional:</p>
+<ul><li><code>text-align: center;</code> centra el texto ("alinear texto: al centro").</li><li><code>border-radius: 12px;</code> redondea las esquinas ("radio del borde"). Más píxeles, más redondo.</li></ul>
+## html
+<div class="boton">Comprar ahora</div>
+<style>.boton{background:#e8251a;color:#fff;padding:14px;width:200px;font:600 18px system-ui}</style>
+## example
+.boton {
+  text-align: center;
+  border-radius: 30px;
+}
+## task
+<p>Al <code>.boton</code>, centra su texto y redondea sus esquinas <b>12px</b>.</p>
+## start
+.boton {
+  text-align: ___;
+  border-radius: ___;
+}
+## solution
+.boton {
+  text-align: center;
+  border-radius: 12px;
+}
+## hint
+<code>text-align: center;</code> y <code>border-radius: 12px;</code>
+## tests
+gs(".boton", "text-align") === "center" ::: El texto está centrado
+gs(".boton", "border-top-left-radius") === "12px" ::: Las esquinas están redondeadas 12px
+
 @@ css-01 | Principiante | Selectores, colores y especificidad
 ## theory
 <p>CSS aplica estilos a los elementos que eligen sus <b>selectores</b>. Una regla es <code>selector { propiedad: valor; }</code>.</p>
@@ -2550,6 +3553,264 @@ rules().some(r => r.selectorText === ".app" && /var\(--fondo\)/.test(r.cssText))
 
 <!-- ================= CONTENIDO: JAVA ================= -->
 <script type="text/plain" id="d-java">
+@@ java-c01 | Desde cero | Tu primer programa en Java
+## theory
+<p>Un <b>programa</b> es una lista de órdenes que la computadora sigue al pie de la letra. Java es un lenguaje muy usado en empresas y bancos, y es un poco más "formal": todo tiene que ir dentro de un envase obligatorio.</p>
+<pre class="ex"><code>public class Main {
+    public static void main(String[] args) {
+        // aquí van tus órdenes
+    }
+}</code></pre>
+<p><b>No necesitas entender esas líneas todavía.</b> Piensa en ellas como la caja del juguete: siempre va igual, y lo tuyo va en el centro, donde dice "aquí van tus órdenes". Más adelante aprenderás qué significa cada palabra.</p>
+<p>Para mostrar un mensaje se usa <code>System.out.println("texto");</code> ("sistema, salida, imprime línea"). En Java cada orden termina en <b>punto y coma</b> <code>;</code>.</p>
+<p class="pro"><b>Ojo:</b> Java no se puede ejecutar dentro del navegador. Aquí revisamos que el código esté bien escrito y te mostramos lo que saldría.</p>
+## example
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hola, soy un programa en Java");
+    }
+}
+## task
+<p>Cambia los <code>___</code> para que el programa muestre <code>Hola, mundo</code>.</p>
+## output
+Hola, mundo
+## start
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("___");
+    }
+}
+## solution
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hola, mundo");
+    }
+}
+## hint
+Entre las comillas escribe <code>Hola, mundo</code>.
+## tests
+/System\.out\.println\(\s*"Hola, mundo"\s*\)\s*;/ ::: El programa muestra "Hola, mundo"
+/public\s+static\s+void\s+main/ ::: Sigue dentro del envase main
+
+@@ java-c02 | Desde cero | Números y cuentas
+## theory
+<p>Java hace cuentas igual que una calculadora. Los números van <b>sin comillas</b>:</p>
+<ul><li><code>+</code> suma, <code>-</code> resta, <code>*</code> multiplica, <code>/</code> divide.</li><li><code>System.out.println(2 + 3);</code> muestra <code>5</code>.</li></ul>
+## example
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(2 + 3);
+        System.out.println(6 * 7);
+    }
+}
+## task
+<p>Haz que Java calcule <b>15 + 27</b> y muestre el resultado.</p>
+## output
+42
+## start
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(___);
+    }
+}
+## solution
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(15 + 27);
+    }
+}
+## hint
+Dentro de los paréntesis escribe <code>15 + 27</code>, sin comillas.
+## tests
+/System\.out\.println\(\s*15\s*\+\s*27\s*\)\s*;/ ::: Java calcula 15 + 27
+
+@@ java-c03 | Desde cero | Variables: cajas con tipo
+## theory
+<p>Una <b>variable</b> es una caja con nombre donde guardas un dato. En Java tienes que decir <b>qué tipo de cosa</b> va en la caja:</p>
+<ul><li><code>int edad = 20;</code> → <code>int</code> es para números enteros.</li><li><code>double precio = 9.5;</code> → <code>double</code> es para números con decimales.</li><li><code>String nombre = "Ana";</code> → <code>String</code> es para textos. Va con S mayúscula.</li></ul>
+<p>Para mostrar lo que hay en la caja escribes su nombre sin comillas: <code>System.out.println(nombre);</code></p>
+## example
+public class Main {
+    public static void main(String[] args) {
+        String ciudad = "Barranquilla";
+        int habitantes = 1300000;
+        System.out.println(ciudad);
+        System.out.println(habitantes);
+    }
+}
+## task
+<p>Crea una caja <code>int edad</code> con tu edad y una caja <code>String nombre</code> con tu nombre. Luego muestra el nombre.</p>
+## output
+Ana
+## start
+public class Main {
+    public static void main(String[] args) {
+        int edad = ___;
+        String nombre = "___";
+        System.out.println(___);
+    }
+}
+## solution
+public class Main {
+    public static void main(String[] args) {
+        int edad = 20;
+        String nombre = "Ana";
+        System.out.println(nombre);
+    }
+}
+## hint
+<code>int edad = 20;</code>, <code>String nombre = "Ana";</code> y en el println escribe <code>nombre</code>, sin comillas.
+## tests
+/int\s+edad\s*=\s*\d+\s*;/ ::: La caja edad guarda un número entero
+/String\s+nombre\s*=\s*"[^"_]+"\s*;/ ::: La caja nombre guarda tu nombre
+/System\.out\.println\(\s*nombre\s*\)\s*;/ ::: Se muestra lo que hay en la caja nombre
+
+@@ java-c04 | Desde cero | Tomar decisiones con if
+## theory
+<p><em>Si llueve, llevo sombrilla; si no, voy sin ella.</em> En Java:</p>
+<pre class="ex"><code>if (condición) {
+    // pasa si se cumple
+} else {
+    // pasa si NO se cumple
+}</code></pre>
+<ul><li>La condición es una pregunta de sí o no, entre paréntesis: <code>edad &gt;= 18</code>.</li><li>Comparaciones: <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> (igual) y <code>!=</code> (diferente).</li></ul>
+## example
+public class Main {
+    public static void main(String[] args) {
+        int temperatura = 30;
+        if (temperatura > 25) {
+            System.out.println("Hace calor");
+        } else {
+            System.out.println("Está fresco");
+        }
+    }
+}
+## task
+<p>Solo pueden entrar mayores de edad (18 o más). Completa la condición para que con <code>edad = 17</code> salga <code>No puede entrar</code>.</p>
+## output
+No puede entrar
+## start
+public class Main {
+    public static void main(String[] args) {
+        int edad = 17;
+        if (___) {
+            System.out.println("Puede entrar");
+        } else {
+            System.out.println("No puede entrar");
+        }
+    }
+}
+## solution
+public class Main {
+    public static void main(String[] args) {
+        int edad = 17;
+        if (edad >= 18) {
+            System.out.println("Puede entrar");
+        } else {
+            System.out.println("No puede entrar");
+        }
+    }
+}
+## hint
+La condición es <code>edad &gt;= 18</code>.
+## tests
+/if\s*\(\s*edad\s*(>=\s*18|>\s*17)\s*\)/ ::: La condición revisa si la edad es de 18 o más
+/else/ ::: Tiene el caso contrario (else)
+
+@@ java-c05 | Desde cero | Repetir con for
+## theory
+<p>Para repetir una orden varias veces se usa <code>for</code>:</p>
+<pre class="ex"><code>for (int i = 1; i &lt;= 3; i++) {
+    System.out.println(i);
+}</code></pre>
+<ul><li><code>int i = 1</code>: empieza con una caja <code>i</code> en 1.</li><li><code>i &lt;= 3</code>: repite mientras i sea menor o igual a 3.</li><li><code>i++</code>: después de cada vuelta súmale 1 a i.</li></ul>
+## example
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Vuelta " + i);
+        }
+    }
+}
+## task
+<p>Completa el <code>for</code> para mostrar los números del <b>1 al 5</b>.</p>
+## output
+1
+2
+3
+4
+5
+## start
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i <= ___; i++) {
+            System.out.println(___);
+        }
+    }
+}
+## solution
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println(i);
+        }
+    }
+}
+## hint
+Hasta <code>5</code>, y en el println va la caja <code>i</code>.
+## tests
+/for\s*\(\s*int\s+i\s*=\s*1\s*;\s*i\s*(<=\s*5|<\s*6)\s*;\s*i\+\+\s*\)/ ::: El for va del 1 al 5
+/System\.out\.println\(\s*i\s*\)\s*;/ ::: En cada vuelta muestra i
+
+@@ java-c06 | Desde cero | Métodos y return
+## theory
+<p>Un <b>método</b> es una receta con nombre (en otros lenguajes se llama función). Piensa en una <b>máquina de jugos</b>: le metes frutas y te <b>devuelve</b> jugo. <code>return</code> significa <b>"devuelve este resultado"</b>.</p>
+<pre class="ex"><code>static int doble(int numero) {
+    return numero * 2;
+}</code></pre>
+<ul><li><code>static</code>: por ahora, ponlo siempre; lo entenderás más adelante.</li><li>El primer <code>int</code> dice <b>qué tipo de cosa devuelve</b> (un número entero).</li><li><code>(int numero)</code> es el ingrediente que recibe.</li><li>Se usa así: <code>doble(5)</code> devuelve 10.</li></ul>
+<p class="pro"><b>Palabras nuevas:</b> <b>return</b> = "devuelve este resultado".</p>
+## example
+public class Main {
+    static int sumar(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int total = sumar(3, 4);
+        System.out.println(total);
+    }
+}
+## task
+<p>Completa el método <code>doble</code> para que devuelva el número multiplicado por 2, y muéstralo con <code>doble(4)</code>.</p>
+## output
+8
+## start
+public class Main {
+    static int doble(int numero) {
+        return ___;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(___);
+    }
+}
+## solution
+public class Main {
+    static int doble(int numero) {
+        return numero * 2;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(doble(4));
+    }
+}
+## hint
+<code>return numero * 2;</code> y en el println escribe <code>doble(4)</code>.
+## tests
+/return\s+(numero\s*\*\s*2|2\s*\*\s*numero)\s*;/ ::: doble devuelve el número por 2
+/System\.out\.println\(\s*doble\s*\(\s*4\s*\)\s*\)\s*;/ ::: Se muestra el resultado de doble(4)
+
 @@ java-01 | Principiante | Estructura de un programa y salida por consola
 ## theory
 <p>En Java todo vive dentro de una clase. El programa arranca en el método <code>main</code>. Es un lenguaje compilado y de tipado estático: <code>javac</code> revisa los tipos antes de ejecutar y atrapa muchos errores temprano.</p>
@@ -3211,7 +4472,7 @@ const LANGS = [
   { k: "css", n: "CSS", mode: "css", ind: 2, d: "Caja, Flexbox, Grid, responsive, variables y temas, comprobados sobre la vista previa." },
   { k: "java", n: "Java", mode: "text/x-java", ind: 4, d: "Tipado estático, POO, colecciones, streams y arquitectura por capas como en Spring." },
 ];
-const LEVELS = ["Principiante", "Intermedio", "Avanzado", "Profesional"];
+const LEVELS = ["Desde cero", "Principiante", "Intermedio", "Avanzado", "Profesional"];
 const PYURL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
 
 function parse(lang) {
@@ -3268,6 +4529,73 @@ function renderHome() {
 $("#grid").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) location.hash = b.dataset.go; });
 $("#go").addEventListener("click", () => { location.hash = P.last && byId(P.last) ? P.last : nextOf("js"); });
 
+
+const GLOSS = [
+  ["Programa", "", "Una lista de órdenes que la computadora sigue en orden, de arriba hacia abajo, como una receta.", "Un programa que muestre la hora tiene órdenes como: mira el reloj, escribe la hora en pantalla."],
+  ["Código", "", "El texto que escribes con las órdenes del programa, en un lenguaje que la computadora entiende (JavaScript, Python, Java…).", ""],
+  ["Consola", "", "La parte de abajo donde aparecen los mensajes de tu programa. Es como la pantallita de una calculadora.", ""],
+  ["Mostrar en pantalla", "console.log / print / println", "La orden para escribir un mensaje en la consola. En JavaScript es console.log( ), en Python print( ) y en Java System.out.println( ).", ""],
+  ["Texto", "string", "Palabras o frases. Siempre van entre comillas: \"Hola\". En inglés se llama string, que significa cadena (de letras).", ""],
+  ["Número", "int, double", "Valores con los que se hacen cuentas. Van sin comillas: 42. En Java, int son enteros y double tienen decimales.", ""],
+  ["Verdadero o falso", "boolean, true, false", "Un dato que solo puede ser sí (true) o no (false). Es la respuesta a preguntas como ¿edad >= 18?", ""],
+  ["Variable", "let, const, =", "Una caja con nombre donde guardas un dato para usarlo después. El signo = significa guarda esto adentro.", "let edad = 20;  → caja llamada edad con un 20 adentro."],
+  ["Operador", "+ - * /", "Los signos para hacer cuentas o comparar: + suma, - resta, * multiplica, / divide, > mayor que, === igual.", ""],
+  ["Condición", "", "Una pregunta de sí o no que el programa se hace, por ejemplo ¿la edad es mayor o igual que 18?", ""],
+  ["Si / si no", "if / else", "Sirve para tomar decisiones: si la condición se cumple hace una cosa; si no (else), hace otra.", "Si llueve, llevo sombrilla; si no, voy sin ella."],
+  ["Bucle", "for, while", "Una forma de repetir órdenes sin escribirlas muchas veces. for repite un número de veces; while repite mientras algo se cumpla.", ""],
+  ["Lista o arreglo", "[ ]", "Una caja con varias cosas en orden, escrita entre corchetes: [\"mango\", \"lulo\"].", ""],
+  ["Índice", "[0]", "La posición de un elemento en una lista. Se empieza a contar desde 0, así que el primero es lista[0].", ""],
+  ["Función o método", "function, def", "Una receta con nombre: escribes los pasos una vez y la usas cuantas veces quieras. En Java se le dice método.", ""],
+  ["Parámetro", "( )", "El ingrediente que recibe una función, escrito entre paréntesis. En saludar(nombre), nombre es el parámetro.", ""],
+  ["Llamar una función", "", "Usar la receta escribiendo su nombre con paréntesis: saludar(\"Ana\").", ""],
+  ["Devolver", "return", "Entregar un resultado desde la función a quien la usó, para guardarlo o seguir calculando. Como una máquina de jugos que te devuelve el vaso.", "function doble(n) { return n * 2; }  → doble(5) devuelve 10."],
+  ["Objeto", "{ }", "Un paquete de datos relacionados con nombre, como una ficha: { nombre: \"Ana\", edad: 20 }.", ""],
+  ["Clase", "class", "Un molde para crear objetos del mismo tipo. La clase Carro es el molde; cada carro concreto es un objeto.", ""],
+  ["Error", "", "Un aviso de que algo no se pudo hacer. No es grave: te dice qué revisar. Aquí te lo explicamos en palabras simples.", ""],
+  ["Sintaxis", "", "Las reglas de escritura de un lenguaje: dónde van comillas, paréntesis, llaves y puntos y comas.", ""],
+  ["Sangría", "indentación", "Los espacios al inicio de una línea. En Python son obligatorios (4 espacios) para indicar qué va dentro de un if, for o def.", ""],
+  ["Comentario", "// o #", "Una nota para personas que la computadora ignora. En JavaScript y Java empieza con //, en Python con #.", ""],
+  ["Etiqueta HTML", "<h1> </h1>", "Las palabras entre < y > que dicen qué es cada cosa de la página. Casi siempre van en pareja: una abre y otra (con /) cierra.", ""],
+  ["Atributo", "href, src, alt", "Un dato extra dentro de una etiqueta HTML, con un = y comillas: <a href=\"...\">.", ""],
+  ["Selector CSS", "h1, .clase", "La parte de una regla CSS que dice a quién se le aplica el estilo.", ""],
+  ["Propiedad CSS", "color, font-size", "Lo que cambias con CSS: color, tamaño, fondo, bordes, espacios…", ""],
+  ["Compilar", "javac", "Traducir el código de Java a un formato que la computadora ejecuta. Si hay errores de escritura, el compilador avisa antes de ejecutar.", ""],
+  ["Depurar", "debug", "Buscar y arreglar errores en el código. Todos los programadores lo hacen todos los días.", ""],
+];
+function renderGloss() {
+  const q = $("#gq").value.trim().toLowerCase();
+  $("#glist").innerHTML = GLOSS.filter(g => !q || g.join(" ").toLowerCase().includes(q))
+    .map(([t, c, d, e]) => `<dt>${esc(t)}${c ? `<code>${esc(c)}</code>` : ""}</dt><dd>${esc(d)}${e ? `<i>${esc(e)}</i>` : ""}</dd>`).join("") || "<p>No hay resultados.</p>";
+}
+$("#gq").addEventListener("input", renderGloss);
+
+function explain(lang, err) {
+  if (!err) return "";
+  let m;
+  if (/Tiempo agotado/.test(err)) return "El programa se quedó repitiendo sin parar. Revisa que la condición de tu for o while en algún momento deje de cumplirse.";
+  if (lang === "py") {
+    if ((m = err.match(/NameError: name '(\w+)' is not defined/))) return `Usaste «${m[1]}», pero Python no lo conoce. Revisa que esté escrito exactamente igual (mayúsculas y minúsculas cuentan) y que lo hayas creado antes. Si es un texto, ponlo entre comillas.`;
+    if (/IndentationError|expected an indented block|unindent/.test(err)) return "Problema de sangría: Python usa los espacios al inicio de la línea para saber qué va dentro de un if, for o def. Deja 4 espacios antes de esas líneas y alinéalas igual.";
+    if (/SyntaxError/.test(err)) return "Hay algo mal escrito. Revisa que las comillas y los paréntesis que abres se cierren, y que if, else, for y def terminen en dos puntos :";
+    if (/can only concatenate str|unsupported operand type/.test(err)) return "Intentaste unir texto con un número. Usa una f-string, por ejemplo f\"Tengo {edad} años\", o convierte el número con str(edad).";
+    if (/missing \d+ required positional argument/.test(err)) return "Usaste la función con menos datos de los que necesita. Revisa cuántos parámetros tiene entre paréntesis.";
+    if (/takes \d+ positional argument/.test(err)) return "Le diste a la función más datos de los que recibe.";
+    if (/ZeroDivisionError/.test(err)) return "Intentaste dividir entre cero, y eso no se puede.";
+    if (/IndexError/.test(err)) return "Pediste una posición de la lista que no existe. Recuerda que se cuenta desde 0: en una lista de 3, las posiciones son 0, 1 y 2.";
+    if (/KeyError/.test(err)) return "Buscaste en un diccionario una clave que no existe.";
+    if (/AttributeError/.test(err)) return "Usaste algo con un punto (por ejemplo lista.algo) que ese dato no tiene. Revisa el nombre después del punto.";
+    return "";
+  }
+  if ((m = err.match(/ReferenceError: (\S+) is not defined/))) return `Usaste «${m[1]}», pero no existe. Revisa que esté escrito exactamente igual (mayúsculas y minúsculas cuentan) y que lo hayas creado antes con let, const o function. Si es un texto, ponlo entre comillas.`;
+  if (/Assignment to constant/.test(err)) return "Intentaste cambiar una caja creada con const. Si su valor debe cambiar, créala con let.";
+  if (/has already been declared/.test(err)) return "Creaste dos veces una caja con el mismo nombre. Quita el let o const de la segunda vez.";
+  if ((m = err.match(/TypeError: (\S+) is not a function/))) return `Intentaste usar «${m[1]}» como función, con paréntesis, pero no lo es. Revisa el nombre.`;
+  if (/Cannot read propert(y|ies) of (undefined|null)/.test(err)) return "Intentaste sacar un dato de algo que está vacío (undefined o null). Revisa que la caja tenga un valor antes de usarla.";
+  if (/SyntaxError|Unexpected|Invalid or unexpected token|missing \)/.test(err)) return "Hay algo mal escrito y la computadora no puede leer el código. Revisa que cada comilla, paréntesis ( ) y llave { } que abres también se cierre, y que no sobren ni falten comas.";
+  if (/llaves|paréntesis/.test(err)) return "Por cada { o ( que abres debe haber un } o ) que cierre. Cuéntalos.";
+  return "";
+}
+
 /* ---------- editor ---------- */
 let cm = null; const ta = $("#code"); let cur = null; let saveT = null; let liveT = null;
 function onEdit() {
@@ -3305,7 +4633,7 @@ function consoleOut(lines, err, note) {
   let h = "";
   if (note) h += `<span class="m">${esc(note)}</span>\n`;
   h += lines.map(l => /^✖/.test(l) ? `<span class="e">${esc(l)}</span>` : esc(l)).join("\n");
-  if (err) h += (h ? "\n" : "") + `<span class="e">✖ ${esc(err)}</span>`;
+  if (err) { h += (h ? "\n" : "") + `<span class="e">✖ ${esc(err)}</span>`; const x = explain(cur ? cur.lang : "", err); if (x) h += `<span class="x"><b>En palabras simples:</b> ${esc(x)}</span>`; }
   if (!lines.length && !err && !note) h = `<span class="m">(sin salida)</span>`;
   $("#console").innerHTML = h;
 }
@@ -3325,7 +4653,7 @@ async function core(code, tests) {
   const AF = Object.getPrototypeOf(async function () {}).constructor;
   const body = code + "\n;return [" + tests.map(t => "await (async()=>{try{return !!(" + t + ")}catch(__e){return false}})()").join(",") + "];";
   try {
-    const r = await new AF("console", "__out", body)(con, () => logs.join("\n"));
+    const r = await new AF("console", "__out", "__code", body)(con, () => logs.join("\n"), code);
     return { logs, err: null, res: r };
   } catch (x) {
     return { logs, err: x && x.name ? x.name + ": " + x.message : String(x), res: tests.map(() => false) };
@@ -3397,6 +4725,7 @@ const PYRUN = [
   "        return False",
   "    return False",
   "_ns['_lanza'] = _lanza",
+  "_ns['__code'] = _CODE",
   "_ns['input'] = lambda p='': (print(p, end=''), '')[1]",
   "_buf = io.StringIO()",
   "_old = sys.stdout",
@@ -3494,7 +4823,11 @@ function showTests(L, res) {
     const nx = neighbor(L, 1);
     $("#win").innerHTML = `<div class="win"><span><b>¡Lección superada!</b> ${first ? "Sumaste una lección a tu ruta." : "Todas las pruebas pasan."}</span>${nx ? `<a class="btn" href="#${nx.id}" style="text-decoration:none">Siguiente: ${esc(nx.t)} →</a>` : `<a class="btn" href="#inicio" style="text-decoration:none">Ver mi ruta</a>`}</div>`;
     stat("Todo correcto");
-  } else stat(`${ok} de ${all} pruebas`);
+  } else {
+    const blank = getCode().includes("___");
+    $("#win").innerHTML = (blank ? `<div class="tip"><b>Todavía hay espacios <code>___</code> sin llenar.</b> Reemplázalos por lo que pide el reto.</div>` : "") + (L.hint ? `<div class="tip"><b>Pista:</b> ${L.hint}</div>` : "");
+    stat(`${ok} de ${all} pruebas`);
+  }
 }
 const neighbor = (L, d) => { const a = DATA[L.lang]; return a[a.indexOf(L) + d] || null; };
 
@@ -3538,6 +4871,7 @@ function openLesson(L) {
     <div class="crumb"><button class="btn menu-btn" id="menu">☰ Temario</button><span>${lg.n}</span>·<span class="tag">${L.lv}</span><span id="dtag" class="tag"></span></div>
     <h1>${esc(L.t)}</h1>
     ${L.theory || ""}
+    <p style="font-size:14px;color:var(--mute)">¿Una palabra que no entiendes? Búscala en el <a href="#glosario">glosario</a>.</p>
     <h2>Ejemplo</h2>
     <pre class="ex"><code>${esc(L.example || "")}</code></pre>
     ${runnableEx ? `<div class="exbar"><button class="btn dark" id="exrun">▶ Ejecutar ejemplo</button></div>` : ""}
@@ -3577,6 +4911,13 @@ document.addEventListener("click", e => { const s = $("#side"); if (s.classList.
 function route() {
   const id = location.hash.slice(1);
   const L = byId(id);
+  $("#gloss").style.display = "none";
+  if (id === "glosario") {
+    cur = null;
+    $("#home").style.display = "none"; $("#lesson").style.display = "none"; $("#gloss").style.display = "block";
+    renderGloss(); renderTop(null); document.title = "Glosario · Taller de Código"; window.scrollTo(0, 0);
+    return;
+  }
   if (L) {
     $("#home").style.display = "none"; $("#lesson").style.display = "grid";
     openLesson(L); document.title = L.t + " · Taller de Código";
@@ -3584,6 +4925,7 @@ function route() {
     cur = null;
     $("#lesson").style.display = "none"; $("#home").style.display = "block";
     renderHome(); renderTop(null); document.title = "Taller de Código";
+    $("#ntot").textContent = ALL.length;
     window.scrollTo(0, 0);
   }
 }

@@ -1,6 +1,6 @@
 # Taller de Código
 
-App web para aprender a programar haciendo: **49 lecciones prácticas** de JavaScript, Python, HTML, CSS y Java, en cuatro niveles (Principiante, Intermedio, Avanzado y Profesional).
+App web para aprender a programar haciendo: **87 lecciones prácticas** de JavaScript, Python, HTML, CSS y Java, en cinco niveles: Desde cero (para quien nunca ha programado), Principiante, Intermedio, Avanzado y Profesional.
 
 Cada lección trae una explicación corta, un ejemplo que se puede ejecutar y un reto que se comprueba con pruebas automáticas.
 
