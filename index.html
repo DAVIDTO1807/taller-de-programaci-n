@@ -6268,9 +6268,2229 @@ rules().some(r => r.media && /width/.test(r.media.mediaText)) ::: 7. Al menos un
 - Completaste el curso de CSS. Siguiente curso: Python.
 
 </script>
+<script type="text/plain" id="c-py">
+@@ 1.1 | Unidad 1 · Introducción a Python | Python, el intérprete y la función print
+## objetivos
+- Explicar qué es Python y para qué se usa.
+- Entender qué hace el intérprete.
+- Mostrar información con print y sus parámetros sep y end.
+## teoria
+<p><b>Python</b> es un lenguaje de propósito general creado para ser legible: su sintaxis se parece al inglés y usa la sangría para organizar el código. Se usa en análisis de datos, inteligencia artificial, automatización de tareas, desarrollo web (Django, FastAPI) y scripts de administración de sistemas. Si ya hiciste el curso de JavaScript, los conceptos son los mismos; cambia la forma de escribirlos.</p>
+<p><b>Intérprete:</b> el programa que lee tu código y lo ejecuta línea por línea, de arriba hacia abajo. Si encuentra un error, se detiene en esa línea y lo informa. En tu computador se instala desde python.org y se ejecuta con <code>python archivo.py</code>; aquí funciona dentro del navegador (la primera ejecución tarda unos segundos mientras carga).</p>
+<p><b>print()</b> es una <b>función</b> incorporada que muestra valores en la consola:</p>
+<ul>
+<li><code>print("Hola")</code> muestra un texto. Los textos van entre comillas dobles o simples.</li>
+<li><code>print("Edad:", 20)</code>: varios valores separados por comas se muestran separados por un espacio.</li>
+<li><code>sep</code> cambia el separador: <code>print("a", "b", sep="-")</code> → <code>a-b</code>.</li>
+<li><code>end</code> cambia lo que se pone al final (por defecto un salto de línea): <code>print("Hola", end=" ")</code>.</li>
+</ul>
+<p>En Python las instrucciones <b>no</b> llevan punto y coma: cada línea es una instrucción. Los <b>comentarios</b> empiezan con <code>#</code>.</p>
+## anatomia
+print("Total:", 15000, sep=" $")
+>> print ::: Función incorporada que muestra valores en la consola.
+>> ( ) ::: Los paréntesis ejecutan la función y contienen sus argumentos.
+>> "Total:" ::: Primer valor: un texto.
+>> 15000 ::: Segundo valor: un número, sin comillas.
+>> sep=" $" ::: Argumento con nombre: usa " $" como separador en lugar del espacio. Resultado: Total: $15000
+## paso
+# Programa de bienvenida
+print("Bienvenido")
+print("Curso", 4, "Python")
+print("A", "B", "C", sep="-")
+print("Sin salto", end=" ")
+print("de línea")
+>> 1 ::: Comentario: el intérprete lo ignora. ::: —
+>> 2 ::: Muestra el texto y salta de línea. ::: Bienvenido
+>> 3 ::: Tres valores separados por espacio. ::: Curso 4 Python
+>> 4 ::: Separador personalizado. ::: A-B-C
+>> 5-6 ::: end=" " evita el salto: la siguiente salida continúa en la misma línea. ::: Sin salto de línea
+## errores
+!! Escribir Print con mayúscula
+Print("Hola")
+:: NameError: name 'Print' is not defined
+=> Python distingue mayúsculas de minúsculas: la función es `print`.
+!! Texto sin comillas
+print(Hola)
+:: NameError: name 'Hola' is not defined
+=> Sin comillas, Python busca una variable llamada Hola. Escribe `"Hola"`.
+!! Olvidar cerrar el paréntesis
+print("Hola"
+:: SyntaxError: '(' was never closed
+=> Cada paréntesis que se abre se cierra.
+## ejercicio
+### Tu primer programa en Python
+<p>Muestra exactamente <code>Hola, Python</code> en la consola.</p>
+--- start
+print("___")
+--- solution
+print("Hola, Python")
+--- hint
+Reemplaza ___ por Hola, Python.
+--- tests
+__out.strip() == "Hola, Python" ::: La consola muestra "Hola, Python"
+## ejercicio
+### Separadores
+<p>Con <b>una sola</b> instrucción print y el parámetro <code>sep</code>, muestra la fecha <code>11/12/2026</code> a partir de los números 11, 12 y 2026.</p>
+--- start
+print(11, 12, 2026, ___)
+--- solution
+print(11, 12, 2026, sep="/")
+--- hint
+sep="/"
+--- tests
+__out.strip() == "11/12/2026" ::: Muestra 11/12/2026
+__code.count("print") == 1 and "sep" in __code ::: Se usa un solo print con sep
+## quiz
+? ¿Qué hace el intérprete de Python?
+* Lee y ejecuta el código línea por línea
+- Convierte el código en una página web
+- Revisa la ortografía de los comentarios
+= Ejecuta de arriba hacia abajo y se detiene en el primer error.
+? ¿Qué muestra `print("a", "b")`?
+- ab
+* a b
+- "a", "b"
+= Por defecto los valores se separan con un espacio.
+? ¿Cómo se escribe un comentario en Python?
+- // comentario
+* # comentario
+- /* comentario */
+= # comenta hasta el final de la línea.
+## resumen
+- Python: legible, de propósito general, organizado por sangría.
+- El intérprete ejecuta línea por línea y se detiene en el primer error.
+- `print(valores, sep=..., end=...)` muestra en consola.
+- Sin punto y coma; comentarios con `#`.
+
+@@ 1.2 | Unidad 1 · Introducción a Python | Variables, tipos de datos y nombres
+## objetivos
+- Crear variables y reasignarlas.
+- Identificar los tipos básicos con type().
+- Nombrar variables según la convención de Python.
+## teoria
+<p>Una <b>variable</b> es un nombre que apunta a un valor guardado en memoria. En Python se crea con solo asignarle un valor: <code>edad = 20</code>. No se declara el tipo ni se usa una palabra como <code>let</code>.</p>
+<p>Python tiene <b>tipado dinámico</b>: el tipo pertenece al valor, no a la variable. La misma variable puede apuntar luego a un valor de otro tipo (aunque hacerlo suele confundir).</p>
+<p><b>Tipos básicos:</b></p>
+<ul>
+<li><code>int</code>: enteros (<code>20</code>, <code>-5</code>). Sin límite de tamaño.</li>
+<li><code>float</code>: decimales, con punto (<code>4.5</code>).</li>
+<li><code>str</code>: texto entre comillas (<code>"Ana"</code>).</li>
+<li><code>bool</code>: <code>True</code> o <code>False</code>, con mayúscula inicial.</li>
+<li><code>None</code>: ausencia de valor.</li>
+</ul>
+<p><code>type(valor)</code> devuelve el tipo de un valor.</p>
+<p><b>Nombres:</b> letras, dígitos y guion bajo; no pueden empezar con dígito ni ser palabras reservadas (<code>if</code>, <code>for</code>, <code>def</code>…). La convención de Python (guía PEP 8) es <b>snake_case</b>: minúsculas separadas por guion bajo (<code>precio_total</code>). Las constantes se escriben en MAYÚSCULAS (<code>IVA = 0.19</code>); Python no las protege, es solo una convención.</p>
+<p><b>Asignación múltiple:</b> <code>a, b = 1, 2</code>. Intercambio: <code>a, b = b, a</code>.</p>
+## anatomia
+precio_total = 15000
+>> precio_total ::: Nombre de la variable, en snake_case.
+>> = ::: Asignación: guarda el valor de la derecha en el nombre de la izquierda.
+>> 15000 ::: Valor de tipo int. Desde aquí, precio_total apunta a 15000.
+## paso
+nombre = "Ana"
+edad = 20
+edad = edad + 1
+activo = True
+print(nombre, edad, type(edad), type(activo))
+>> 1 ::: nombre apunta al texto "Ana". ::: str
+>> 2 ::: edad apunta a 20. ::: int
+>> 3 ::: Calcula 20 + 1 y reasigna edad. ::: edad = 21
+>> 4 ::: Booleano con mayúscula inicial. ::: bool
+>> 5 ::: Muestra los valores y sus tipos. ::: Ana 21 <class 'int'> <class 'bool'>
+## errores
+!! true en minúscula
+activo = true
+:: NameError: name 'true' is not defined
+=> Los booleanos en Python son `True` y `False`.
+!! Usar una variable antes de crearla
+print(total)
+total = 100
+:: NameError: name 'total' is not defined
+=> El código se ejecuta en orden: asigna primero y usa después.
+!! Nombre con guion medio
+precio-total = 100
+:: SyntaxError: cannot assign to expression
+=> El guion medio es una resta. Usa guion bajo: `precio_total`.
+## ejercicio
+### Ficha de un estudiante
+<p>Crea las variables <code>nombre</code> (<code>"Carlos"</code>), <code>semestre</code> (<code>3</code>), <code>promedio</code> (<code>4.2</code>) y <code>becado</code> (<code>True</code>). Muestra los cuatro en una línea.</p>
+--- start
+nombre = ___
+semestre = ___
+promedio = ___
+becado = ___
+print(nombre, semestre, promedio, becado)
+--- solution
+nombre = "Carlos"
+semestre = 3
+promedio = 4.2
+becado = True
+print(nombre, semestre, promedio, becado)
+--- hint
+Texto entre comillas; números sin comillas; True con mayúscula.
+--- tests
+nombre == "Carlos" and type(semestre) is int and semestre == 3 ::: nombre y semestre correctos
+type(promedio) is float and promedio == 4.2 ::: promedio es un float 4.2
+becado is True ::: becado es True
+__out.strip() == "Carlos 3 4.2 True" ::: La consola muestra los cuatro valores
+## ejercicio
+### Intercambio en una línea
+<p>Intercambia los valores de <code>a</code> y <code>b</code> usando asignación múltiple, en una sola línea y sin escribir los números.</p>
+--- start
+a = 5
+b = 9
+___
+print(a, b)
+--- solution
+a = 5
+b = 9
+a, b = b, a
+print(a, b)
+--- hint
+a, b = b, a
+--- tests
+a == 9 and b == 5 ::: a vale 9 y b vale 5
+"a, b = b, a" in __code.replace("a,b=b,a", "a, b = b, a") ::: Se usa asignación múltiple
+## quiz
+? ¿Qué tipo tiene `4.0`?
+- int
+* float
+- str
+= Tiene punto decimal: es float.
+? ¿Cuál nombre sigue la convención de Python?
+- precioTotal
+* precio_total
+- PrecioTotal
+= PEP 8 usa snake_case para variables y funciones.
+? ¿Cómo se escribe el valor verdadero?
+- true
+* True
+- TRUE
+= True y False llevan mayúscula inicial.
+## resumen
+- Las variables se crean al asignar: `nombre = valor`.
+- Tipos: `int`, `float`, `str`, `bool`, `None`; `type()` los identifica.
+- snake_case para variables; MAYÚSCULAS para constantes.
+- Asignación múltiple: `a, b = b, a`.
+
+@@ 2.1 | Unidad 2 · Datos y operaciones | Números y operadores
+## objetivos
+- Usar los operadores aritméticos de Python, incluidos // y %.
+- Aplicar la precedencia de operadores.
+- Redondear y formatear resultados numéricos.
+## teoria
+<ul>
+<li><code>+ - *</code>: suma, resta, multiplicación.</li>
+<li><code>/</code>: división; <b>siempre</b> devuelve float (<code>10 / 2</code> → <code>5.0</code>).</li>
+<li><code>//</code>: división entera; descarta los decimales hacia abajo (<code>17 // 5</code> → <code>3</code>).</li>
+<li><code>%</code>: módulo o residuo (<code>17 % 5</code> → <code>2</code>). Sirve para saber si un número es par (<code>n % 2 == 0</code>).</li>
+<li><code>**</code>: potencia (<code>2 ** 10</code> → <code>1024</code>).</li>
+</ul>
+<p><b>Precedencia:</b> <code>**</code>, luego <code>* / // %</code>, luego <code>+ -</code>. Los paréntesis la cambian.</p>
+<p><b>Asignación compuesta:</b> <code>x += 5</code>, <code>x -= 1</code>, <code>x *= 2</code>. Python no tiene <code>++</code>.</p>
+<p><b>Funciones útiles:</b> <code>round(3.14159, 2)</code> → 3.14; <code>abs(-5)</code> → 5; <code>max(3, 8)</code>, <code>min(3, 8)</code>.</p>
+<p><b>Formatear con f-strings:</b> <code>f"{valor:.2f}"</code> muestra 2 decimales; <code>f"{valor:,}"</code> separa los miles con coma.</p>
+<p><b>Cuidado con los decimales:</b> <code>0.1 + 0.2</code> da <code>0.30000000000000004</code>, porque los float se guardan en binario. Para dinero en aplicaciones reales se usa el módulo <code>decimal</code>.</p>
+## anatomia
+cajas, sobrantes = 47 // 12, 47 % 12
+>> cajas, sobrantes = ::: Asignación múltiple: dos variables a la vez.
+>> 47 // 12 ::: División entera: cuántas cajas completas de 12 caben en 47 → 3.
+>> , ::: Separa los dos valores asignados.
+>> 47 % 12 ::: Residuo: unidades que sobran → 11.
+## paso
+total = 100000
+total *= 1.19
+cuotas = 3
+valor_cuota = total / cuotas
+print(f"Total: {total:,.0f} | Cuota: {valor_cuota:.2f}")
+>> 1 ::: Guarda 100000. ::: total = 100000
+>> 2 ::: Multiplica por 1.19 (IVA). ::: total = 119000.0
+>> 4 ::: La división / siempre da float. ::: 39666.666…
+>> 5 ::: ,.0f: separador de miles y sin decimales; .2f: dos decimales. ::: Total: 119,000 | Cuota: 39666.67
+## errores
+!! Esperar un entero de /
+mitad = 10 / 2
+:: mitad vale 5.0 (float), no 5
+=> Para división entera usa `//`, o convierte con `int()`.
+!! Usar ^ para potencia
+area = lado ^ 2
+:: Da un resultado incorrecto (^ es otra operación)
+=> La potencia es `**`: `lado ** 2`.
+!! Usar ++
+x++
+:: SyntaxError: invalid syntax
+=> Usa `x += 1`.
+## ejercicio
+### Empacar productos
+<p>Hay <code>unidades = 250</code> y cada caja lleva 24. Calcula <code>cajas</code> (cajas completas) con <code>//</code> y <code>sueltas</code> (las que sobran) con <code>%</code>. Muéstralas.</p>
+--- start
+unidades = 250
+cajas = ___
+sueltas = ___
+print(cajas, sueltas)
+--- solution
+unidades = 250
+cajas = unidades // 24
+sueltas = unidades % 24
+print(cajas, sueltas)
+--- hint
+unidades // 24 y unidades % 24
+--- tests
+cajas == 10 and sueltas == 10 ::: 10 cajas y 10 sueltas
+"//" in __code and "%" in __code ::: Se usan // y %
+## ejercicio
+### Promedio con formato
+<p>Calcula en <code>promedio</code> el promedio de las tres notas y muéstralo con exactamente 2 decimales usando una f-string: <code>Promedio: 4.17</code>.</p>
+--- start
+n1, n2, n3 = 4.5, 3.5, 4.5
+promedio = ___
+print(f"Promedio: {___}")
+--- solution
+n1, n2, n3 = 4.5, 3.5, 4.5
+promedio = (n1 + n2 + n3) / 3
+print(f"Promedio: {promedio:.2f}")
+--- hint
+(n1 + n2 + n3) / 3 y en la f-string {promedio:.2f}.
+--- tests
+abs(promedio - 12.5 / 3) < 1e-9 ::: promedio está bien calculado
+__out.strip() == "Promedio: 4.17" ::: Se muestra con 2 decimales
+## quiz
+? ¿Cuánto da `17 // 5`?
+- 3.4
+* 3
+- 2
+= // es división entera: descarta los decimales.
+? ¿Qué tipo devuelve `8 / 2`?
+- int
+* float
+= / siempre devuelve float: 4.0.
+? ¿Cómo se eleva x al cubo?
+- x ^ 3
+* x ** 3
+- x * 3
+= ** es el operador de potencia.
+## resumen
+- `/` da float; `//` división entera; `%` residuo; `**` potencia.
+- Precedencia: `**` → `* / // %` → `+ -`.
+- `round`, `abs`, `max`, `min`. Formato: `f"{x:.2f}"`, `f"{x:,}"`.
+- Python no tiene `++`: usa `+= 1`.
+
+@@ 2.2 | Unidad 2 · Datos y operaciones | Cadenas de texto
+## objetivos
+- Construir textos con f-strings.
+- Acceder a caracteres y fragmentos con índices y slicing.
+- Usar los métodos de texto más comunes.
+## teoria
+<p>Una cadena (<code>str</code>) es una secuencia de caracteres. Se escribe con comillas simples, dobles o triples (<code>"""..."""</code> para varias líneas).</p>
+<p><b>f-strings:</b> una <code>f</code> antes de las comillas permite insertar expresiones entre llaves: <code>f"Hola {nombre}, tienes {edad + 1} años"</code>. Es la forma moderna y recomendada.</p>
+<p><b>Índices:</b> <code>texto[0]</code> es el primer carácter; <code>texto[-1]</code>, el último (los negativos cuentan desde el final).</p>
+<p><b>Slicing (rebanadas):</b> <code>texto[inicio:fin]</code> extrae desde <code>inicio</code> hasta <b>antes</b> de <code>fin</code>. <code>texto[:3]</code> (primeros 3), <code>texto[3:]</code> (desde el 4.º), <code>texto[::-1]</code> (invertido).</p>
+<p><b>Funciones y métodos:</b></p>
+<ul>
+<li><code>len(texto)</code>: longitud.</li>
+<li><code>.upper()</code>, <code>.lower()</code>, <code>.title()</code>, <code>.capitalize()</code>.</li>
+<li><code>.strip()</code>: quita espacios de los extremos.</li>
+<li><code>.replace("a", "b")</code>, <code>.split(",")</code> (divide en una lista), <code>", ".join(lista)</code> (une).</li>
+<li><code>.startswith()</code>, <code>.endswith()</code>, <code>.count()</code>, <code>.find()</code>.</li>
+<li><code>"py" in texto</code>: True si contiene el fragmento.</li>
+</ul>
+<p>Las cadenas son <b>inmutables</b>: los métodos devuelven una cadena nueva y la original no cambia.</p>
+## anatomia
+iniciales = f"{nombre[0]}{apellido[0]}".upper()
+>> f"..." ::: f-string: permite insertar expresiones entre llaves.
+>> {nombre[0]} ::: Primer carácter de nombre.
+>> {apellido[0]} ::: Primer carácter de apellido.
+>> .upper() ::: Convierte el resultado a mayúsculas. Ejemplo: "ana", "pérez" → "AP".
+## paso
+correo = "  Ana.Perez@Gmail.com "
+limpio = correo.strip().lower()
+usuario = limpio.split("@")[0]
+dominio = limpio[limpio.find("@") + 1:]
+print(usuario, dominio, len(limpio))
+>> 2 ::: strip quita espacios; lower pasa a minúsculas. ::: "ana.perez@gmail.com"
+>> 3 ::: split("@") divide en ["ana.perez", "gmail.com"]; [0] toma el primero. ::: ana.perez
+>> 4 ::: find ubica la @ (posición 9); el slicing toma desde la posición 10. ::: gmail.com
+>> 5 ::: Muestra las partes y la longitud. ::: ana.perez gmail.com 19
+## errores
+!! Unir texto con número usando +
+print("Edad: " + 20)
+:: TypeError: can only concatenate str (not "int") to str
+=> Usa una f-string: `f"Edad: {20}"`, o convierte con `str(20)`.
+!! Intentar modificar un carácter
+texto[0] = "H"
+:: TypeError: 'str' object does not support item assignment
+=> Las cadenas son inmutables: crea una nueva, por ejemplo `"H" + texto[1:]`.
+!! Olvidar la f
+print("Hola {nombre}")
+:: Muestra literalmente Hola {nombre}
+=> Agrega la f antes de las comillas: `f"Hola {nombre}"`.
+## ejercicio
+### Formatear un nombre
+<p>A partir de <code>entrada</code>, guarda en <code>nombre</code> el texto sin espacios en los extremos y con formato de título (<code>Laura Gómez</code>), y en <code>saludo</code> el texto <code>Bienvenida, Laura Gómez</code> usando una f-string.</p>
+--- start
+entrada = "   laura gómez  "
+nombre = ___
+saludo = ___
+print(saludo)
+--- solution
+entrada = "   laura gómez  "
+nombre = entrada.strip().title()
+saludo = f"Bienvenida, {nombre}"
+print(saludo)
+--- hint
+entrada.strip().title() y f"Bienvenida, {nombre}"
+--- tests
+nombre == "Laura Gómez" ::: nombre es "Laura Gómez"
+saludo == "Bienvenida, Laura Gómez" ::: saludo es correcto
+'f"' in __code or "f'" in __code ::: Se usa una f-string
+## ejercicio
+### Slicing de un código
+<p>El código de producto tiene el formato <code>CATEGORIA-NUMERO</code>. Con slicing, guarda en <code>categoria</code> las 3 primeras letras y en <code>numero</code> los 4 últimos caracteres. Guarda en <code>invertido</code> el código al revés.</p>
+--- start
+codigo = "TEC-0451"
+categoria = ___
+numero = ___
+invertido = ___
+print(categoria, numero, invertido)
+--- solution
+codigo = "TEC-0451"
+categoria = codigo[:3]
+numero = codigo[-4:]
+invertido = codigo[::-1]
+print(categoria, numero, invertido)
+--- hint
+codigo[:3], codigo[-4:] y codigo[::-1]
+--- tests
+categoria == "TEC" and numero == "0451" ::: categoria y numero correctos
+invertido == "1540-CET" ::: invertido es correcto
+"[" in __code and ":" in __code ::: Se usa slicing
+## quiz
+? ¿Qué devuelve `"Python"[-1]`?
+* n
+- P
+- Error
+= Los índices negativos cuentan desde el final.
+? ¿Qué devuelve `"Python"[1:4]`?
+- Pyth
+* yth
+- ytho
+= Desde la posición 1 hasta antes de la 4.
+? ¿Qué devuelve `"a,b,c".split(",")`?
+* ['a', 'b', 'c']
+- "abc"
+- ('a', 'b', 'c')
+= split divide el texto en una lista.
+## resumen
+- f-strings: `f"texto {expresión}"`.
+- Índices desde 0 (negativos desde el final); slicing `[inicio:fin:paso]`.
+- `len`, `upper`, `lower`, `title`, `strip`, `replace`, `split`, `join`, `in`.
+- Las cadenas son inmutables.
+
+@@ 2.3 | Unidad 2 · Datos y operaciones | Entrada de datos y conversión de tipos
+## objetivos
+- Explicar cómo funciona input() y por qué devuelve texto.
+- Convertir entre tipos con int, float, str y bool.
+- Validar que un texto represente un número.
+## teoria
+<p><code>input("mensaje")</code> muestra un mensaje, espera a que la persona escriba y devuelve lo escrito <b>siempre como str</b>, aunque sea un número. En los programas de consola es la forma de recibir datos:</p>
+<pre class="ex"><code>edad = int(input("¿Cuántos años tienes? "))</code></pre>
+<p>En esta plataforma no hay teclado de consola, así que los ejercicios simulan lo que escribió el usuario con una variable de texto. Lo importante es lo mismo: <b>convertir</b> antes de calcular.</p>
+<ul>
+<li><code>int("25")</code> → 25. <code>int(4.9)</code> → 4 (trunca).</li>
+<li><code>float("4.5")</code> → 4.5.</li>
+<li><code>str(25)</code> → "25".</li>
+<li><code>bool(0)</code>, <code>bool("")</code>, <code>bool(None)</code> → False; casi todo lo demás → True.</li>
+</ul>
+<p>Si el texto no representa un número, <code>int()</code> lanza <code>ValueError</code>. Antes de convertir puedes validar con <code>texto.isdigit()</code> (solo dígitos) o manejar el error con try/except (unidad 7).</p>
+## anatomia
+precio = float(texto.replace(",", "."))
+>> texto ::: Lo que escribió el usuario, por ejemplo "12,5".
+>> .replace(",", ".") ::: Cambia la coma decimal por punto: "12.5".
+>> float( ) ::: Convierte el texto a número decimal: 12.5.
+>> precio = ::: Guarda el número listo para calcular.
+## paso
+entrada = "7"
+print(entrada * 3)
+numero = int(entrada)
+print(numero * 3)
+print(entrada.isdigit(), "siete".isdigit())
+>> 1 ::: Simula lo que devolvería input(): un texto. ::: "7"
+>> 2 ::: Texto × 3 repite el texto. ::: 777
+>> 3 ::: Convierte a entero. ::: 7
+>> 4 ::: Ahora es una multiplicación real. ::: 21
+>> 5 ::: isdigit revisa si todos los caracteres son dígitos. ::: True False
+## errores
+!! Calcular sin convertir
+edad = input("Edad: ")
+print(edad + 1)
+:: TypeError: can only concatenate str (not "int") to str
+=> Convierte: `edad = int(input("Edad: "))`.
+!! Convertir un decimal con int()
+int("4.5")
+:: ValueError: invalid literal for int() with base 10: '4.5'
+=> Para decimales usa `float("4.5")`.
+## ejercicio
+### Sumar datos del usuario
+<p>Las variables <code>dato1</code> y <code>dato2</code> simulan lo que el usuario escribió. Conviértelas a <code>float</code>, guarda la suma en <code>total</code> y muéstrala.</p>
+--- start
+dato1 = "12.5"
+dato2 = "7.25"
+total = ___
+print(total)
+--- solution
+dato1 = "12.5"
+dato2 = "7.25"
+total = float(dato1) + float(dato2)
+print(total)
+--- hint
+float(dato1) + float(dato2)
+--- tests
+total == 19.75 and type(total) is float ::: total es el número 19.75
+## ejercicio
+### Validar antes de convertir
+<p>Si <code>entrada</code> contiene solo dígitos, guarda en <code>cantidad</code> su valor entero; si no, guarda <code>0</code>. Usa <code>isdigit()</code> y una expresión condicional.</p>
+--- start
+entrada = "12a"
+cantidad = ___
+print(cantidad)
+--- solution
+entrada = "12a"
+cantidad = int(entrada) if entrada.isdigit() else 0
+print(cantidad)
+--- hint
+int(entrada) if entrada.isdigit() else 0
+--- tests
+cantidad == 0 ::: Con "12a" la cantidad es 0
+"isdigit" in __code ::: Se valida con isdigit()
+## quiz
+? ¿Qué tipo devuelve input()?
+* Siempre str
+- int si se escribe un número
+- Depende del usuario
+= Siempre texto: hay que convertir.
+? ¿Qué devuelve `int(7.9)`?
+- 8
+* 7
+- Error
+= int trunca hacia cero.
+? ¿Qué devuelve `bool("")`?
+- True
+* False
+= Las cadenas vacías son falsas.
+## resumen
+- `input()` devuelve siempre `str`.
+- Conversión: `int()`, `float()`, `str()`, `bool()`.
+- `int("4.5")` falla: usa `float`. Valida con `isdigit()` o try/except.
+
+@@ 3.1 | Unidad 3 · Decisiones | Condicionales if, elif, else y la sangría
+## objetivos
+- Escribir condiciones con operadores relacionales y lógicos.
+- Estructurar decisiones con if, elif y else.
+- Entender la sangría como parte de la sintaxis de Python.
+## teoria
+<p><b>Operadores relacionales:</b> <code>==</code> igual, <code>!=</code> diferente, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. Devuelven <code>True</code> o <code>False</code>.</p>
+<p><b>Operadores lógicos</b> (en palabras): <code>and</code> (ambas), <code>or</code> (al menos una), <code>not</code> (invierte). Python permite <b>comparaciones encadenadas</b>: <code>0 &lt;= nota &lt;= 5</code>.</p>
+<pre class="ex"><code>if condición:
+    # bloque si se cumple
+elif otra_condición:
+    # si la anterior no se cumplió y esta sí
+else:
+    # si ninguna se cumplió</code></pre>
+<ul>
+<li>Cada línea de control termina en <b>dos puntos</b> <code>:</code>.</li>
+<li>El bloque se define por la <b>sangría</b>: 4 espacios. Todas las líneas del bloque deben tener la misma sangría. En otros lenguajes se usan llaves; en Python la sangría es obligatoria.</li>
+<li>Se ejecuta solo el bloque de la <b>primera</b> condición verdadera.</li>
+<li><b>Expresión condicional</b> (ternario): <code>estado = "Aprobado" if nota &gt;= 3 else "Reprobado"</code>.</li>
+<li>Para comparar con varios valores: <code>if dia in ("sábado", "domingo"):</code>. Desde Python 3.10 también existe <code>match</code>.</li>
+</ul>
+## anatomia
+if 0 <= nota < 3:
+    print("Reprobado")
+>> if ::: "Si": inicia la estructura condicional.
+>> 0 <= nota < 3 ::: Comparación encadenada: nota entre 0 (incluido) y 3 (excluido).
+>> : ::: Dos puntos: lo que sigue es el bloque del if.
+>> (4 espacios) ::: Sangría: indica que la línea pertenece al bloque.
+>> print("Reprobado") ::: Instrucción que se ejecuta solo si la condición es True.
+## paso
+nota = 3.8
+asistencia = 85
+if nota < 0 or nota > 5:
+    print("Nota inválida")
+elif nota >= 3 and asistencia >= 80:
+    print("Aprobado")
+else:
+    print("Reprobado")
+>> 3 ::: 3.8 < 0 es False; 3.8 > 5 es False → False or False = False. ::: —
+>> 5 ::: 3.8 >= 3 es True y 85 >= 80 es True → True. Entra al bloque. ::: Aprobado
+>> 7-8 ::: Ya se ejecutó una rama: el else se ignora. ::: —
+## errores
+!! Olvidar los dos puntos
+if edad >= 18
+    print("Mayor")
+:: SyntaxError: expected ':'
+=> Toda línea de control (if, elif, else, for, while, def) termina en `:`.
+!! Sangría inconsistente
+if edad >= 18:
+print("Mayor")
+:: IndentationError: expected an indented block after 'if' statement
+=> El bloque va con 4 espacios de sangría.
+!! Usar = para comparar
+if edad = 18:
+:: SyntaxError: invalid syntax
+=> Para comparar se usa `==`.
+## ejercicio
+### Clasificar una nota
+<p>Guarda en <code>resultado</code>: <code>"Inválida"</code> si la nota no está entre 0 y 5; <code>"Excelente"</code> si es 4.5 o más; <code>"Aprobado"</code> si es 3 o más; si no, <code>"Reprobado"</code>. Usa if, elif y else.</p>
+--- start
+nota = 4.7
+
+if ___:
+    resultado = "Inválida"
+elif ___:
+    resultado = "Excelente"
+elif ___:
+    resultado = "Aprobado"
+else:
+    resultado = ___
+
+print(resultado)
+--- solution
+nota = 4.7
+
+if not 0 <= nota <= 5:
+    resultado = "Inválida"
+elif nota >= 4.5:
+    resultado = "Excelente"
+elif nota >= 3:
+    resultado = "Aprobado"
+else:
+    resultado = "Reprobado"
+
+print(resultado)
+--- hint
+Primera condición: not 0 <= nota <= 5. Luego nota >= 4.5 y nota >= 3.
+--- tests
+resultado == "Excelente" ::: Con 4.7 el resultado es Excelente
+"elif" in __code and "else:" in __code ::: Usa if, elif y else
+## ejercicio
+### Expresión condicional
+<p>En una sola línea, guarda en <code>tipo</code> el texto <code>"Fin de semana"</code> si <code>dia</code> está en la tupla <code>("sábado", "domingo")</code>, o <code>"Hábil"</code> si no.</p>
+--- start
+dia = "sábado"
+tipo = ___
+print(tipo)
+--- solution
+dia = "sábado"
+tipo = "Fin de semana" if dia in ("sábado", "domingo") else "Hábil"
+print(tipo)
+--- hint
+"Fin de semana" if dia in ("sábado", "domingo") else "Hábil"
+--- tests
+tipo == "Fin de semana" ::: Con sábado el tipo es Fin de semana
+" if " in __code and " else " in __code and " in (" in __code ::: Usa expresión condicional con in
+## quiz
+? ¿Qué define un bloque en Python?
+- Las llaves { }
+* La sangría
+- El punto y coma
+= Las líneas con la misma sangría forman el bloque.
+? ¿Qué devuelve `3 < 5 and 5 < 2`?
+- True
+* False
+= and exige que ambas sean verdaderas; la segunda es False.
+? ¿Cuál es válido en Python?
+* if 0 <= x <= 10:
+- if (0 <= x <= 10) {
+- if 0 <= x <= 10
+= Comparaciones encadenadas y dos puntos al final.
+## resumen
+- Relacionales: `== != > < >= <=`. Lógicos: `and`, `or`, `not`.
+- `if` / `elif` / `else` con `:` y sangría de 4 espacios.
+- Comparaciones encadenadas: `0 <= x <= 5`. Pertenencia: `x in (...)`.
+- Ternario: `a if condición else b`.
+
+@@ 4.1 | Unidad 4 · Ciclos | Ciclo while
+## objetivos
+- Repetir instrucciones mientras se cumpla una condición.
+- Usar contadores, acumuladores y banderas.
+- Controlar el ciclo con break y continue.
+## teoria
+<pre class="ex"><code>while condición:
+    # se repite mientras la condición sea True</code></pre>
+<p>Funcionamiento: evalúa la condición; si es True ejecuta el bloque y vuelve a evaluarla; si es False, continúa después del ciclo.</p>
+<p>Todo while necesita una <b>variable de control</b> inicializada antes y actualizada dentro; si no, la condición nunca cambia y el ciclo es <b>infinito</b>.</p>
+<ul>
+<li><b>Contador</b>: <code>contador += 1</code>.</li>
+<li><b>Acumulador</b>: <code>total += valor</code> (empieza en 0; en productos, en 1).</li>
+<li><b>Bandera</b>: un bool que cambia cuando ocurre algo.</li>
+<li><code>break</code>: sale del ciclo. <code>continue</code>: salta a la siguiente iteración.</li>
+<li><code>while True:</code> con <code>break</code> es un patrón común para menús y validación de entradas.</li>
+</ul>
+<p>Úsalo cuando no sabes cuántas repeticiones habrá (por ejemplo, "hasta llegar a la meta").</p>
+## anatomia
+while saldo >= cuota:
+    saldo -= cuota
+>> while ::: "Mientras": repite el bloque.
+>> saldo >= cuota ::: Condición evaluada antes de cada iteración.
+>> : ::: Inicia el bloque.
+>> saldo -= cuota ::: Actualización: acerca la condición a False.
+## paso
+deuda = 1000000
+pago = 300000
+meses = 0
+while deuda > 0:
+    deuda -= pago
+    meses += 1
+print(meses, deuda)
+>> 4 ::: 1000000 > 0: entra. ::: —
+>> 5-6 ::: Iteración 1. ::: deuda 700000, meses 1
+>> 5-6 ::: Iteraciones 2 y 3. ::: deuda 100000, meses 3
+>> 5-6 ::: 100000 > 0: iteración 4. ::: deuda -200000, meses 4
+>> 7 ::: -200000 > 0 es False: sale y muestra. ::: 4 -200000
+## errores
+!! Ciclo infinito
+i = 0
+while i < 5:
+    print(i)
+:: El programa nunca termina
+=> Falta la actualización: agrega `i += 1` dentro del bloque.
+!! Inicializar dentro del ciclo
+while meses < 12:
+    total = 0
+    total += ahorro
+:: El total se reinicia en cada vuelta
+=> Inicializa `total = 0` antes del while.
+## ejercicio
+### Meta de ahorro
+<p>Ahorras <code>120000</code> al mes. Con <code>while</code>, calcula cuántos <code>meses</code> necesitas para que <code>ahorro</code> llegue al menos a <code>1000000</code>.</p>
+--- start
+ahorro = 0
+meses = 0
+
+while ___:
+    ahorro += 120000
+    ___
+
+print(meses, ahorro)
+--- solution
+ahorro = 0
+meses = 0
+
+while ahorro < 1000000:
+    ahorro += 120000
+    meses += 1
+
+print(meses, ahorro)
+--- hint
+Condición: ahorro < 1000000. Actualización: meses += 1.
+--- tests
+meses == 9 and ahorro == 1080000 ::: Se necesitan 9 meses (1080000 ahorrados)
+"while" in __code ::: Usa while
+## ejercicio
+### Primer múltiplo con break
+<p>Con <code>while True</code> y <code>break</code>, encuentra en <code>numero</code> el primer número mayor que 100 que sea múltiplo de 7 y de 3.</p>
+--- start
+numero = 101
+
+while True:
+    if ___:
+        break
+    numero += 1
+
+print(numero)
+--- solution
+numero = 101
+
+while True:
+    if numero % 7 == 0 and numero % 3 == 0:
+        break
+    numero += 1
+
+print(numero)
+--- hint
+numero % 7 == 0 and numero % 3 == 0
+--- tests
+numero == 105 ::: El número es 105
+"break" in __code ::: Usa break
+## quiz
+? ¿Cuántas veces se ejecuta el bloque? `i = 0` y `while i < 3: i += 1`
+- 2
+* 3
+- 4
+= i vale 0, 1 y 2 al evaluar la condición como True.
+? ¿Qué hace continue?
+- Termina el ciclo
+* Salta a la siguiente iteración
+- Repite la iteración actual
+= break sale; continue salta.
+? ¿Con qué valor empieza un acumulador de productos?
+- 0
+* 1
+= Con 0 cualquier producto daría 0.
+## resumen
+- `while condición:` repite mientras sea True.
+- Inicializa antes, actualiza dentro; si no, ciclo infinito.
+- Contador, acumulador y bandera. `break` y `continue`.
+- `while True` + `break` para repetir hasta una condición interna.
+
+@@ 4.2 | Unidad 4 · Ciclos | Ciclo for, range y enumerate
+## objetivos
+- Recorrer secuencias con for.
+- Generar rangos de números con range.
+- Obtener índice y valor con enumerate.
+## teoria
+<p>En Python, <code>for</code> recorre los elementos de cualquier <b>iterable</b>: listas, cadenas, rangos, diccionarios, archivos.</p>
+<pre class="ex"><code>for elemento in iterable:
+    # se ejecuta una vez por cada elemento</code></pre>
+<p><b>range</b> genera secuencias de números:</p>
+<ul>
+<li><code>range(5)</code> → 0, 1, 2, 3, 4 (empieza en 0 y <b>no incluye</b> el final).</li>
+<li><code>range(1, 6)</code> → 1 a 5.</li>
+<li><code>range(0, 20, 5)</code> → 0, 5, 10, 15 (paso 5). <code>range(10, 0, -1)</code> → cuenta regresiva.</li>
+</ul>
+<p><b>enumerate</b> da el índice y el valor: <code>for i, fruta in enumerate(frutas, start=1):</code>.</p>
+<p><b>Funciones de resumen</b> que evitan ciclos: <code>sum(lista)</code>, <code>max(lista)</code>, <code>min(lista)</code>, <code>len(lista)</code>.</p>
+<p>Un <code>for</code> también admite <code>break</code> y <code>continue</code>. Los ciclos pueden <b>anidarse</b> (un for dentro de otro), por ejemplo para recorrer filas y columnas.</p>
+## anatomia
+for i in range(1, 11, 2):
+>> for ::: Inicia un ciclo que recorre un iterable.
+>> i ::: Variable que toma cada valor, uno por iteración.
+>> in ::: "En": indica qué se recorre.
+>> range(1, 11, 2) ::: Desde 1, hasta antes de 11, de 2 en 2: 1, 3, 5, 7, 9.
+>> : ::: Inicia el bloque del ciclo.
+## paso
+notas = [4.5, 2.8, 3.9]
+for i, nota in enumerate(notas, start=1):
+    estado = "aprobó" if nota >= 3 else "reprobó"
+    print(f"Estudiante {i}: {nota} ({estado})")
+print("Promedio:", round(sum(notas) / len(notas), 2))
+>> 2 ::: Iteración 1: i = 1, nota = 4.5. ::: Estudiante 1: 4.5 (aprobó)
+>> 2 ::: Iteración 2: i = 2, nota = 2.8. ::: Estudiante 2: 2.8 (reprobó)
+>> 2 ::: Iteración 3: i = 3, nota = 3.9. ::: Estudiante 3: 3.9 (aprobó)
+>> 5 ::: sum = 11.2; 11.2 / 3 redondeado a 2 decimales. ::: Promedio: 3.73
+## errores
+!! Esperar que range incluya el final
+for i in range(1, 10):
+:: Recorre del 1 al 9
+=> El final no se incluye: para llegar a 10 usa `range(1, 11)`.
+!! Modificar una lista mientras se recorre
+for x in numeros:
+    numeros.remove(x)
+:: Se saltan elementos y el resultado es incorrecto
+=> Recorre una copia (`numeros[:]`) o construye una lista nueva.
+## ejercicio
+### Tabla de multiplicar
+<p>Con <code>for</code> y <code>range</code>, muestra la tabla del 8 del 1 al 10 con el formato <code>8 x 1 = 8</code>.</p>
+--- start
+n = 8
+for i in ___:
+    print(___)
+--- solution
+n = 8
+for i in range(1, 11):
+    print(f"{n} x {i} = {n * i}")
+--- hint
+range(1, 11) y f"{n} x {i} = {n * i}"
+--- tests
+__out.strip().split("\n")[0] == "8 x 1 = 8" and __out.strip().split("\n")[-1] == "8 x 10 = 80" ::: Del 8 x 1 al 8 x 10
+len(__out.strip().split("\n")) == 10 ::: 10 líneas
+## ejercicio
+### Contar y sumar en un recorrido
+<p>Recorre <code>ventas</code> con <code>for</code>. Acumula en <code>total</code> la suma de todas y cuenta en <code>grandes</code> cuántas superan 100000.</p>
+--- start
+ventas = [85000, 120000, 45000, 300000, 99000, 150000]
+total = 0
+grandes = 0
+
+for venta in ventas:
+    ___
+
+print(total, grandes)
+--- solution
+ventas = [85000, 120000, 45000, 300000, 99000, 150000]
+total = 0
+grandes = 0
+
+for venta in ventas:
+    total += venta
+    if venta > 100000:
+        grandes += 1
+
+print(total, grandes)
+--- hint
+Dentro del for: total += venta y, si venta > 100000, grandes += 1.
+--- tests
+total == 799000 ::: total es 799000
+grandes == 3 ::: Hay 3 ventas mayores a 100000
+"for " in __code ::: Se usa for
+## quiz
+? ¿Qué números genera `range(3)`?
+* 0, 1, 2
+- 1, 2, 3
+- 0, 1, 2, 3
+= Empieza en 0 y no incluye el 3.
+? ¿Qué entrega enumerate en cada iteración?
+- Solo el valor
+* El índice y el valor
+- Solo el índice
+= Se desempaqueta así: for i, valor in enumerate(lista).
+? ¿Cómo se suma una lista sin escribir un ciclo?
+* sum(lista)
+- lista.sum()
+- add(lista)
+= sum, max, min y len son funciones incorporadas.
+## resumen
+- `for x in iterable:` recorre listas, cadenas, rangos, diccionarios y archivos.
+- `range(inicio, fin, paso)`: el fin no se incluye.
+- `enumerate(lista, start=1)` da índice y valor.
+- `sum`, `max`, `min`, `len` resumen sin ciclos.
+
+@@ 5.1 | Unidad 5 · Funciones | Funciones: def, parámetros y return
+## objetivos
+- Definir y llamar funciones.
+- Usar parámetros posicionales, con nombre y con valor por defecto.
+- Devolver resultados con return y documentar con docstrings.
+## teoria
+<pre class="ex"><code>def nombre_funcion(parametro1, parametro2="valor"):
+    """Descripción breve de lo que hace (docstring)."""
+    # cuerpo
+    return resultado</code></pre>
+<ul>
+<li><code>def</code> define la función; su nombre va en snake_case y debe ser un verbo.</li>
+<li><b>Parámetros</b>: variables de la definición. <b>Argumentos</b>: valores enviados en la llamada.</li>
+<li><b>Valor por defecto</b>: <code>iva=0.19</code> hace el parámetro opcional. Los parámetros con valor por defecto van al final.</li>
+<li><b>Argumentos con nombre</b>: <code>calcular(precio=100, iva=0.05)</code>; el orden deja de importar y la llamada se lee mejor.</li>
+<li><code>return</code> termina la función y entrega un valor. Sin return, la función devuelve <code>None</code>. Puede devolver varios valores como tupla: <code>return minimo, maximo</code>.</li>
+<li><b>Docstring</b>: texto entre comillas triples al inicio del cuerpo que documenta la función; lo muestra <code>help(funcion)</code>.</li>
+</ul>
+<p><b>print frente a return:</b> print muestra en pantalla; return entrega el valor para usarlo en el programa. Una función bien diseñada calcula y devuelve; quien la llama decide si lo muestra.</p>
+## anatomia
+def calcular_total(precio, iva=0.19):
+    return round(precio * (1 + iva))
+>> def ::: Palabra reservada para definir una función.
+>> calcular_total ::: Nombre de la función, en snake_case.
+>> precio ::: Parámetro obligatorio.
+>> iva=0.19 ::: Parámetro opcional con valor por defecto.
+>> : ::: Inicia el cuerpo (con sangría).
+>> return ::: Termina la función y entrega el valor de la expresión.
+## paso
+def estadisticas(numeros):
+    """Devuelve el mínimo, el máximo y el promedio."""
+    promedio = sum(numeros) / len(numeros)
+    return min(numeros), max(numeros), round(promedio, 1)
+
+menor, mayor, prom = estadisticas([4, 9, 2, 7])
+print(menor, mayor, prom)
+>> 1-4 ::: Se define la función; todavía no se ejecuta. ::: —
+>> 6 ::: Llamada: numeros = [4, 9, 2, 7]; promedio = 22 / 4 = 5.5. ::: —
+>> 4 ::: Devuelve una tupla (2, 9, 5.5). ::: (2, 9, 5.5)
+>> 6 ::: La tupla se desempaqueta en tres variables. ::: menor 2, mayor 9, prom 5.5
+>> 7 ::: Muestra los valores. ::: 2 9 5.5
+## errores
+!! Imprimir en vez de devolver
+def doble(n):
+    print(n * 2)
+x = doble(4) + 1
+:: TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
+=> Sin return la función devuelve None. Usa `return n * 2`.
+!! Parámetro por defecto antes de uno obligatorio
+def f(a=1, b):
+:: SyntaxError: non-default argument follows default argument
+=> Los parámetros con valor por defecto van al final.
+!! Llamar con menos argumentos
+calcular_total()
+:: TypeError: calcular_total() missing 1 required positional argument: 'precio'
+=> Envía todos los argumentos obligatorios.
+## ejercicio
+### Calcular el total con IVA
+<p>Define <code>calcular_total(precio, cantidad=1, iva=0.19)</code> que <b>devuelva</b> <code>precio × cantidad × (1 + iva)</code> redondeado al entero con <code>round</code>. Incluye un docstring.</p>
+--- start
+def calcular_total(___):
+    ___
+
+
+print(calcular_total(10000))
+print(calcular_total(10000, cantidad=3, iva=0.05))
+--- solution
+def calcular_total(precio, cantidad=1, iva=0.19):
+    """Devuelve el total con IVA, redondeado al entero."""
+    return round(precio * cantidad * (1 + iva))
+
+
+print(calcular_total(10000))
+print(calcular_total(10000, cantidad=3, iva=0.05))
+--- hint
+def calcular_total(precio, cantidad=1, iva=0.19): con el docstring y return round(precio * cantidad * (1 + iva))
+--- tests
+calcular_total(10000) == 11900 ::: Con los valores por defecto devuelve 11900
+calcular_total(10000, cantidad=3, iva=0.05) == 31500 ::: Con argumentos con nombre devuelve 31500
+calcular_total.__doc__ is not None and calcular_total.__doc__.strip() != "" ::: Tiene docstring
+## ejercicio
+### Devolver varios valores
+<p>Define <code>rango(numeros)</code> que devuelva el mínimo y el máximo de la lista (en ese orden) como dos valores.</p>
+--- start
+def rango(numeros):
+    ___
+
+
+menor, mayor = rango([7, 3, 12, 5])
+print(menor, mayor)
+--- solution
+def rango(numeros):
+    """Devuelve el menor y el mayor valor de la lista."""
+    return min(numeros), max(numeros)
+
+
+menor, mayor = rango([7, 3, 12, 5])
+print(menor, mayor)
+--- hint
+return min(numeros), max(numeros)
+--- tests
+rango([7, 3, 12, 5]) == (3, 12) ::: Devuelve (3, 12)
+rango([1]) == (1, 1) ::: Funciona con un solo elemento
+## quiz
+? ¿Qué devuelve una función sin return?
+- 0
+* None
+- False
+= None representa la ausencia de valor.
+? ¿Cuál definición es válida?
+- def f(a=1, b):
+* def f(a, b=1):
+= Los parámetros con valor por defecto van al final.
+? ¿Para qué sirve un docstring?
+* Para documentar qué hace la función
+- Para ejecutar la función
+- Para comentar una sola línea
+= Se consulta con help(funcion).
+## resumen
+- `def nombre(parámetros):` + cuerpo con sangría.
+- Valores por defecto al final; argumentos con nombre para llamadas legibles.
+- `return` entrega el resultado (varios valores = tupla). Sin return → `None`.
+- Documenta con docstrings.
+
+@@ 5.2 | Unidad 5 · Funciones | Alcance, lambda y funciones como valores
+## objetivos
+- Distinguir variables locales y globales.
+- Escribir funciones anónimas con lambda.
+- Pasar funciones como argumentos a sorted, map y filter.
+## teoria
+<p><b>Alcance (scope):</b></p>
+<ul>
+<li>Una variable creada dentro de una función es <b>local</b>: solo existe dentro de ella y desaparece al terminar.</li>
+<li>Una variable creada fuera de toda función es <b>global</b>: se puede <b>leer</b> desde las funciones.</li>
+<li>Para <b>modificar</b> una global dentro de una función haría falta <code>global</code>, pero es una mala práctica: es mejor recibir el dato como parámetro y devolver el resultado.</li>
+</ul>
+<p><b>lambda:</b> función anónima de una sola expresión: <code>lambda x: x * 2</code>. Útil para funciones cortas que se pasan como argumento.</p>
+<p><b>Funciones como valores:</b> en Python las funciones se pueden guardar en variables y pasar a otras funciones:</p>
+<ul>
+<li><code>sorted(lista, key=funcion, reverse=True)</code>: ordena usando lo que devuelve <code>key</code> para cada elemento.</li>
+<li><code>max(lista, key=funcion)</code>: el elemento con mayor valor según la función.</li>
+<li><code>map(funcion, lista)</code> y <code>filter(funcion, lista)</code>: transforman y filtran (devuelven iteradores; envuélvelos en <code>list()</code>). En Python suele preferirse una comprensión de listas (tema 6.4).</li>
+</ul>
+## anatomia
+ordenados = sorted(productos, key=lambda p: p[1], reverse=True)
+>> sorted( ::: Devuelve una lista nueva ordenada; no modifica la original.
+>> productos ::: Lista de tuplas (nombre, precio).
+>> key=lambda p: p[1] ::: Para cada producto p, ordena según su posición 1 (el precio).
+>> reverse=True ::: Orden descendente: de mayor a menor.
+## paso
+tasa = 0.19
+
+def con_iva(precio):
+    impuesto = precio * tasa
+    return precio + impuesto
+
+print(con_iva(1000))
+print(list(map(lambda x: x * 2, [1, 2, 3])))
+>> 1 ::: tasa es global. ::: —
+>> 4 ::: impuesto es local; tasa se lee desde el alcance global. ::: impuesto = 190.0
+>> 7 ::: Muestra el valor devuelto. ::: 1190.0
+>> 8 ::: map aplica la lambda a cada elemento. ::: [2, 4, 6]
+## errores
+!! Usar una variable local fuera de su función
+def calcular():
+    resultado = 10
+calcular()
+print(resultado)
+:: NameError: name 'resultado' is not defined
+=> Devuelve el valor con return y guárdalo: `resultado = calcular()`.
+!! Modificar una global sin declararla
+contador = 0
+def sumar():
+    contador += 1
+:: UnboundLocalError: cannot access local variable 'contador'
+=> Mejor: recibe el valor y devuelve el nuevo (`return contador + 1`).
+## ejercicio
+### Ordenar con key
+<p>Con <code>sorted</code> y una lambda, guarda en <code>por_precio</code> los productos ordenados de <b>mayor a menor</b> precio. Guarda en <code>mas_barato</code> el producto con menor precio usando <code>min</code> con <code>key</code>.</p>
+--- start
+productos = [("Mouse", 45000), ("Monitor", 800000), ("Cable", 15000), ("Teclado", 120000)]
+por_precio = ___
+mas_barato = ___
+print(por_precio)
+print(mas_barato)
+--- solution
+productos = [("Mouse", 45000), ("Monitor", 800000), ("Cable", 15000), ("Teclado", 120000)]
+por_precio = sorted(productos, key=lambda p: p[1], reverse=True)
+mas_barato = min(productos, key=lambda p: p[1])
+print(por_precio)
+print(mas_barato)
+--- hint
+sorted(productos, key=lambda p: p[1], reverse=True) y min(productos, key=lambda p: p[1])
+--- tests
+[p[0] for p in por_precio] == ["Monitor", "Teclado", "Mouse", "Cable"] ::: Orden de mayor a menor precio
+mas_barato == ("Cable", 15000) ::: El más barato es Cable
+productos[0] == ("Mouse", 45000) ::: La lista original no cambió
+"lambda" in __code ::: Se usa lambda
+## quiz
+? ¿Dónde existe una variable creada dentro de una función?
+* Solo dentro de esa función
+- En todo el programa
+- Solo después de la función
+= Es local.
+? ¿Qué es `lambda x: x + 1`?
+* Una función anónima que devuelve x + 1
+- Una lista
+- Un ciclo
+= lambda crea funciones de una sola expresión.
+? ¿Qué hace `key` en sorted?
+- Indica el número de elementos
+* Indica qué valor de cada elemento se usa para ordenar
+- Ordena alfabéticamente siempre
+= key recibe una función que se aplica a cada elemento.
+## resumen
+- Variables locales (dentro de la función) y globales (fuera). Evita modificar globales.
+- `lambda parámetros: expresión` para funciones cortas.
+- `sorted(..., key=..., reverse=...)`, `max/min(..., key=...)`, `map`, `filter`.
+
+@@ 6.1 | Unidad 6 · Estructuras de datos | Listas
+## objetivos
+- Crear, consultar y modificar listas.
+- Usar los métodos principales de las listas.
+- Diferenciar ordenar en el lugar (sort) y obtener una copia ordenada (sorted).
+## teoria
+<p>Una <b>lista</b> es una colección <b>ordenada</b> y <b>mutable</b> (se puede modificar) de elementos, escrita entre corchetes: <code>notas = [4.5, 3.0, 4.8]</code>. Puede mezclar tipos, aunque lo habitual es que todos sean del mismo tipo.</p>
+<ul>
+<li><b>Acceso</b>: <code>lista[0]</code> primero, <code>lista[-1]</code> último; slicing igual que en las cadenas: <code>lista[1:3]</code>.</li>
+<li><b>Modificar</b>: <code>lista[0] = 5.0</code>.</li>
+<li><b>Agregar</b>: <code>append(x)</code> al final; <code>insert(i, x)</code> en una posición; <code>extend(otra)</code> une otra lista.</li>
+<li><b>Quitar</b>: <code>remove(x)</code> la primera aparición de un valor; <code>pop()</code> quita y devuelve el último (o <code>pop(i)</code> el de la posición i); <code>del lista[i]</code>.</li>
+<li><b>Buscar</b>: <code>x in lista</code>, <code>lista.index(x)</code>, <code>lista.count(x)</code>.</li>
+<li><b>Ordenar</b>: <code>lista.sort()</code> modifica la lista; <code>sorted(lista)</code> devuelve una copia ordenada. <code>lista.reverse()</code> invierte.</li>
+<li><code>len(lista)</code>, <code>sum</code>, <code>min</code>, <code>max</code>.</li>
+</ul>
+<p><b>Referencias:</b> <code>b = a</code> no copia la lista: ambas variables apuntan a la misma. Para copiar: <code>b = a.copy()</code> o <code>b = a[:]</code>.</p>
+## anatomia
+tareas.insert(0, "Revisar correo")
+>> tareas ::: La lista que se modifica.
+>> .insert ::: Método que agrega un elemento en una posición.
+>> 0 ::: Posición: el inicio de la lista.
+>> "Revisar correo" ::: Elemento que se inserta; los demás se corren una posición.
+## paso
+carrito = ["pan", "leche"]
+carrito.append("huevos")
+carrito.insert(1, "queso")
+quitado = carrito.pop()
+carrito.remove("pan")
+print(carrito, quitado, len(carrito))
+>> 2 ::: Agrega al final. ::: ['pan', 'leche', 'huevos']
+>> 3 ::: Inserta en la posición 1. ::: ['pan', 'queso', 'leche', 'huevos']
+>> 4 ::: Quita y devuelve el último. ::: quitado = 'huevos'
+>> 5 ::: Quita el valor "pan". ::: ['queso', 'leche']
+>> 6 ::: Muestra el resultado. ::: ['queso', 'leche'] huevos 2
+## errores
+!! Índice fuera de rango
+a = [1, 2, 3]
+print(a[3])
+:: IndexError: list index out of range
+=> Los índices van de 0 a len(a) - 1. El último es `a[-1]`.
+!! Guardar el resultado de sort
+ordenada = lista.sort()
+:: ordenada vale None
+=> sort modifica la lista y devuelve None. Usa `ordenada = sorted(lista)`.
+!! Creer que b = a copia la lista
+b = a
+b.append(4)
+:: a también cambia
+=> Copia con `b = a.copy()`.
+## ejercicio
+### Gestionar inscritos
+<p>A partir de <code>inscritos</code>: agrega <code>"Sara"</code> al final, inserta <code>"Andrés"</code> al inicio, quita a <code>"Luis"</code> por su valor, y guarda en <code>ordenados</code> una copia ordenada alfabéticamente (sin modificar <code>inscritos</code>).</p>
+--- start
+inscritos = ["Marta", "Luis", "Diego"]
+___
+ordenados = ___
+print(inscritos)
+print(ordenados)
+--- solution
+inscritos = ["Marta", "Luis", "Diego"]
+inscritos.append("Sara")
+inscritos.insert(0, "Andrés")
+inscritos.remove("Luis")
+ordenados = sorted(inscritos)
+print(inscritos)
+print(ordenados)
+--- hint
+append, insert(0, ...), remove("Luis") y sorted(inscritos).
+--- tests
+inscritos == ["Andrés", "Marta", "Diego", "Sara"] ::: inscritos queda en el orden correcto
+ordenados == ["Andrés", "Diego", "Marta", "Sara"] ::: ordenados es la copia ordenada
+## quiz
+? ¿Qué devuelve `[10, 20, 30][-1]`?
+- 10
+* 30
+- Error
+= -1 es el último elemento.
+? ¿Qué diferencia hay entre sort() y sorted()?
+* sort modifica la lista; sorted devuelve una nueva
+- Son iguales
+- sorted modifica la lista
+= sort devuelve None.
+? Tras `b = a` y `b.append(1)`, ¿qué pasa con a?
+* También cambia
+- No cambia
+= b y a son la misma lista. Copia con a.copy().
+## resumen
+- Listas: ordenadas, mutables, entre corchetes.
+- `append`, `insert`, `extend`, `remove`, `pop`, `index`, `count`, `in`.
+- `sort()` modifica; `sorted()` copia.
+- `b = a` no copia: usa `a.copy()`.
+
+@@ 6.2 | Unidad 6 · Estructuras de datos | Tuplas y conjuntos
+## objetivos
+- Usar tuplas para datos fijos y desempaquetado.
+- Usar conjuntos para eliminar duplicados y comparar colecciones.
+- Elegir la estructura adecuada para cada caso.
+## teoria
+<p><b>Tupla</b>: colección ordenada e <b>inmutable</b>, entre paréntesis: <code>punto = (4, 7)</code>. Una vez creada no se puede cambiar. Se usa para datos que van juntos y no deben modificarse (coordenadas, una fecha, un registro) y para devolver varios valores desde una función.</p>
+<ul><li><b>Desempaquetado</b>: <code>x, y = punto</code>.</li><li>Una tupla de un elemento lleva coma: <code>(5,)</code>.</li></ul>
+<p><b>Conjunto</b> (<code>set</code>): colección <b>sin orden</b> y <b>sin duplicados</b>, entre llaves: <code>{"rojo", "azul"}</code>. Se usa para:</p>
+<ul>
+<li>Quitar duplicados: <code>set(lista)</code>.</li>
+<li>Comprobar pertenencia muy rápido: <code>x in conjunto</code>.</li>
+<li>Operaciones de conjuntos: <code>a | b</code> unión, <code>a &amp; b</code> intersección (comunes), <code>a - b</code> diferencia (los de a que no están en b).</li>
+</ul>
+<p>Un conjunto vacío se crea con <code>set()</code>, porque <code>{}</code> crea un diccionario.</p>
+<table class="tt"><thead><tr><th>Estructura</th><th>Orden</th><th>Mutable</th><th>Duplicados</th></tr></thead><tbody><tr><td>list</td><td>sí</td><td>sí</td><td>sí</td></tr><tr><td>tuple</td><td>sí</td><td>no</td><td>sí</td></tr><tr><td>set</td><td>no</td><td>sí</td><td>no</td></tr><tr><td>dict</td><td>sí (inserción)</td><td>sí</td><td>claves únicas</td></tr></tbody></table>
+## anatomia
+comunes = set(curso_a) & set(curso_b)
+>> set(curso_a) ::: Convierte la lista del curso A en conjunto (sin duplicados).
+>> & ::: Intersección: elementos presentes en ambos conjuntos.
+>> set(curso_b) ::: Conjunto del curso B.
+>> comunes ::: Estudiantes inscritos en los dos cursos.
+## paso
+correos = ["a@x.co", "b@x.co", "a@x.co", "c@x.co"]
+unicos = set(correos)
+vip = {"b@x.co", "z@x.co"}
+print(len(unicos), unicos & vip, sorted(vip - unicos))
+fecha = (11, 12, 2026)
+dia, mes, anio = fecha
+>> 2 ::: Elimina el duplicado "a@x.co". ::: 3 elementos
+>> 4 ::: & da los comunes; vip - unicos, los vip que no están en la lista. ::: 3 {'b@x.co'} ['z@x.co']
+>> 5-6 ::: La tupla se desempaqueta en tres variables. ::: dia 11, mes 12, anio 2026
+## errores
+!! Modificar una tupla
+fecha = (11, 12, 2026)
+fecha[0] = 12
+:: TypeError: 'tuple' object does not support item assignment
+=> Las tuplas son inmutables. Si los datos cambian, usa una lista.
+!! Acceder a un conjunto por índice
+colores = {"rojo", "azul"}
+print(colores[0])
+:: TypeError: 'set' object is not subscriptable
+=> Los conjuntos no tienen orden. Conviértelo a lista (`sorted(colores)`) si necesitas posiciones.
+## ejercicio
+### Comparar listas de inscritos
+<p>Con conjuntos, calcula: <code>en_ambos</code> (inscritos en los dos cursos), <code>solo_python</code> (en Python pero no en JavaScript) y <code>total_unicos</code> (cuántas personas distintas hay entre los dos cursos).</p>
+--- start
+python = ["Ana", "Luis", "Sara", "Ana", "Pedro"]
+javascript = ["Luis", "Marta", "Pedro"]
+
+en_ambos = ___
+solo_python = ___
+total_unicos = ___
+
+print(sorted(en_ambos), sorted(solo_python), total_unicos)
+--- solution
+python = ["Ana", "Luis", "Sara", "Ana", "Pedro"]
+javascript = ["Luis", "Marta", "Pedro"]
+
+en_ambos = set(python) & set(javascript)
+solo_python = set(python) - set(javascript)
+total_unicos = len(set(python) | set(javascript))
+
+print(sorted(en_ambos), sorted(solo_python), total_unicos)
+--- hint
+Intersección &, diferencia - y unión | sobre set(python) y set(javascript).
+--- tests
+en_ambos == {"Luis", "Pedro"} ::: en_ambos es {Luis, Pedro}
+solo_python == {"Ana", "Sara"} ::: solo_python es {Ana, Sara}
+total_unicos == 5 ::: Hay 5 personas distintas
+## quiz
+? ¿Qué estructura usarías para eliminar duplicados?
+* set
+- tuple
+- list
+= Los conjuntos no admiten duplicados.
+? ¿Cómo se crea una tupla de un solo elemento?
+- (5)
+* (5,)
+- [5]
+= Sin la coma, (5) es solo el número 5 entre paréntesis.
+? ¿Qué devuelve `{1, 2, 3} & {2, 3, 4}`?
+* {2, 3}
+- {1, 2, 3, 4}
+- {1}
+= & es la intersección.
+## resumen
+- Tupla: ordenada e inmutable; ideal para registros fijos y desempaquetado.
+- Conjunto: sin orden ni duplicados; `|` unión, `&` intersección, `-` diferencia.
+- Conjunto vacío: `set()`.
+
+@@ 6.3 | Unidad 6 · Estructuras de datos | Diccionarios
+## objetivos
+- Representar registros con pares clave-valor.
+- Leer, agregar, modificar y eliminar datos de un diccionario.
+- Recorrer diccionarios y usarlos para contar y agrupar.
+## teoria
+<p>Un <b>diccionario</b> (<code>dict</code>) guarda pares <b>clave: valor</b>. En lugar de una posición, cada dato se busca por su clave, de forma muy rápida. Es la estructura más usada en Python profesional: datos JSON, configuraciones, registros de bases de datos.</p>
+<pre class="ex"><code>estudiante = {"nombre": "Ana", "edad": 20, "notas": [4.5, 3.8]}</code></pre>
+<ul>
+<li><b>Leer</b>: <code>estudiante["nombre"]</code> (lanza <code>KeyError</code> si la clave no existe) o <code>estudiante.get("ciudad", "Sin dato")</code> (devuelve un valor por defecto).</li>
+<li><b>Agregar o modificar</b>: <code>estudiante["ciudad"] = "Cali"</code>.</li>
+<li><b>Eliminar</b>: <code>del estudiante["edad"]</code> o <code>estudiante.pop("edad")</code>.</li>
+<li><code>"nombre" in estudiante</code>: si existe la clave.</li>
+<li><b>Recorrer</b>: <code>for clave, valor in d.items():</code>; también <code>d.keys()</code> y <code>d.values()</code>.</li>
+<li>Las claves deben ser inmutables (textos, números, tuplas) y únicas.</li>
+</ul>
+<p><b>Patrón de conteo</b>: <code>conteo[x] = conteo.get(x, 0) + 1</code>. <b>Listas de diccionarios</b>: la forma típica de representar tablas (cada diccionario es una fila).</p>
+## anatomia
+conteo[palabra] = conteo.get(palabra, 0) + 1
+>> conteo[palabra] = ::: Asigna (o crea) la entrada con esa clave.
+>> conteo.get(palabra, 0) ::: Valor actual de la clave; 0 si todavía no existe.
+>> + 1 ::: Suma una aparición más.
+## paso
+inventario = {"teclado": 5, "mouse": 0}
+inventario["monitor"] = 2
+inventario["mouse"] += 10
+del inventario["teclado"]
+for producto, cantidad in inventario.items():
+    print(producto, cantidad)
+print(inventario.get("cable", "no existe"))
+>> 2 ::: Agrega una clave nueva. ::: {'teclado': 5, 'mouse': 0, 'monitor': 2}
+>> 3 ::: Modifica un valor existente. ::: mouse = 10
+>> 4 ::: Elimina la clave teclado. ::: {'mouse': 10, 'monitor': 2}
+>> 5-6 ::: Recorre pares clave-valor. ::: mouse 10 / monitor 2
+>> 7 ::: get con valor por defecto evita el KeyError. ::: no existe
+## errores
+!! Leer una clave que no existe
+d = {"a": 1}
+print(d["b"])
+:: KeyError: 'b'
+=> Usa `d.get("b", valor_por_defecto)` o verifica con `"b" in d`.
+!! Recorrer y obtener solo las claves por accidente
+for x in d:
+    print(x)
+:: Muestra solo las claves
+=> Para claves y valores usa `for clave, valor in d.items():`.
+## ejercicio
+### Contar palabras
+<p>Cuenta cuántas veces aparece cada palabra de <code>texto</code> (en minúsculas) en el diccionario <code>conteo</code>, usando el patrón con <code>get</code>. Luego guarda en <code>mas_comun</code> la palabra más frecuente con <code>max(conteo, key=conteo.get)</code>.</p>
+--- start
+texto = "el sol y el mar y el cielo"
+conteo = {}
+
+for palabra in texto.lower().split():
+    ___
+
+mas_comun = ___
+print(conteo, mas_comun)
+--- solution
+texto = "el sol y el mar y el cielo"
+conteo = {}
+
+for palabra in texto.lower().split():
+    conteo[palabra] = conteo.get(palabra, 0) + 1
+
+mas_comun = max(conteo, key=conteo.get)
+print(conteo, mas_comun)
+--- hint
+conteo[palabra] = conteo.get(palabra, 0) + 1
+--- tests
+conteo == {"el": 3, "sol": 1, "y": 2, "mar": 1, "cielo": 1} ::: El conteo es correcto
+mas_comun == "el" ::: La palabra más común es "el"
+".get(" in __code ::: Se usa get
+## ejercicio
+### Lista de diccionarios
+<p>Recorre <code>estudiantes</code> y construye el diccionario <code>promedios</code> con el nombre como clave y el promedio de sus notas (redondeado a 1 decimal) como valor.</p>
+--- start
+estudiantes = [
+    {"nombre": "Ana", "notas": [4.5, 4.0, 5.0]},
+    {"nombre": "Luis", "notas": [3.0, 2.5, 3.5]},
+]
+promedios = {}
+
+for e in estudiantes:
+    ___
+
+print(promedios)
+--- solution
+estudiantes = [
+    {"nombre": "Ana", "notas": [4.5, 4.0, 5.0]},
+    {"nombre": "Luis", "notas": [3.0, 2.5, 3.5]},
+]
+promedios = {}
+
+for e in estudiantes:
+    promedios[e["nombre"]] = round(sum(e["notas"]) / len(e["notas"]), 1)
+
+print(promedios)
+--- hint
+promedios[e["nombre"]] = round(sum(e["notas"]) / len(e["notas"]), 1)
+--- tests
+promedios == {"Ana": 4.5, "Luis": 3.0} ::: promedios es {Ana: 4.5, Luis: 3.0}
+## quiz
+? ¿Qué devuelve `{"a": 1}.get("b", 0)`?
+* 0
+- None
+- KeyError
+= get devuelve el valor por defecto si la clave no existe.
+? ¿Cómo se recorren claves y valores a la vez?
+* for k, v in d.items():
+- for k, v in d:
+- for k in d.values():
+= items() entrega pares (clave, valor).
+? ¿Qué puede ser una clave de diccionario?
+* Un texto, un número o una tupla
+- Una lista
+- Otro diccionario
+= Las claves deben ser inmutables.
+## resumen
+- `dict`: pares `clave: valor`; búsqueda rápida por clave.
+- Leer con `d[clave]` o `d.get(clave, defecto)`; asignar con `d[clave] = valor`; borrar con `del` o `pop`.
+- Recorrer con `.items()`, `.keys()`, `.values()`.
+- Contar: `d[x] = d.get(x, 0) + 1`. Tablas: listas de diccionarios.
+
+@@ 6.4 | Unidad 6 · Estructuras de datos | Comprensiones
+## objetivos
+- Crear listas, diccionarios y conjuntos con comprensiones.
+- Filtrar y transformar en una sola expresión.
+- Decidir cuándo una comprensión mejora la legibilidad.
+## teoria
+<p>Una <b>comprensión</b> construye una colección a partir de otra en una sola línea legible. Es una de las características más usadas de Python.</p>
+<pre class="ex"><code># Forma general
+[expresión for elemento in iterable if condición]</code></pre>
+<p>Equivale a:</p>
+<pre class="ex"><code>resultado = []
+for elemento in iterable:
+    if condición:
+        resultado.append(expresión)</code></pre>
+<ul>
+<li><b>Lista</b>: <code>[n * n for n in numeros]</code>.</li>
+<li><b>Con filtro</b>: <code>[n for n in numeros if n % 2 == 0]</code>.</li>
+<li><b>Diccionario</b>: <code>{nombre: len(nombre) for nombre in nombres}</code>.</li>
+<li><b>Conjunto</b>: <code>{correo.lower() for correo in correos}</code>.</li>
+<li><b>Con condicional en la expresión</b>: <code>["par" if n % 2 == 0 else "impar" for n in numeros]</code> (aquí el if/else va antes del for).</li>
+</ul>
+<p><b>Regla profesional:</b> si la comprensión no se entiende en una lectura, escribe el ciclo completo.</p>
+## anatomia
+aprobados = [e["nombre"] for e in estudiantes if e["nota"] >= 3]
+>> [ ] ::: El resultado será una lista.
+>> e["nombre"] ::: Expresión: qué se guarda de cada elemento (el nombre).
+>> for e in estudiantes ::: Recorre cada estudiante.
+>> if e["nota"] >= 3 ::: Filtro: solo incluye a los que cumplen.
+## paso
+precios = [12000, 45000, 8000, 30000]
+con_iva = [round(p * 1.19) for p in precios]
+caros = [p for p in precios if p > 20000]
+etiquetas = {p: ("caro" if p > 20000 else "barato") for p in precios}
+print(con_iva, caros, etiquetas[8000])
+>> 2 ::: Transforma cada precio. ::: [14280, 53550, 9520, 35700]
+>> 3 ::: Filtra los mayores a 20000. ::: [45000, 30000]
+>> 4 ::: Diccionario precio → etiqueta. ::: {12000: 'barato', 45000: 'caro', ...}
+>> 5 ::: Muestra resultados. ::: … barato
+## errores
+!! if/else en el lugar del filtro
+[n for n in numeros if n > 0 else 0]
+:: SyntaxError: invalid syntax
+=> Con else, la condición va antes del for: `[n if n > 0 else 0 for n in numeros]`.
+!! Comprensión ilegible
+[f(x) for x in a if g(x) for y in b if h(x, y)]
+:: Funciona, pero nadie la entiende
+=> Escribe los ciclos completos.
+## ejercicio
+### Transformar y filtrar
+<p>Con comprensiones: <code>cuadrados</code> (el cuadrado de cada número de <code>numeros</code>), <code>pares</code> (solo los pares) y <code>longitudes</code> (diccionario palabra → cantidad de letras de cada palabra de <code>palabras</code>).</p>
+--- start
+numeros = [1, 2, 3, 4, 5, 6]
+palabras = ["sol", "luna", "estrella"]
+
+cuadrados = ___
+pares = ___
+longitudes = ___
+
+print(cuadrados, pares, longitudes)
+--- solution
+numeros = [1, 2, 3, 4, 5, 6]
+palabras = ["sol", "luna", "estrella"]
+
+cuadrados = [n * n for n in numeros]
+pares = [n for n in numeros if n % 2 == 0]
+longitudes = {p: len(p) for p in palabras}
+
+print(cuadrados, pares, longitudes)
+--- hint
+[n * n for n in numeros], [n for n in numeros if n % 2 == 0] y {p: len(p) for p in palabras}
+--- tests
+cuadrados == [1, 4, 9, 16, 25, 36] ::: cuadrados es correcto
+pares == [2, 4, 6] ::: pares es correcto
+longitudes == {"sol": 3, "luna": 4, "estrella": 8} ::: longitudes es correcto
+__code.count(" for ") >= 3 and "append" not in __code ::: Se usan comprensiones, no append
+## quiz
+? ¿Qué produce `[x * 2 for x in range(3)]`?
+* [0, 2, 4]
+- [2, 4, 6]
+- [0, 1, 2]
+= range(3) da 0, 1 y 2.
+? ¿Dónde va el filtro if en una comprensión?
+- Antes del for
+* Después del for
+= El if/else que transforma va antes; el if que filtra va después.
+? ¿Qué crea `{x: x * x for x in [1, 2]}`?
+* Un diccionario {1: 1, 2: 4}
+- Un conjunto
+- Una lista
+= Con clave: valor se crea un diccionario.
+## resumen
+- `[expr for x in iterable if condición]`: transformar y filtrar en una línea.
+- También para diccionarios `{k: v for ...}` y conjuntos `{expr for ...}`.
+- `a if c else b` va antes del for; el filtro `if` va después.
+- Si no se lee fácil, usa un ciclo.
+
+@@ 7.1 | Unidad 7 · Errores | Excepciones: try, except, else, finally y raise
+## objetivos
+- Leer un traceback e identificar el tipo de error.
+- Manejar excepciones concretas con try/except.
+- Lanzar y definir excepciones propias.
+## teoria
+<p>Una <b>excepción</b> es un error que ocurre durante la ejecución. Si nadie la maneja, el programa se detiene y muestra un <b>traceback</b>: la secuencia de llamadas y, en la última línea, el tipo y el mensaje del error. Léelo de abajo hacia arriba.</p>
+<p><b>Excepciones frecuentes:</b> <code>NameError</code> (nombre inexistente), <code>TypeError</code> (operación con un tipo inválido), <code>ValueError</code> (tipo correcto, valor inválido, como <code>int("abc")</code>), <code>IndexError</code>, <code>KeyError</code>, <code>ZeroDivisionError</code>, <code>FileNotFoundError</code>.</p>
+<pre class="ex"><code>try:
+    # código que puede fallar
+except ValueError:
+    # si ocurrió un ValueError
+except (KeyError, IndexError) as e:
+    # varias excepciones; e contiene el detalle
+else:
+    # si NO hubo error
+finally:
+    # siempre (cerrar recursos)</code></pre>
+<ul>
+<li>Captura excepciones <b>concretas</b>. Un <code>except:</code> sin tipo oculta todos los errores, incluso los de programación.</li>
+<li><code>raise ValueError("mensaje")</code> lanza un error cuando detectas un dato inválido.</li>
+<li><b>Excepciones propias</b>: clases que heredan de <code>Exception</code>: <code>class SaldoInsuficienteError(Exception): pass</code>. Expresan errores del negocio con un nombre claro.</li>
+</ul>
+## anatomia
+try:
+    edad = int(texto)
+except ValueError:
+    edad = None
+>> try: ::: Bloque protegido.
+>> int(texto) ::: Puede lanzar ValueError si texto no es un entero.
+>> except ValueError: ::: Se ejecuta solo si ocurrió ese tipo de error.
+>> edad = None ::: Respuesta controlada: el programa sigue funcionando.
+## paso
+def dividir(a, b):
+    if b == 0:
+        raise ValueError("El divisor no puede ser cero")
+    return a / b
+
+try:
+    print(dividir(10, 4))
+    print(dividir(1, 0))
+except ValueError as e:
+    print("Error:", e)
+finally:
+    print("Fin del cálculo")
+>> 7 ::: dividir(10, 4) devuelve 2.5. ::: 2.5
+>> 8 ::: b == 0: raise lanza ValueError y salta al except. ::: —
+>> 9-10 ::: e contiene el mensaje del error. ::: Error: El divisor no puede ser cero
+>> 11-12 ::: finally se ejecuta siempre. ::: Fin del cálculo
+## errores
+!! except sin tipo
+try:
+    procesar()
+except:
+    pass
+:: Oculta cualquier error, incluso errores de escritura del propio código
+=> Captura el tipo concreto (`except ValueError:`) y nunca lo ignores en silencio.
+!! Envolver demasiado código en el try
+try:
+    # 50 líneas
+except ValueError:
+:: No se sabe qué línea falló
+=> El try debe contener solo la operación que puede fallar.
+## ejercicio
+### Conversión segura
+<p>Define <code>a_entero(texto)</code> que devuelva <code>int(texto)</code>, o <code>None</code> si el texto no es un entero válido (captura <code>ValueError</code>).</p>
+--- start
+def a_entero(texto):
+    ___
+
+
+print(a_entero("42"), a_entero("cuarenta"))
+--- solution
+def a_entero(texto):
+    try:
+        return int(texto)
+    except ValueError:
+        return None
+
+
+print(a_entero("42"), a_entero("cuarenta"))
+--- hint
+try: return int(texto) / except ValueError: return None
+--- tests
+a_entero("42") == 42 ::: Convierte un texto válido
+a_entero("cuarenta") is None ::: Devuelve None con un texto inválido
+"except ValueError" in __code ::: Captura ValueError específicamente
+## ejercicio
+### Excepción propia
+<p>Define <code>SaldoInsuficienteError</code> (hereda de <code>Exception</code>) y la función <code>retirar(saldo, monto)</code>: si el monto es mayor que el saldo, lanza <code>SaldoInsuficienteError</code>; si el monto es negativo o cero, lanza <code>ValueError</code>; si no, devuelve el nuevo saldo.</p>
+--- start
+class SaldoInsuficienteError(Exception):
+    pass
+
+
+def retirar(saldo, monto):
+    ___
+
+
+print(retirar(100000, 30000))
+--- solution
+class SaldoInsuficienteError(Exception):
+    pass
+
+
+def retirar(saldo, monto):
+    if monto <= 0:
+        raise ValueError("El monto debe ser positivo")
+    if monto > saldo:
+        raise SaldoInsuficienteError(f"Saldo insuficiente para retirar {monto}")
+    return saldo - monto
+
+
+print(retirar(100000, 30000))
+--- hint
+Dos validaciones con raise y, al final, return saldo - monto.
+--- tests
+retirar(100000, 30000) == 70000 ::: Un retiro válido devuelve el nuevo saldo
+_lanza(lambda: retirar(100, 500), SaldoInsuficienteError) ::: Lanza SaldoInsuficienteError si no alcanza
+_lanza(lambda: retirar(100, -5), ValueError) and _lanza(lambda: retirar(100, 0), ValueError) ::: Lanza ValueError con montos no positivos
+issubclass(SaldoInsuficienteError, Exception) ::: La excepción hereda de Exception
+## quiz
+? ¿Qué excepción produce `int("hola")`?
+- TypeError
+* ValueError
+- NameError
+= El tipo (str) es aceptado, pero el valor no representa un entero.
+? ¿Cuándo se ejecuta el bloque else de un try?
+* Cuando no ocurrió ninguna excepción
+- Siempre
+- Cuando ocurrió una excepción
+= finally se ejecuta siempre; else solo si no hubo error.
+? ¿Cómo se lanza un error propio?
+- throw Error()
+* raise MiError("mensaje")
+- error MiError
+= En Python se usa raise.
+## resumen
+- Traceback: léelo de abajo hacia arriba; la última línea dice el tipo y el mensaje.
+- `try` / `except Tipo` / `else` / `finally`. Captura excepciones concretas.
+- `raise` lanza errores; las excepciones propias heredan de `Exception`.
+
+@@ 8.1 | Unidad 8 · Módulos y archivos | Módulos y la biblioteca estándar
+## objetivos
+- Importar módulos y funciones específicas.
+- Usar math, random y datetime.
+- Organizar tu propio código en módulos.
+## teoria
+<p>Un <b>módulo</b> es un archivo <code>.py</code> con funciones, clases y variables que se pueden reutilizar. Python trae una <b>biblioteca estándar</b> enorme ("baterías incluidas") y existen miles de paquetes externos que se instalan con <code>pip install nombre</code> (por ejemplo <code>requests</code> o <code>pandas</code>).</p>
+<ul>
+<li><code>import math</code> → se usa como <code>math.sqrt(16)</code>.</li>
+<li><code>from math import sqrt, pi</code> → se usa directo: <code>sqrt(16)</code>.</li>
+<li><code>import datetime as dt</code> → alias para abreviar.</li>
+</ul>
+<p><b>Módulos esenciales:</b></p>
+<ul>
+<li><code>math</code>: <code>sqrt</code>, <code>pi</code>, <code>ceil</code>, <code>floor</code>.</li>
+<li><code>random</code>: <code>randint(1, 6)</code>, <code>choice(lista)</code>, <code>shuffle(lista)</code>. Con <code>random.seed(n)</code> los resultados se repiten (útil para pruebas).</li>
+<li><code>datetime</code>: <code>date.today()</code>, <code>date(2026, 12, 11)</code>, diferencias entre fechas (<code>timedelta</code>), formato con <code>strftime("%d/%m/%Y")</code>.</li>
+<li><code>statistics</code>: <code>mean</code>, <code>median</code>. <code>json</code>, <code>csv</code>, <code>os</code>, <code>pathlib</code> para datos y archivos.</li>
+</ul>
+<p><b>Tus propios módulos:</b> si guardas funciones en <code>utilidades.py</code>, desde otro archivo de la misma carpeta haces <code>from utilidades import calcular_total</code>. El bloque <code>if __name__ == "__main__":</code> ejecuta código solo cuando el archivo se corre directamente y no cuando se importa.</p>
+## anatomia
+from datetime import date
+>> from datetime ::: Desde el módulo datetime de la biblioteca estándar…
+>> import date ::: …trae solo la clase date, que se usa sin prefijo: date.today().
+## paso
+import math
+from datetime import date
+from statistics import mean
+
+print(math.sqrt(81), math.ceil(4.2))
+entrega = date(2026, 12, 20)
+inicio = date(2026, 12, 11)
+print((entrega - inicio).days, entrega.strftime("%d/%m/%Y"))
+print(mean([4.5, 3.5, 4.0]))
+>> 1-3 ::: Importa el módulo math, la clase date y la función mean. ::: —
+>> 5 ::: Raíz cuadrada y redondeo hacia arriba. ::: 9.0 5
+>> 6-8 ::: Restar fechas da un timedelta; .days son los días. Formato día/mes/año. ::: 9 20/12/2026
+>> 9 ::: Promedio con statistics. ::: 4.0
+## errores
+!! Usar la función sin el prefijo del módulo
+import math
+print(sqrt(9))
+:: NameError: name 'sqrt' is not defined
+=> Con `import math` se escribe `math.sqrt(9)`; o importa con `from math import sqrt`.
+!! Nombrar tu archivo igual que un módulo
+random.py
+:: import random carga tu archivo y fallan las funciones esperadas
+=> No nombres tus archivos como módulos de la biblioteca estándar.
+## ejercicio
+### Días para una entrega
+<p>Importa <code>date</code> desde <code>datetime</code>. Calcula en <code>dias</code> cuántos días hay entre <code>inicio</code> (1 de diciembre de 2026) y <code>entrega</code> (24 de diciembre de 2026), y guarda en <code>texto</code> la fecha de entrega con formato <code>24/12/2026</code>.</p>
+--- start
+___
+
+inicio = ___
+entrega = ___
+dias = ___
+texto = ___
+print(dias, texto)
+--- solution
+from datetime import date
+
+inicio = date(2026, 12, 1)
+entrega = date(2026, 12, 24)
+dias = (entrega - inicio).days
+texto = entrega.strftime("%d/%m/%Y")
+print(dias, texto)
+--- hint
+from datetime import date; date(2026, 12, 1); (entrega - inicio).days; strftime("%d/%m/%Y")
+--- tests
+dias == 23 ::: Hay 23 días entre las fechas
+texto == "24/12/2026" ::: La fecha tiene formato 24/12/2026
+"from datetime import date" in __code ::: Se importa date desde datetime
+## ejercicio
+### Dados reproducibles
+<p>Importa <code>random</code>, fija la semilla con <code>random.seed(7)</code> y guarda en <code>tiradas</code> una lista con 5 tiradas de un dado (<code>random.randint(1, 6)</code>) usando una comprensión.</p>
+--- start
+___
+
+tiradas = ___
+print(tiradas)
+--- solution
+import random
+
+random.seed(7)
+tiradas = [random.randint(1, 6) for _ in range(5)]
+print(tiradas)
+--- hint
+import random; random.seed(7); [random.randint(1, 6) for _ in range(5)]
+--- tests
+len(tiradas) == 5 and all(1 <= t <= 6 for t in tiradas) ::: 5 tiradas entre 1 y 6
+(lambda r: (r.seed(7), [r.randint(1, 6) for _ in range(5)])[1])(__import__("random")) == tiradas ::: Se usó la semilla 7
+## quiz
+? Tras `from math import sqrt`, ¿cómo se usa?
+* sqrt(16)
+- math.sqrt(16)
+- math(sqrt)(16)
+= from ... import trae el nombre directamente.
+? ¿Para qué sirve random.seed?
+- Para generar números más grandes
+* Para que la secuencia aleatoria se repita igual
+- Para ordenar listas
+= Una misma semilla produce los mismos resultados.
+? ¿Cómo se instala un paquete externo?
+* pip install nombre
+- import install nombre
+- python nombre
+= pip es el gestor de paquetes de Python.
+## resumen
+- `import modulo`, `from modulo import nombre`, `import modulo as alias`.
+- Biblioteca estándar: `math`, `random`, `datetime`, `statistics`, `json`, `csv`, `os`, `pathlib`.
+- Paquetes externos con `pip install`.
+- Tus módulos: archivos `.py`; `if __name__ == "__main__":` para el código de ejecución directa.
+
+@@ 8.2 | Unidad 8 · Módulos y archivos | Archivos de texto y CSV
+## objetivos
+- Leer y escribir archivos de texto con with open.
+- Procesar archivos línea por línea.
+- Leer y escribir datos tabulares con el módulo csv.
+## teoria
+<p><code>open(ruta, modo, encoding="utf-8")</code> abre un archivo. Modos: <code>"r"</code> leer (por defecto), <code>"w"</code> escribir (crea o <b>borra</b> el contenido), <code>"a"</code> agregar al final.</p>
+<p>Siempre con <code>with</code>: cierra el archivo automáticamente, incluso si ocurre un error.</p>
+<pre class="ex"><code>with open("notas.txt", "w", encoding="utf-8") as archivo:
+    archivo.write("Ana,4.5\n")</code></pre>
+<ul>
+<li><b>Escribir</b>: <code>archivo.write(texto)</code>; los saltos de línea <code>\n</code> se escriben de forma explícita.</li>
+<li><b>Leer todo</b>: <code>archivo.read()</code>. <b>Línea por línea</b>: <code>for linea in archivo:</code> (cada línea trae su <code>\n</code>; usa <code>.strip()</code>).</li>
+<li><code>encoding="utf-8"</code> evita problemas con tildes y eñes.</li>
+</ul>
+<p><b>CSV</b> (valores separados por comas) es el formato de intercambio de hojas de cálculo. El módulo <code>csv</code> maneja comillas y comas dentro de los datos:</p>
+<ul>
+<li><code>csv.DictReader(archivo)</code>: cada fila es un diccionario con los encabezados como claves. <b>Todos los valores son textos</b>: convierte los números.</li>
+<li><code>csv.writer(archivo).writerow([...])</code> escribe filas. Abre con <code>newline=""</code> al escribir CSV.</li>
+</ul>
+## anatomia
+with open("ventas.csv", encoding="utf-8") as f:
+    filas = list(csv.DictReader(f))
+>> with ::: Gestor de contexto: cierra el archivo al terminar el bloque.
+>> open("ventas.csv", encoding="utf-8") ::: Abre el archivo en modo lectura con codificación UTF-8.
+>> as f ::: Nombre de la variable que representa el archivo abierto.
+>> csv.DictReader(f) ::: Lee cada fila como un diccionario {encabezado: valor}.
+>> list( ) ::: Convierte las filas en una lista.
+## paso
+import csv
+
+with open("notas.csv", "w", newline="", encoding="utf-8") as f:
+    escritor = csv.writer(f)
+    escritor.writerow(["nombre", "nota"])
+    escritor.writerow(["Ana", 4.5])
+    escritor.writerow(["Luis", 2.8])
+
+with open("notas.csv", encoding="utf-8") as f:
+    for fila in csv.DictReader(f):
+        print(fila["nombre"], float(fila["nota"]) >= 3)
+>> 3-7 ::: Crea notas.csv con encabezado y dos filas. ::: archivo con 3 líneas
+>> 9 ::: Lo abre para leer. ::: —
+>> 10-11 ::: Cada fila es un diccionario; la nota llega como texto y se convierte. ::: Ana True / Luis False
+## errores
+!! Olvidar convertir los números del CSV
+total += fila["precio"]
+:: TypeError: unsupported operand type(s) for +=: 'int' and 'str'
+=> Los valores del CSV son textos: `total += float(fila["precio"])`.
+!! Abrir en modo "w" por error
+open("datos.txt", "w")
+:: Se borra el contenido anterior
+=> Para leer usa "r"; para agregar sin borrar, "a".
+!! Archivo inexistente
+open("no_existe.txt")
+:: FileNotFoundError: [Errno 2] No such file or directory
+=> Revisa la ruta o maneja la excepción con try/except.
+## ejercicio
+### Escribir y leer un archivo
+<p>Escribe en <code>tareas.txt</code> tres líneas (<code>Estudiar</code>, <code>Practicar</code>, <code>Descansar</code>) usando <code>with open</code> en modo <code>"w"</code>. Luego léelo y guarda en <code>tareas</code> una lista con las líneas sin el salto de línea.</p>
+--- start
+with open("tareas.txt", "w", encoding="utf-8") as f:
+    ___
+
+with open("tareas.txt", encoding="utf-8") as f:
+    tareas = ___
+
+print(tareas)
+--- solution
+with open("tareas.txt", "w", encoding="utf-8") as f:
+    f.write("Estudiar\n")
+    f.write("Practicar\n")
+    f.write("Descansar\n")
+
+with open("tareas.txt", encoding="utf-8") as f:
+    tareas = [linea.strip() for linea in f]
+
+print(tareas)
+--- hint
+f.write("Estudiar\n") para cada tarea; para leer: [linea.strip() for linea in f]
+--- tests
+tareas == ["Estudiar", "Practicar", "Descansar"] ::: Se leen las tres tareas sin saltos de línea
+open("tareas.txt", encoding="utf-8").read() == "Estudiar\nPracticar\nDescansar\n" ::: El archivo contiene las tres líneas
+"with open" in __code ::: Se usa with open
+## ejercicio
+### Total de un CSV
+<p>El archivo <code>ventas.csv</code> se crea al inicio. Léelo con <code>csv.DictReader</code> y acumula en <code>total</code> la suma de <code>cantidad × precio</code> de todas las filas (convierte los valores).</p>
+--- start
+import csv
+
+with open("ventas.csv", "w", newline="", encoding="utf-8") as f:
+    f.write("producto,cantidad,precio\nTeclado,2,120000\nMouse,5,45000\nMonitor,1,800000\n")
+
+total = 0
+with open("ventas.csv", encoding="utf-8") as f:
+    for fila in ___:
+        ___
+
+print(total)
+--- solution
+import csv
+
+with open("ventas.csv", "w", newline="", encoding="utf-8") as f:
+    f.write("producto,cantidad,precio\nTeclado,2,120000\nMouse,5,45000\nMonitor,1,800000\n")
+
+total = 0
+with open("ventas.csv", encoding="utf-8") as f:
+    for fila in csv.DictReader(f):
+        total += int(fila["cantidad"]) * int(fila["precio"])
+
+print(total)
+--- hint
+for fila in csv.DictReader(f): total += int(fila["cantidad"]) * int(fila["precio"])
+--- tests
+total == 1265000 ::: El total es 1265000
+"DictReader" in __code ::: Se usa csv.DictReader
+## quiz
+? ¿Qué hace el modo "w"?
+* Crea el archivo o borra su contenido para escribir
+- Agrega al final
+- Solo lee
+= Para agregar sin borrar se usa "a".
+? ¿Por qué usar with open?
+* Cierra el archivo automáticamente, incluso si hay errores
+- Hace que el archivo se lea más rápido
+- Es obligatorio en Python
+= Es la forma segura de trabajar con archivos.
+? ¿De qué tipo son los valores que entrega csv.DictReader?
+- Del tipo correcto automáticamente
+* Siempre textos (str)
+= Hay que convertir los números con int() o float().
+## resumen
+- `with open(ruta, modo, encoding="utf-8") as f:`; modos `r`, `w`, `a`.
+- `write`, `read`, recorrido línea por línea con `strip()`.
+- CSV: `csv.DictReader` (filas como diccionarios, valores de texto) y `csv.writer`.
+
+@@ 9.1 | Unidad 9 · Programación orientada a objetos | Clases y objetos
+## objetivos
+- Definir clases con atributos y métodos.
+- Crear objetos con __init__ y usar self.
+- Aplicar encapsulamiento, propiedades y herencia básica.
+## teoria
+<p>La <b>programación orientada a objetos</b> (POO) organiza el código alrededor de <b>objetos</b> que agrupan datos (atributos) y comportamiento (métodos). Una <b>clase</b> es el molde; cada <b>objeto</b> o <b>instancia</b> es un ejemplar concreto.</p>
+<pre class="ex"><code>class Producto:
+    def __init__(self, nombre, precio):
+        self.nombre = nombre      # atributo
+        self.precio = precio
+
+    def con_iva(self):            # método
+        return self.precio * 1.19
+
+teclado = Producto("Teclado", 120000)   # instancia</code></pre>
+<ul>
+<li><code>__init__</code>: el <b>constructor</b>; se ejecuta al crear el objeto e inicializa sus atributos.</li>
+<li><code>self</code>: el propio objeto. Es el primer parámetro de todo método y da acceso a sus atributos.</li>
+<li><code>__str__</code>: define cómo se muestra el objeto con print.</li>
+<li><b>Encapsulamiento</b>: un guion bajo (<code>self._saldo</code>) indica "uso interno". <code>@property</code> crea un atributo de solo lectura calculado.</li>
+<li><b>Herencia</b>: <code>class Estudiante(Persona):</code> reutiliza lo de Persona; <code>super().__init__(...)</code> llama al constructor del padre.</li>
+<li>Los nombres de clases van en <b>PascalCase</b>.</li>
+</ul>
+<p><b>Valida en el constructor</b>: un objeto que no puede existir en un estado inválido evita errores en todo el programa.</p>
+## anatomia
+class Cuenta:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+>> class Cuenta: ::: Define la clase Cuenta (PascalCase).
+>> def __init__ ::: Constructor: se ejecuta al crear cada cuenta.
+>> self ::: La cuenta que se está creando.
+>> titular, saldo=0 ::: Datos que se reciben al crearla; saldo es opcional.
+>> self.titular = titular ::: Crea el atributo titular del objeto con el valor recibido.
+## paso
+class Cuenta:
+    def __init__(self, titular, saldo=0):
+        self.titular = titular
+        self._saldo = saldo
+
+    def depositar(self, monto):
+        if monto <= 0:
+            raise ValueError("Monto inválido")
+        self._saldo += monto
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+c = Cuenta("Ana", 1000)
+c.depositar(500)
+print(c.titular, c.saldo)
+>> 14 ::: Crea el objeto: __init__ recibe self (el nuevo objeto), "Ana" y 1000. ::: _saldo = 1000
+>> 15 ::: Llama al método: Python pasa c como self. ::: _saldo = 1500
+>> 16 ::: saldo es una propiedad: se lee como atributo, sin paréntesis. ::: Ana 1500
+## errores
+!! Olvidar self en un método
+def depositar(monto):
+:: TypeError: depositar() takes 1 positional argument but 2 were given
+=> Todo método recibe self como primer parámetro.
+!! Usar el atributo sin self
+def depositar(self, monto):
+    saldo += monto
+:: UnboundLocalError o NameError
+=> Los atributos del objeto se acceden con `self.saldo`.
+!! Llamar el método sin paréntesis
+c.depositar
+:: No ejecuta nada
+=> Los métodos se llaman con paréntesis: `c.depositar(500)`.
+## ejercicio
+### Clase Producto
+<p>Define la clase <code>Producto</code> con <code>nombre</code>, <code>precio</code> y <code>stock</code>. El constructor lanza <code>ValueError</code> si el precio o el stock son negativos. Agrega el método <code>vender(cantidad)</code> (lanza <code>ValueError</code> si no hay stock suficiente y si no, lo descuenta), la propiedad <code>valor_inventario</code> (precio × stock) y <code>__str__</code> que devuelva <code>Teclado ($120000) x 5</code>.</p>
+--- start
+class Producto:
+    ___
+
+
+p = Producto("Teclado", 120000, 5)
+p.vender(2)
+print(p, p.valor_inventario)
+--- solution
+class Producto:
+    def __init__(self, nombre, precio, stock):
+        if precio < 0 or stock < 0:
+            raise ValueError("Precio y stock deben ser positivos")
+        self.nombre = nombre
+        self.precio = precio
+        self.stock = stock
+
+    def vender(self, cantidad):
+        if cantidad > self.stock:
+            raise ValueError("Stock insuficiente")
+        self.stock -= cantidad
+
+    @property
+    def valor_inventario(self):
+        return self.precio * self.stock
+
+    def __str__(self):
+        return f"{self.nombre} (${self.precio}) x {self.stock}"
+
+
+p = Producto("Teclado", 120000, 5)
+p.vender(2)
+print(p, p.valor_inventario)
+--- hint
+__init__ con validación, vender con raise, @property valor_inventario y __str__ con una f-string.
+--- tests
+str(Producto("Teclado", 120000, 5)) == "Teclado ($120000) x 5" ::: __str__ tiene el formato pedido
+(lambda q: (q.vender(2), q.stock)[1])(Producto("A", 10, 5)) == 3 ::: vender descuenta el stock
+_lanza(lambda: Producto("A", 10, 1).vender(5), ValueError) ::: vender lanza ValueError si no hay stock
+_lanza(lambda: Producto("A", -1, 1), ValueError) ::: El constructor rechaza precios negativos
+Producto("A", 1000, 3).valor_inventario == 3000 ::: valor_inventario es una propiedad (sin paréntesis)
+## ejercicio
+### Herencia
+<p>Define <code>Persona</code> (con <code>nombre</code> y el método <code>presentarse()</code> que devuelve <code>"Soy Ana"</code>) y <code>Estudiante(Persona)</code>, que además recibe <code>carrera</code>, llama a <code>super().__init__</code> y redefine <code>presentarse()</code> para devolver <code>"Soy Ana, estudiante de Sistemas"</code>.</p>
+--- start
+class Persona:
+    ___
+
+
+class Estudiante(Persona):
+    ___
+
+
+print(Estudiante("Ana", "Sistemas").presentarse())
+--- solution
+class Persona:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def presentarse(self):
+        return f"Soy {self.nombre}"
+
+
+class Estudiante(Persona):
+    def __init__(self, nombre, carrera):
+        super().__init__(nombre)
+        self.carrera = carrera
+
+    def presentarse(self):
+        return f"{super().presentarse()}, estudiante de {self.carrera}"
+
+
+print(Estudiante("Ana", "Sistemas").presentarse())
+--- hint
+En Estudiante: super().__init__(nombre) y en presentarse puedes reutilizar super().presentarse().
+--- tests
+Persona("Luis").presentarse() == "Soy Luis" ::: Persona se presenta
+Estudiante("Ana", "Sistemas").presentarse() == "Soy Ana, estudiante de Sistemas" ::: Estudiante redefine presentarse
+issubclass(Estudiante, Persona) and Estudiante("Ana", "X").nombre == "Ana" ::: Estudiante hereda de Persona y usa su constructor
+"super()" in __code ::: Se usa super()
+## quiz
+? ¿Qué es self?
+* El objeto sobre el que se ejecuta el método
+- La clase
+- Una palabra para comentar
+= Python lo pasa automáticamente al llamar obj.metodo().
+? ¿Cuándo se ejecuta __init__?
+- Al importar el archivo
+* Al crear cada objeto
+- Al mostrarlo con print
+= Es el constructor.
+? ¿Qué hace super().__init__(nombre) en una clase hija?
+* Ejecuta el constructor de la clase padre
+- Crea una clase nueva
+- Borra los atributos
+= Reutiliza la inicialización del padre.
+## resumen
+- `class Nombre:` (PascalCase); `__init__` construye; `self` es el objeto.
+- Atributos `self.x`; métodos con `self` como primer parámetro; `__str__` para print.
+- `_atributo` = interno; `@property` para valores calculados de solo lectura.
+- Herencia: `class Hija(Padre)` + `super()`.
+
+@@ 9.2 | Unidad 9 · Programación orientada a objetos | Proyecto integrador: gestión de notas con archivos
+## objetivos
+- Integrar clases, colecciones, funciones, excepciones y archivos.
+- Diseñar un pequeño sistema con responsabilidades separadas.
+- Generar un reporte a partir de datos de un archivo CSV.
+## teoria
+<p><b>Enunciado:</b> una institución guarda las notas en un archivo CSV con columnas <code>nombre,nota1,nota2,nota3</code>. Construye un sistema que las cargue, calcule resultados y genere un reporte.</p>
+<p><b>Diseño (una responsabilidad por pieza):</b></p>
+<ol>
+<li><b>Clase <code>Estudiante</code></b>: atributos <code>nombre</code> y <code>notas</code> (lista de float). El constructor lanza <code>ValueError</code> si alguna nota está fuera de 0 a 5. Propiedad <code>promedio</code> (redondeado a 2 decimales) y propiedad <code>aprobado</code> (promedio ≥ 3).</li>
+<li><b>Clase <code>Curso</code></b>: guarda una lista de estudiantes. Métodos:
+  <ul><li><code>cargar_csv(ruta)</code>: lee el archivo con <code>csv.DictReader</code>, crea un Estudiante por fila y lo agrega.</li>
+  <li><code>mejor()</code>: devuelve el estudiante con mayor promedio.</li>
+  <li><code>resumen()</code>: devuelve <code>{"total": n, "aprobados": n, "promedio_curso": x}</code> (promedio de los promedios, 2 decimales).</li>
+  <li><code>guardar_reporte(ruta)</code>: escribe un archivo de texto con una línea por estudiante: <code>Ana: 4.43 (Aprobado)</code>.</li></ul></li>
+</ol>
+<p>Trabaja en orden: primero <code>Estudiante</code> y pruébalo; luego cada método de <code>Curso</code>. Las pruebas automáticas revisan cada pieza por separado, como en un equipo profesional.</p>
+## anatomia
+self.estudiantes.append(Estudiante(fila["nombre"], [float(fila[k]) for k in ("nota1", "nota2", "nota3")]))
+>> self.estudiantes.append( ::: Agrega un elemento a la lista del curso.
+>> Estudiante( ::: Crea un objeto Estudiante…
+>> fila["nombre"] ::: …con el nombre de la fila del CSV…
+>> [float(fila[k]) for k in (...)] ::: …y una lista con las tres notas convertidas a float (comprensión).
+## sinejecutar
+sí
+## paso
+curso = Curso()
+curso.cargar_csv("notas.csv")
+print(curso.mejor().nombre)
+print(curso.resumen())
+curso.guardar_reporte("reporte.txt")
+>> 1 ::: Crea un curso vacío. ::: estudiantes = []
+>> 2 ::: Lee el CSV y crea un Estudiante por fila. ::: 3 estudiantes
+>> 3 ::: El de mayor promedio. ::: Ana
+>> 4 ::: Estadísticas del curso. ::: {'total': 3, 'aprobados': 2, ...}
+>> 5 ::: Escribe el reporte línea por línea. ::: reporte.txt
+## errores
+!! Notas leídas como texto
+Estudiante(fila["nombre"], [fila["nota1"], fila["nota2"]])
+:: TypeError al calcular el promedio (sumar textos)
+=> Convierte cada nota con `float()`.
+!! Calcular el promedio en varios lugares
+:: Si cambia la regla de redondeo, hay que corregir en todas partes
+=> Una sola propiedad `promedio` en Estudiante, reutilizada por Curso.
+## ejercicio
+### Sistema de notas
+<p>Implementa <code>Estudiante</code> y <code>Curso</code> según el enunciado. El archivo de prueba se crea al inicio del código.</p>
+--- start
+import csv
+
+with open("notas.csv", "w", encoding="utf-8") as f:
+    f.write("nombre,nota1,nota2,nota3\nAna,4.5,3.8,5.0\nLuis,2.5,3.0,2.0\nSara,3.5,4.0,3.2\n")
+
+
+class Estudiante:
+    ___
+
+
+class Curso:
+    ___
+
+
+curso = Curso()
+curso.cargar_csv("notas.csv")
+print(curso.mejor().nombre, curso.resumen())
+curso.guardar_reporte("reporte.txt")
+print(open("reporte.txt", encoding="utf-8").read())
+--- solution
+import csv
+
+with open("notas.csv", "w", encoding="utf-8") as f:
+    f.write("nombre,nota1,nota2,nota3\nAna,4.5,3.8,5.0\nLuis,2.5,3.0,2.0\nSara,3.5,4.0,3.2\n")
+
+
+class Estudiante:
+    def __init__(self, nombre, notas):
+        if any(not 0 <= n <= 5 for n in notas):
+            raise ValueError("Las notas deben estar entre 0 y 5")
+        self.nombre = nombre
+        self.notas = list(notas)
+
+    @property
+    def promedio(self):
+        return round(sum(self.notas) / len(self.notas), 2)
+
+    @property
+    def aprobado(self):
+        return self.promedio >= 3
+
+
+class Curso:
+    def __init__(self):
+        self.estudiantes = []
+
+    def cargar_csv(self, ruta):
+        with open(ruta, encoding="utf-8") as f:
+            for fila in csv.DictReader(f):
+                notas = [float(fila[k]) for k in ("nota1", "nota2", "nota3")]
+                self.estudiantes.append(Estudiante(fila["nombre"], notas))
+
+    def mejor(self):
+        return max(self.estudiantes, key=lambda e: e.promedio)
+
+    def resumen(self):
+        total = len(self.estudiantes)
+        aprobados = sum(1 for e in self.estudiantes if e.aprobado)
+        promedio = round(sum(e.promedio for e in self.estudiantes) / total, 2)
+        return {"total": total, "aprobados": aprobados, "promedio_curso": promedio}
+
+    def guardar_reporte(self, ruta):
+        with open(ruta, "w", encoding="utf-8") as f:
+            for e in self.estudiantes:
+                estado = "Aprobado" if e.aprobado else "Reprobado"
+                f.write(f"{e.nombre}: {e.promedio:.2f} ({estado})\n")
+
+
+curso = Curso()
+curso.cargar_csv("notas.csv")
+print(curso.mejor().nombre, curso.resumen())
+curso.guardar_reporte("reporte.txt")
+print(open("reporte.txt", encoding="utf-8").read())
+--- hint
+Empieza por Estudiante (constructor con validación y dos @property). En Curso: lista en __init__, DictReader en cargar_csv, max con key en mejor, conteos en resumen y una f-string por línea en guardar_reporte.
+--- tests
+Estudiante("X", [4.5, 3.8, 5.0]).promedio == 4.43 ::: Estudiante.promedio redondea a 2 decimales
+Estudiante("X", [3, 3, 3]).aprobado is True and Estudiante("Y", [2, 3, 2]).aprobado is False ::: Estudiante.aprobado funciona
+_lanza(lambda: Estudiante("X", [6, 3, 3]), ValueError) ::: Rechaza notas fuera de 0 a 5
+(lambda c: (c.cargar_csv("notas.csv"), len(c.estudiantes) == 3 and c.estudiantes[0].nombre == "Ana" and c.estudiantes[1].notas == [2.5, 3.0, 2.0])[1])(Curso()) ::: cargar_csv crea 3 estudiantes con notas numéricas
+(lambda c: (c.cargar_csv("notas.csv"), c.mejor().nombre == "Ana")[1])(Curso()) ::: mejor() devuelve a Ana
+(lambda c: (c.cargar_csv("notas.csv"), c.resumen() == {"total": 3, "aprobados": 2, "promedio_curso": 3.5})[1])(Curso()) ::: resumen() es correcto
+(lambda c: (c.cargar_csv("notas.csv"), c.guardar_reporte("r2.txt"), open("r2.txt", encoding="utf-8").read().splitlines() == ["Ana: 4.43 (Aprobado)", "Luis: 2.50 (Reprobado)", "Sara: 3.57 (Aprobado)"])[2])(Curso()) ::: guardar_reporte escribe una línea por estudiante con el formato pedido
+## quiz
+? ¿Por qué el promedio es una propiedad de Estudiante y no un cálculo en Curso?
+* Para tener una sola fuente de verdad que todos reutilizan
+- Porque Python lo exige
+- Para que sea más lento
+= Si la regla cambia, se corrige en un solo lugar.
+? ¿Qué hace `max(self.estudiantes, key=lambda e: e.promedio)`?
+* Devuelve el estudiante con mayor promedio
+- Devuelve el promedio más alto
+- Ordena la lista
+= key indica el criterio; max devuelve el elemento completo.
+? ¿Qué falta si al sumar notas del CSV aparece un TypeError?
+* Convertir las notas con float()
+- Usar with open
+- Cerrar el archivo
+= csv entrega textos.
+## resumen
+- Diseña con responsabilidades separadas: Estudiante (datos y reglas) y Curso (colección, carga, reporte).
+- Combina clases, propiedades, comprensiones, excepciones, csv y archivos.
+- Prueba cada pieza por separado.
+- Completaste el curso de Python. Siguiente curso: Java.
+
+</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
@@ -6290,7 +8510,8 @@ const COURSES = [
     intro: "Aprende a construir páginas web bien estructuradas: documentos, texto, enlaces, imágenes, tablas, formularios validados, semántica y accesibilidad. Cada ejercicio se ve en vivo en la vista previa. Al final construyes tu portafolio profesional, que diseñarás en el curso de CSS." },
   { k: "css", n: "Diseño y maquetación web", lang: "CSS", on: true, mode: "css", d: "Selectores, modelo de caja, Flexbox, Grid y diseño responsivo.",
     intro: "Aprende a diseñar páginas profesionales: selectores, cascada, color, tipografía, modelo de caja, posicionamiento, Flexbox, Grid, diseño responsivo, variables y estados. Cada ejercicio trae su HTML listo: tú escribes el CSS y ves el resultado en vivo. Al final diseñas el portafolio del curso de HTML." },
-  { k: "py", n: "Programación con Python", lang: "Python", on: false, d: "Fundamentos aplicados a datos, archivos y automatización." },
+  { k: "py", n: "Programación con Python", lang: "Python", on: true, mode: "python", d: "Fundamentos aplicados a datos, archivos y automatización.",
+    intro: "Aprende Python de forma completa: tipos, cadenas, decisiones, ciclos, funciones, listas, tuplas, conjuntos, diccionarios, comprensiones, excepciones, módulos, archivos CSV y programación orientada a objetos. El código se ejecuta en el navegador (la primera vez tarda unos segundos en cargar). Al final construyes un sistema de notas con clases y archivos." },
   { k: "java", n: "Programación orientada a objetos", lang: "Java", on: false, d: "Tipos, clases, herencia, colecciones y arquitectura por capas." },
 ];
 
@@ -6475,8 +8696,86 @@ function runJS(code, tests) {
     w.postMessage({ code, tests });
   });
 }
+const PYURL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+let pyP = null;
+function pyLoad() {
+  if (pyP) return pyP;
+  pyP = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = PYURL + "pyodide.js";
+    s.onload = async () => { try { res(await loadPyodide({ indexURL: PYURL })); } catch (e) { rej(e); } };
+    s.onerror = () => rej(new Error("No se pudo descargar Python. Revisa tu conexión a internet."));
+    document.head.appendChild(s);
+  });
+  pyP.catch(() => { pyP = null; });
+  return pyP;
+}
+const PYRUN = [
+  "import sys, io, json, traceback",
+  "_ns = {'__name__': '__main__'}",
+  "def _lanza(f, e=Exception):",
+  "    try:",
+  "        f()",
+  "    except e:",
+  "        return True",
+  "    except Exception:",
+  "        return False",
+  "    return False",
+  "_ns['_lanza'] = _lanza",
+  "_ns['__code'] = _CODE",
+  "_ns['input'] = lambda p='': (print(p, end=''), '')[1]",
+  "_buf = io.StringIO()",
+  "_old = sys.stdout",
+  "sys.stdout = _buf",
+  "_err = None",
+  "try:",
+  "    exec(compile(_CODE, 'main.py', 'exec'), _ns)",
+  "except BaseException as _e:",
+  "    _tb = [f for f in traceback.extract_tb(_e.__traceback__) if f.filename == 'main.py']",
+  "    _ln = (' (línea %d)' % _tb[-1].lineno) if _tb else ''",
+  "    _err = ''.join(traceback.format_exception_only(type(_e), _e)).strip() + _ln",
+  "finally:",
+  "    sys.stdout = _old",
+  "_out = _buf.getvalue()",
+  "_ns['__out'] = _out",
+  "_res = []",
+  "for _t in _TESTS:",
+  "    try:",
+  "        _res.append(bool(eval(_t, _ns)))",
+  "    except Exception:",
+  "        _res.append(False)",
+  "json.dumps({'out': _out, 'err': _err, 'res': _res})",
+].join("\n");
+async function runPy(code, tests) {
+  let py;
+  try { py = await pyLoad(); } catch (e) { return { logs: [], err: e.message, res: tests.map(() => false) }; }
+  py.globals.set("_CODE", code);
+  py.globals.set("_TESTS", py.toPy(tests));
+  const r = JSON.parse(py.runPython(PYRUN));
+  return { logs: r.out ? r.out.replace(/\n$/, "").split("\n") : [], err: r.err, res: r.res };
+}
+function explainPy(err) {
+  let m;
+  if ((m = err.match(/NameError: name '(\w+)' is not defined/))) return `Se usó «${m[1]}», pero no existe en ese punto. Revisa la ortografía (mayúsculas cuentan), que se haya creado antes y, si es un texto, que esté entre comillas.`;
+  if (/IndentationError|expected an indented block|unindent/.test(err)) return "Error de sangría: el bloque de un if, for, while, def o class debe ir con 4 espacios, y todas sus líneas alineadas igual.";
+  if (/expected ':'/.test(err)) return "Falta el signo de dos puntos (:) al final de la línea de control (if, elif, else, for, while, def, class).";
+  if (/SyntaxError/.test(err)) return "Error de sintaxis: revisa comillas y paréntesis sin cerrar, dos puntos al final de if/for/def y que uses == para comparar.";
+  if (/can only concatenate str|unsupported operand type/.test(err)) return "Se combinaron tipos incompatibles (por ejemplo, texto con número). Convierte con int(), float() o str(), o usa una f-string.";
+  if (/missing \d+ required positional argument/.test(err)) return "Se llamó una función (o se creó un objeto) con menos argumentos de los que necesita.";
+  if (/takes \d+ positional argument/.test(err)) return "Se enviaron más argumentos de los que recibe la función. En los métodos, revisa que el primer parámetro sea self.";
+  if (/ZeroDivisionError/.test(err)) return "Se intentó dividir entre cero.";
+  if (/IndexError/.test(err)) return "Se pidió una posición que no existe. Los índices van de 0 a len(lista) - 1.";
+  if (/KeyError/.test(err)) return "Se buscó en un diccionario una clave que no existe. Usa .get(clave, valor_por_defecto) o verifica con in.";
+  if (/ValueError: invalid literal for int/.test(err)) return "El texto no representa un número entero. Si tiene decimales usa float(); si puede ser inválido, maneja el error con try/except.";
+  if (/AttributeError/.test(err)) return "Ese valor no tiene el atributo o método escrito después del punto. Revisa el nombre y el tipo del valor.";
+  if (/UnboundLocalError/.test(err)) return "Se modificó dentro de la función una variable de afuera. Recíbela como parámetro y devuelve el resultado.";
+  if (/FileNotFoundError/.test(err)) return "El archivo no existe en esa ruta.";
+  if (/No se pudo descargar Python/.test(err)) return "Python se ejecuta en el navegador y necesita descargarse la primera vez. Verifica tu conexión y vuelve a intentar.";
+  return "";
+}
 function explain(err) {
   if (!err) return "";
+  if (cur && cur.C.k === "py") return explainPy(err);
   let m;
   if (/Tiempo agotado/.test(err)) return "Es probable que haya un ciclo infinito: revisa que la condición del while o del for llegue a ser falsa (unidad 4).";
   if ((m = err.match(/ReferenceError: (\S+) is not defined/))) return `Se usó «${m[1]}», pero no existe en ese punto. Revisa la ortografía (mayúsculas y minúsculas cuentan), que esté declarado antes y que no esté fuera de su alcance. Si es un texto, va entre comillas.`;
@@ -6503,7 +8802,7 @@ function renderTema(T) {
   const C = T.C, isHtml = C.k === "html" || C.k === "css";
   MODE = C.mode;
   const i = C.topics.indexOf(T), prev = C.topics[i - 1], next = C.topics[i + 1];
-  const runnable = isHtml || /console\.log/.test(T.pas.code);
+  const runnable = !T.sinejecutar && (isHtml || (C.k === "py" ? /print\(/.test(T.pas.code) : /console\.log/.test(T.pas.code)));
   const three = T.pas.rows.some(r => r.length > 2);
   $("#doc").innerHTML = `
     <div class="crumb"><button class="btn menu-btn" id="menu">☰ Pénsum</button><a href="#curso-${C.k}">${C.n}</a><span>›</span><span>${esc(T.unit)}</span></div>
@@ -6559,7 +8858,7 @@ function renderTema(T) {
   if (runnable && isHtml) $("#exrun").addEventListener("click", () => { const f = $("#exprev"); f.style.display = "block"; frame(f, C.k === "css" ? cssDoc(T.demo, T.pas.code) : T.pas.code); });
   else if (runnable) $("#exrun").addEventListener("click", async () => {
     const o = $("#exout"); o.style.display = "block"; o.textContent = "Ejecutando…";
-    const r = await runJS(T.pas.code, []);
+    const r = C.k === "py" ? await runPy(T.pas.code, []) : await runJS(T.pas.code, []);
     o.textContent = r.logs.join("\n") + (r.err ? (r.logs.length ? "\n" : "") + "✖ " + r.err : "") || "(sin salida)";
   });
   $(".etabs").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) openEx(+b.dataset.e); });
@@ -6573,13 +8872,15 @@ function renderTema(T) {
   const ta = $("#code");
   cm = null;
   if (window.CodeMirror) {
-    cm = CodeMirror.fromTextArea(ta, { lineNumbers: true, theme: "tc", mode: C.mode, indentUnit: 2, tabSize: 2, autoCloseBrackets: true, matchBrackets: true,
-      extraKeys: { "Ctrl-Enter": () => run(false), "Cmd-Enter": () => run(false), "Shift-Ctrl-Enter": () => run(true), "Shift-Cmd-Enter": () => run(true), Tab: c => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("  ") } });
+    const ind = C.k === "py" ? 4 : 2;
+    cm = CodeMirror.fromTextArea(ta, { lineNumbers: true, theme: "tc", mode: C.mode, indentUnit: ind, tabSize: ind, autoCloseBrackets: true, matchBrackets: true,
+      extraKeys: { "Ctrl-Enter": () => run(false), "Cmd-Enter": () => run(false), "Shift-Ctrl-Enter": () => run(true), "Shift-Cmd-Enter": () => run(true), Tab: c => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection(" ".repeat(ind)) } });
     cm.on("change", onEdit);
   } else {
     ta.addEventListener("input", onEdit);
     ta.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("  ", ta.selectionStart, ta.selectionEnd, "end"); onEdit(); } if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(e.shiftKey); } });
   }
+  if (C.k === "py") { stat("Cargando Python…"); pyLoad().then(() => { if (cur === T && /^(Cargando.*)?$/.test($("#stat").textContent)) stat("Python listo"); }, () => stat("Python no disponible")); }
   const firstOpen = T.ex.findIndex((e, k) => !P.ex[exKey(T, k)]);
   openEx(firstOpen < 0 ? 0 : firstOpen);
   tstate();
@@ -6631,6 +8932,9 @@ async function run(check) {
   if ($("#prev")) {
     const f = await frame($("#prev"), previewDoc(T.C, E, code));
     r = { res: check ? await frameTests(f, E.tests.map(t => t.e), code) : [] };
+  } else if (T.C.k === "py") {
+    if (!pyP) stat("Cargando Python…");
+    r = await runPy(code, check ? E.tests.map(t => t.e) : []);
   } else {
     r = await runJS(code, check ? E.tests.map(t => t.e) : []);
   }
