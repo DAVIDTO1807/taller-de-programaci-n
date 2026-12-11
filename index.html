@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
   <a class="brand" href="#cursos"><i></i>Taller de Código</a>
   <nav class="nav" aria-label="Principal">
     <a href="#cursos" id="n-cursos">Cursos</a>
-    <a href="#curso-js" id="n-js">JavaScript</a>
+    <span id="ncourses" style="display:contents"></span>
     <a href="taller.html">Laboratorio</a>
     <a href="taller.html#glosario">Glosario</a>
   </nav>
@@ -191,6 +191,7 @@ td.r{white-space:nowrap}td.r code{white-space:nowrap}
 .cm-s-tc .CodeMirror-linenumber{color:#5b6670}.cm-s-tc .CodeMirror-cursor{border-left:2px solid #ff5446}
 .cm-s-tc .CodeMirror-selected,.cm-s-tc.CodeMirror-focused .CodeMirror-selected{background:#2c3a48}
 .cm-keyword{color:#ff7b72}.cm-string,.cm-string-2{color:#a5d6ff}.cm-number{color:#79c0ff}.cm-comment{color:#7d8a94;font-style:italic}.cm-def,.cm-variable-2{color:#d2a8ff}.cm-property{color:#7ee0b5}.cm-atom,.cm-builtin{color:#ffa657}.cm-operator{color:#ff9e8a}
+.cm-tag{color:#7ee787}.cm-attribute{color:#ffb86b}.cm-meta,.cm-qualifier{color:#9eabb5}
 .cm-s-tc .CodeMirror-matchingbracket{color:#fff!important;background:#3b4a58}
 .out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid #262c31;min-height:170px}
 .out>div{padding:10px 14px;overflow:auto;max-height:320px}
@@ -203,6 +204,9 @@ td.r{white-space:nowrap}td.r code{white-space:nowrap}
 #tests li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #262c31;font-size:14px}
 #tests .ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#2a3036;color:#9eabb5}
 #tests .ok .ic{background:#163a26;color:#6fe3a0}#tests .no .ic{background:#3a2222;color:#ff8a80}
+.pv{padding:10px 0 0!important}.pv h4{padding:0 14px}
+#prev{width:100%;height:280px;border:0;background:#fff;display:block}
+.exprev{display:none;flex:1 1 100%;width:100%;height:240px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-top:6px}
 .note{margin:8px 0 0;padding:10px 12px;border-radius:8px;font-size:14px}
 .note.tip{background:#3a3420;color:#ffe9a8}.note.win{background:#163a26;color:#c9f5dc}
 .note code{background:#00000040;padding:1px 4px;border-radius:4px}
@@ -2785,9 +2789,1627 @@ curso[0].nombre === "Ana" && curso.length === 3 ::: Los datos originales no se m
 - Completaste los fundamentos de programación. El siguiente curso: HTML.
 
 </script>
+<script type="text/plain" id="c-html">
+@@ 1.1 | Unidad 1 · Fundamentos de la web | Cómo funciona la web: navegador, servidor y HTML
+## objetivos
+- Explicar qué ocurre desde que escribes una dirección hasta que ves la página.
+- Diferenciar el papel de HTML, CSS y JavaScript.
+- Escribir tu primer elemento HTML y verlo en el navegador.
+## teoria
+<p><b>La web</b> funciona como un intercambio de pedidos y respuestas:</p>
+<ol>
+<li>Escribes una <b>URL</b> (dirección), por ejemplo <code>https://www.sena.edu.co/inicio.html</code>. Tiene un <b>protocolo</b> (<code>https</code>), un <b>dominio</b> (<code>www.sena.edu.co</code>) y una <b>ruta</b> (<code>/inicio.html</code>).</li>
+<li>El <b>navegador</b> (Chrome, Edge, Firefox) envía una <b>petición</b> al <b>servidor</b>, un computador que guarda los archivos del sitio.</li>
+<li>El servidor <b>responde</b> con un archivo HTML.</li>
+<li>El navegador lee el HTML, descarga lo que este indique (estilos, imágenes, scripts) y <b>dibuja</b> la página.</li>
+</ol>
+<p>Una página web se construye con tres lenguajes, cada uno con una responsabilidad:</p>
+<ul>
+<li><b>HTML</b> (HyperText Markup Language): la <b>estructura y el significado</b> del contenido: esto es un título, esto un párrafo, esto un formulario. Es un lenguaje de <b>marcado</b>, no de programación: no hace cálculos ni toma decisiones.</li>
+<li><b>CSS</b>: la <b>presentación</b>: colores, tamaños, posiciones (curso 3).</li>
+<li><b>JavaScript</b>: el <b>comportamiento</b>: responder a clics, validar, cambiar contenido (curso 1).</li>
+</ul>
+<p>Analogía: en una casa, HTML es la estructura (muros, puertas), CSS es la pintura y la decoración, y JavaScript es la instalación eléctrica que hace que las cosas funcionen.</p>
+<p>En esta plataforma, lo que escribes en el editor se dibuja en la <b>Vista previa</b>, igual que lo haría el navegador.</p>
+## anatomia
+<h1>Bienvenidos</h1>
+>> <h1> ::: Etiqueta de apertura: indica que empieza un encabezado de nivel 1 (el título principal).
+>> Bienvenidos ::: Contenido: el texto que verá la persona.
+>> </h1> ::: Etiqueta de cierre: igual a la de apertura, con una barra /. Indica dónde termina.
+>> Todo junto ::: Apertura + contenido + cierre forman un elemento HTML.
+## paso
+<h1>Mi primera página</h1>
+<p>Hola, web.</p>
+>> 1 ::: El navegador lee <h1>: sabe que lo que sigue es un título principal y lo muestra grande y en negrita. ::: Título visible
+>> 2 ::: Lee <p>: es un párrafo; lo muestra como texto normal debajo del título. ::: Párrafo visible
+>> Fin ::: No hay más contenido: la página queda dibujada. ::: Página completa
+## errores
+!! Olvidar cerrar la etiqueta
+<h1>Bienvenidos
+<p>Texto</p>
+:: El párrafo también se ve como título, grande y en negrita
+=> Todo elemento que se abre se cierra: `<h1>Bienvenidos</h1>`.
+!! Cerrar sin la barra
+<h1>Bienvenidos<h1>
+:: Se crean dos títulos y el resto de la página se ve como título
+=> La etiqueta de cierre lleva barra: `</h1>`.
+## ejercicio
+### Tu primer elemento
+<p>Escribe un encabezado principal <code>h1</code> que diga exactamente <code>Hola, web</code>.</p>
+--- start
+<h1>___</h1>
+--- solution
+<h1>Hola, web</h1>
+--- hint
+Reemplaza ___ por Hola, web. Las etiquetas ya están escritas.
+--- tests
+d.querySelector("h1")?.textContent.trim() === "Hola, web" ::: Hay un h1 con el texto "Hola, web"
+## ejercicio
+### Título y párrafo
+<p>Debajo del título agrega un párrafo (<code>&lt;p&gt;</code>) que diga <code>Estoy aprendiendo HTML.</code></p>
+--- start
+<h1>Mi página</h1>
+___
+--- solution
+<h1>Mi página</h1>
+<p>Estoy aprendiendo HTML.</p>
+--- hint
+Un párrafo se escribe <p>texto</p>.
+--- tests
+d.querySelector("p")?.textContent.trim() === "Estoy aprendiendo HTML." ::: Hay un párrafo con el texto pedido
+d.querySelector("h1") && d.querySelector("h1").compareDocumentPosition(d.querySelector("p")) & 4 ::: El párrafo está debajo del título
+## quiz
+? ¿Cuál es la responsabilidad de HTML?
+* La estructura y el significado del contenido
+- Los colores y la decoración
+- El comportamiento y los cálculos
+= Presentación = CSS; comportamiento = JavaScript.
+? ¿Quién dibuja la página a partir del HTML?
+- El servidor
+* El navegador
+- El dominio
+= El servidor entrega el archivo; el navegador lo interpreta y lo dibuja.
+? En `https://www.ejemplo.com/contacto.html`, ¿qué es `/contacto.html`?
+- El protocolo
+- El dominio
+* La ruta
+= Protocolo: https. Dominio: www.ejemplo.com. Ruta: /contacto.html.
+## resumen
+- El navegador pide la página al servidor, recibe el HTML y la dibuja.
+- **HTML** = estructura y significado; **CSS** = presentación; **JavaScript** = comportamiento.
+- HTML es un lenguaje de marcado: describe el contenido, no hace cálculos.
+- Un elemento = etiqueta de apertura + contenido + etiqueta de cierre.
+
+@@ 1.2 | Unidad 1 · Fundamentos de la web | Elementos, etiquetas y atributos
+## objetivos
+- Identificar las partes de un elemento HTML.
+- Usar atributos para dar información adicional.
+- Anidar elementos correctamente y reconocer los elementos vacíos.
+## teoria
+<p><b>Elemento:</b> la unidad básica de HTML. Normalmente tiene etiqueta de apertura, contenido y etiqueta de cierre.</p>
+<p><b>Atributo:</b> información extra que se escribe <b>dentro de la etiqueta de apertura</b>, con la forma <code>nombre="valor"</code>. Un elemento puede tener varios atributos separados por espacios. Ejemplos: <code>href</code> (destino de un enlace), <code>src</code> (archivo de una imagen), <code>id</code> (identificador único), <code>class</code> (grupo para dar estilo), <code>lang</code> (idioma).</p>
+<p><b>Anidamiento:</b> un elemento puede contener otros. La regla: <b>se cierra primero el último que se abrió</b>, como cajas dentro de cajas.</p>
+<pre class="ex"><code>&lt;p&gt;Esto es &lt;strong&gt;importante&lt;/strong&gt;.&lt;/p&gt;   ✔ correcto
+&lt;p&gt;Esto es &lt;strong&gt;importante.&lt;/p&gt;&lt;/strong&gt;   ✘ cruzado</code></pre>
+<p>Al elemento que contiene se le llama <b>padre</b> y al contenido, <b>hijo</b>. Esa relación forma un árbol llamado <b>DOM</b> (Document Object Model), que es lo que el navegador construye en memoria y lo que JavaScript manipula.</p>
+<p><b>Elementos vacíos:</b> no tienen contenido ni etiqueta de cierre, por ejemplo <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code> (salto de línea), <code>&lt;hr&gt;</code> (línea divisoria), <code>&lt;meta&gt;</code> e <code>&lt;input&gt;</code>.</p>
+<p>HTML no distingue mayúsculas en las etiquetas, pero la convención profesional es escribirlas siempre en <b>minúscula</b> y los valores de atributos <b>entre comillas dobles</b>.</p>
+## anatomia
+<a href="https://sena.edu.co" target="_blank">Ir al SENA</a>
+>> <a ::: Inicio de la etiqueta de apertura del elemento a (enlace, de anchor, "ancla").
+>> href="https://sena.edu.co" ::: Atributo href: la dirección a la que lleva el enlace. Nombre, igual y valor entre comillas.
+>> target="_blank" ::: Segundo atributo: abre el destino en una pestaña nueva. Se separa del anterior con un espacio.
+>> > ::: Cierra la etiqueta de apertura.
+>> Ir al SENA ::: Contenido: el texto en el que se hace clic.
+>> </a> ::: Etiqueta de cierre.
+## paso
+<p id="intro" class="destacado">
+  Aprende <em>rápido</em> y <strong>bien</strong>.
+</p>
+<hr>
+>> 1 ::: Abre un párrafo con dos atributos: id="intro" (nombre único) y class="destacado" (grupo de estilo). ::: p#intro.destacado
+>> 2 ::: Dentro del párrafo hay texto y dos hijos: em (énfasis, cursiva) y strong (importancia, negrita). ::: Aprende rápido y bien.
+>> 3 ::: Cierra el párrafo; sus hijos ya se cerraron antes. ::: —
+>> 4 ::: hr es un elemento vacío: dibuja una línea horizontal y no se cierra. ::: Línea divisoria
+## errores
+!! Atributo fuera de la etiqueta de apertura
+<a>href="https://sena.edu.co" Ir</a>
+:: El texto href=... se ve en la página y el enlace no funciona
+=> Los atributos van dentro de la etiqueta de apertura: `<a href="...">Ir</a>`.
+!! Etiquetas cruzadas
+<p><strong>Hola</p></strong>
+:: El navegador intenta corregirlo y la estructura queda distinta a la esperada
+=> Cierra primero el último que abriste: `<p><strong>Hola</strong></p>`.
+!! Olvidar las comillas del valor
+<img src=foto de perfil.jpg>
+:: La imagen no carga: el valor se corta en el primer espacio
+=> Escribe siempre los valores entre comillas dobles: `src="foto.jpg"`.
+## ejercicio
+### Elemento con atributos
+<p>Crea un párrafo con el atributo <code>id="saludo"</code> y la clase <code>class="principal"</code>, cuyo contenido sea <code>Bienvenido</code>.</p>
+--- start
+<p ___>Bienvenido</p>
+--- solution
+<p id="saludo" class="principal">Bienvenido</p>
+--- hint
+Escribe los dos atributos dentro de la etiqueta de apertura, separados por un espacio: id="saludo" class="principal".
+--- tests
+d.getElementById("saludo")?.tagName === "P" ::: El párrafo tiene id="saludo"
+d.getElementById("saludo")?.classList.contains("principal") ::: Tiene la clase "principal"
+d.getElementById("saludo")?.textContent.trim() === "Bienvenido" ::: El contenido es "Bienvenido"
+## ejercicio
+### Anidar correctamente
+<p>Escribe un párrafo que diga <code>HTML es muy útil</code>, donde la palabra <code>muy</code> esté dentro de <code>&lt;strong&gt;</code>, anidada correctamente. Debajo agrega una línea divisoria con <code>&lt;hr&gt;</code>.</p>
+--- start
+___
+--- solution
+<p>HTML es <strong>muy</strong> útil</p>
+<hr>
+--- hint
+<p>HTML es <strong>muy</strong> útil</p> y en otra línea <hr>.
+--- tests
+d.querySelector("p strong")?.textContent.trim() === "muy" ::: strong contiene "muy" y está dentro del párrafo
+d.querySelector("p")?.textContent.replace(/\s+/g, " ").trim() === "HTML es muy útil" ::: El párrafo dice "HTML es muy útil"
+!!d.querySelector("hr") ::: Hay una línea divisoria hr
+## quiz
+? ¿Dónde se escriben los atributos?
+* Dentro de la etiqueta de apertura
+- Dentro de la etiqueta de cierre
+- Entre el contenido
+= Siempre en la apertura, con la forma nombre="valor".
+? ¿Cuál anidamiento es correcto?
+- <p><em>Hola</p></em>
+* <p><em>Hola</em></p>
+= Se cierra primero el último elemento que se abrió.
+? ¿Cuál es un elemento vacío?
+- <p>
+* <br>
+- <h1>
+= br no tiene contenido ni cierre; inserta un salto de línea.
+## resumen
+- Elemento = apertura + contenido + cierre. Los elementos vacíos (`img`, `br`, `hr`, `input`, `meta`) no se cierran.
+- Atributos: `nombre="valor"` dentro de la apertura, separados por espacios.
+- Anidamiento: se cierra primero lo último que se abrió. El árbol resultante se llama DOM.
+- Etiquetas en minúscula y valores entre comillas dobles.
+
+@@ 1.3 | Unidad 1 · Fundamentos de la web | Estructura de un documento HTML
+## objetivos
+- Escribir la estructura mínima obligatoria de un documento.
+- Diferenciar el contenido del `head` y del `body`.
+- Configurar idioma, codificación, título y comportamiento en móviles.
+## teoria
+<p>Todo documento HTML tiene la misma estructura base:</p>
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code>: primera línea. Indica que el documento usa HTML moderno (HTML5). No es una etiqueta y no se cierra.</li>
+<li><code>&lt;html lang="es"&gt;</code>: elemento <b>raíz</b> que contiene todo. <code>lang</code> declara el idioma, lo que usan los lectores de pantalla, los traductores y los buscadores.</li>
+<li><code>&lt;head&gt;</code>: <b>metadatos</b>, información <em>sobre</em> la página que no se dibuja en ella.
+  <ul><li><code>&lt;meta charset="utf-8"&gt;</code>: codificación de caracteres; permite tildes, eñes y emojis.</li>
+  <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>: hace que la página se adapte al ancho del celular.</li>
+  <li><code>&lt;title&gt;</code>: el título de la pestaña y del resultado en Google.</li></ul></li>
+<li><code>&lt;body&gt;</code>: el <b>contenido visible</b>. Solo puede haber uno.</li>
+</ul>
+<p><b>Comentarios HTML:</b> <code>&lt;!-- texto --&gt;</code>. El navegador los ignora; sirven para documentar.</p>
+<p>Un archivo HTML se guarda con extensión <code>.html</code>. La página principal de un sitio se suele llamar <code>index.html</code>.</p>
+## anatomia
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Inicio</title>
+</head>
+<body>
+  <h1>Hola</h1>
+</body>
+</html>
+>> <!DOCTYPE html> ::: Declara que es un documento HTML5. Va siempre en la primera línea.
+>> <html lang="es"> ::: Raíz del documento, con el idioma español.
+>> <head> ::: Abre la cabecera: metadatos que no se dibujan.
+>> <meta charset="utf-8"> ::: Codificación UTF-8 para tildes y eñes. Elemento vacío.
+>> <title>Inicio</title> ::: Texto de la pestaña del navegador.
+>> <body> ::: Abre el cuerpo: todo lo visible va aquí.
+>> </html> ::: Cierra la raíz: fin del documento.
+## paso
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Tienda</title>
+</head>
+<body>
+  <!-- Encabezado principal -->
+  <h1>Tienda virtual</h1>
+</body>
+</html>
+>> 1 ::: Activa el modo estándar de HTML5. ::: —
+>> 2 ::: Crea la raíz e indica idioma español. ::: —
+>> 4 ::: Configura UTF-8. ::: Tildes correctas
+>> 5 ::: Pone "Tienda" en la pestaña; no aparece dentro de la página. ::: Pestaña: Tienda
+>> 8 ::: Comentario: se ignora. ::: —
+>> 9 ::: Dibuja el título visible. ::: Tienda virtual
+## errores
+!! Contenido visible dentro del head
+<head>
+  <h1>Título</h1>
+</head>
+:: El navegador lo saca del head; la estructura queda incorrecta
+=> El head es solo para metadatos. Todo lo visible va en el body.
+!! Olvidar meta charset
+<head><title>Información</title></head>
+:: Las tildes y eñes pueden verse como símbolos extraños (Ã³)
+=> Incluye siempre `<meta charset="utf-8">` al inicio del head.
+!! Comentario mal cerrado
+<!-- comentario ->
+:: Todo lo que sigue queda comentado y no se ve
+=> Un comentario se cierra con dos guiones y mayor que: `-->`.
+## ejercicio
+### Documento completo
+<p>Completa la estructura: idioma español en <code>html</code>, codificación UTF-8, título de pestaña <code>Mi portafolio</code> y, en el cuerpo, un <code>h1</code> con tu nombre.</p>
+--- start
+<!DOCTYPE html>
+<html ___>
+<head>
+  ___
+  <title>___</title>
+</head>
+<body>
+  ___
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mi portafolio</title>
+</head>
+<body>
+  <h1>Ana Pérez</h1>
+</body>
+</html>
+--- hint
+html lang="es", la línea <meta charset="utf-8">, el título Mi portafolio y en el body <h1>Tu nombre</h1>.
+--- tests
+d.documentElement.lang === "es" ::: El documento declara lang="es"
+/<meta\s+charset=["']?utf-8["']?\s*\/?>/i.test(__code) ::: Tiene meta charset utf-8
+d.title === "Mi portafolio" ::: La pestaña se llama "Mi portafolio"
+(() => { const h = d.querySelector("body h1"); return !!h && h.textContent.trim().length > 1 && !h.textContent.includes("___"); })() ::: El body tiene un h1 con tu nombre
+## ejercicio
+### Preparado para celulares
+<p>Agrega al <code>head</code> la etiqueta <code>meta viewport</code> con <code>width=device-width, initial-scale=1</code>, y un comentario HTML en el body que diga <code>Contenido principal</code>.</p>
+--- start
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  ___
+  <title>Inicio</title>
+</head>
+<body>
+  ___
+  <h1>Inicio</h1>
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio</title>
+</head>
+<body>
+  <!-- Contenido principal -->
+  <h1>Inicio</h1>
+</body>
+</html>
+--- hint
+<meta name="viewport" content="width=device-width, initial-scale=1"> y <!-- Contenido principal -->.
+--- tests
+/width=device-width/.test(d.querySelector('meta[name="viewport"]')?.content || "") ::: Tiene meta viewport con width=device-width
+/<!--\s*Contenido principal\s*-->/.test(__code) ::: Hay un comentario "Contenido principal"
+## quiz
+? ¿Qué va dentro del head?
+- El contenido visible
+* Metadatos: codificación, título, viewport
+- Solo el h1
+= El head describe la página; el body contiene lo visible.
+? ¿Para qué sirve `lang="es"`?
+* Declarar el idioma del contenido
+- Traducir la página automáticamente
+- Cambiar el teclado
+= Lo usan lectores de pantalla, traductores y buscadores.
+? ¿Dónde se ve el contenido del elemento title?
+- En el centro de la página
+* En la pestaña del navegador y en los resultados de búsqueda
+- En ningún lado
+= title es un metadato; no se dibuja dentro de la página.
+## resumen
+- Estructura base: `<!DOCTYPE html>`, `<html lang="es">`, `<head>` y `<body>`.
+- head: `meta charset`, `meta viewport` y `title`. body: todo lo visible.
+- Comentarios: `<!-- ... -->`.
+- La página principal se llama `index.html`.
+
+@@ 2.1 | Unidad 2 · Contenido de texto | Encabezados y párrafos
+## objetivos
+- Organizar el contenido con una jerarquía de encabezados.
+- Escribir párrafos y controlar saltos de línea.
+- Entender cómo trata HTML los espacios.
+## teoria
+<p><b>Encabezados</b>: de <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code>. Forman el <b>índice</b> del documento, como los títulos y subtítulos de un libro.</p>
+<ul>
+<li><code>h1</code>: título principal. <b>Uno por página.</b></li>
+<li><code>h2</code>: secciones; <code>h3</code>: subsecciones de un h2, y así sucesivamente.</li>
+<li><b>No saltes niveles</b> (de h2 a h4) y no elijas un encabezado por su tamaño: el tamaño se cambia con CSS. El nivel indica importancia y estructura.</li>
+</ul>
+<p><b>Párrafos</b>: <code>&lt;p&gt;</code> agrupa un bloque de texto. El navegador deja espacio entre párrafos.</p>
+<p><b>Espacios en blanco:</b> HTML <b>colapsa</b> los espacios: varios espacios, tabulaciones o saltos de línea en el código se muestran como <b>un solo espacio</b>. Para forzar un salto de línea dentro de un párrafo (en una dirección o un poema) se usa <code>&lt;br&gt;</code>. Para separar ideas, usa párrafos distintos, no muchos <code>&lt;br&gt;</code>.</p>
+<p><code>&lt;hr&gt;</code> marca un cambio de tema y se dibuja como una línea horizontal.</p>
+## anatomia
+<h2>Servicios</h2>
+<p>Calle 10 # 5-20<br>Bogotá</p>
+>> <h2>Servicios</h2> ::: Encabezado de segundo nivel: inicia una sección dentro de la página.
+>> <p> ::: Abre un párrafo.
+>> Calle 10 # 5-20 ::: Primera línea de la dirección.
+>> <br> ::: Salto de línea dentro del mismo párrafo. Elemento vacío.
+>> Bogotá ::: Segunda línea.
+## paso
+<h1>Recetas</h1>
+<h2>Desayunos</h2>
+<p>Arepa    con
+   queso.</p>
+<h3>Arepa de huevo</h3>
+>> 1 ::: Título principal de la página. ::: Recetas
+>> 2 ::: Sección de nivel 2. ::: Desayunos
+>> 3-4 ::: Los espacios y el salto de línea del código se colapsan en un solo espacio. ::: Arepa con queso.
+>> 5 ::: Subsección de "Desayunos" (nivel 3). ::: Arepa de huevo
+## errores
+!! Varios h1 o niveles saltados
+<h1>Inicio</h1>
+<h1>Servicios</h1>
+<h4>Diseño</h4>
+:: La página se ve, pero el índice del documento queda desordenado (malo para SEO y accesibilidad)
+=> Un solo h1; las secciones en h2 y sus partes en h3.
+!! Usar br para separar párrafos
+<p>Idea 1<br><br><br>Idea 2</p>
+:: Funciona visualmente, pero no hay estructura
+=> Cada idea en su propio `<p>`; el espaciado se ajusta con CSS.
+## ejercicio
+### Jerarquía de un artículo
+<p>Crea esta estructura: un <code>h1</code> que diga <code>Guía de estudio</code>; un <code>h2</code> <code>Unidad 1</code> con un párrafo; y un <code>h2</code> <code>Unidad 2</code> con un párrafo.</p>
+--- start
+___
+--- solution
+<h1>Guía de estudio</h1>
+<h2>Unidad 1</h2>
+<p>Fundamentos de la web.</p>
+<h2>Unidad 2</h2>
+<p>Contenido de texto.</p>
+--- hint
+Un h1, luego para cada unidad un h2 seguido de un p.
+--- tests
+d.querySelectorAll("h1").length === 1 && d.querySelector("h1").textContent.trim() === "Guía de estudio" ::: Un solo h1 "Guía de estudio"
+[...d.querySelectorAll("h2")].map(h => h.textContent.trim()).join("|") === "Unidad 1|Unidad 2" ::: Dos h2: "Unidad 1" y "Unidad 2"
+[...d.querySelectorAll("h2")].every(h => h.nextElementSibling?.tagName === "P") ::: Cada h2 va seguido de un párrafo
+## ejercicio
+### Dirección con saltos de línea
+<p>Escribe un único párrafo con tres líneas: <code>Taller de Código</code>, <code>Carrera 7 # 40-62</code> y <code>Bogotá, Colombia</code>, separadas con <code>&lt;br&gt;</code>.</p>
+--- start
+<p>___</p>
+--- solution
+<p>Taller de Código<br>Carrera 7 # 40-62<br>Bogotá, Colombia</p>
+--- hint
+Escribe las tres líneas dentro del mismo p con <br> entre ellas.
+--- tests
+d.querySelectorAll("p").length === 1 ::: Es un solo párrafo
+d.querySelectorAll("p br").length === 2 ::: Tiene dos saltos de línea br
+/Bogotá, Colombia/.test(d.querySelector("p")?.textContent || "") ::: Incluye las tres líneas
+## quiz
+? ¿Cuántos h1 debería tener una página?
+* Uno
+- Uno por sección
+- Los que se quieran
+= El h1 es el título principal; las secciones usan h2.
+? ¿Cómo se muestra `<p>Hola        mundo</p>`?
+- Con todos los espacios
+* Hola mundo, con un solo espacio
+- Hola-mundo
+= HTML colapsa los espacios en blanco.
+? ¿Cómo se elige el nivel de un encabezado?
+- Por el tamaño de letra que se quiere
+* Por su lugar en la jerarquía del contenido
+= El tamaño se controla con CSS; el nivel expresa estructura.
+## resumen
+- `h1` a `h6` forman la jerarquía: un solo h1, sin saltar niveles.
+- `p` para párrafos; `br` para saltos dentro de un párrafo; `hr` para cambio de tema.
+- HTML colapsa espacios y saltos de línea del código.
+
+@@ 2.2 | Unidad 2 · Contenido de texto | Texto con significado, entidades y citas
+## objetivos
+- Marcar la importancia y el énfasis con las etiquetas correctas.
+- Escribir caracteres especiales con entidades.
+- Representar citas, código y abreviaturas.
+## teoria
+<p>HTML marca el <b>significado</b> del texto, no su apariencia:</p>
+<ul>
+<li><code>&lt;strong&gt;</code>: importancia (advertencias, datos clave). Se ve en negrita.</li>
+<li><code>&lt;em&gt;</code>: énfasis, el tono con que se leería. Se ve en cursiva.</li>
+<li><code>&lt;mark&gt;</code>: texto resaltado o relevante para la búsqueda actual.</li>
+<li><code>&lt;code&gt;</code>: fragmentos de código. <code>&lt;pre&gt;</code>: texto preformateado que <b>conserva</b> espacios y saltos de línea.</li>
+<li><code>&lt;blockquote&gt;</code>: cita larga de otra fuente; <code>&lt;q&gt;</code>: cita corta en línea; <code>&lt;cite&gt;</code>: título de la obra citada.</li>
+<li><code>&lt;abbr title="..."&gt;</code>: abreviatura; el atributo title muestra el significado.</li>
+<li><code>&lt;small&gt;</code>: letra pequeña (avisos legales). <code>&lt;sub&gt;</code> y <code>&lt;sup&gt;</code>: subíndice y superíndice (H₂O, m²).</li>
+</ul>
+<p><code>&lt;b&gt;</code> e <code>&lt;i&gt;</code> existen, pero solo cambian el estilo y no aportan significado: prefiere <code>strong</code> y <code>em</code>.</p>
+<p><b>Entidades:</b> algunos caracteres tienen función en HTML. Para mostrarlos como texto se escriben con un código que empieza en <code>&amp;</code> y termina en <code>;</code>:</p>
+<table class="tt"><thead><tr><th>Carácter</th><th>Entidad</th></tr></thead><tbody><tr><td>&lt;</td><td><code>&amp;lt;</code></td></tr><tr><td>&gt;</td><td><code>&amp;gt;</code></td></tr><tr><td>&amp;</td><td><code>&amp;amp;</code></td></tr><tr><td>©</td><td><code>&amp;copy;</code></td></tr><tr><td>espacio que no se corta</td><td><code>&amp;nbsp;</code></td></tr></tbody></table>
+## anatomia
+<p><strong>Atención:</strong> usa la etiqueta &lt;p&gt;.</p>
+>> <strong>Atención:</strong> ::: Marca la palabra como importante; se ve en negrita.
+>> usa la etiqueta ::: Texto normal.
+>> &lt; ::: Entidad del signo menor que. Si se escribiera < directamente, el navegador creería que empieza una etiqueta.
+>> p ::: Texto literal.
+>> &gt; ::: Entidad del signo mayor que. El resultado visible es <p>.
+## paso
+<blockquote>
+  <p>La simplicidad es requisito previo de la confiabilidad.</p>
+</blockquote>
+<p>— <cite>Edsger Dijkstra</cite></p>
+<p>Fórmula: H<sub>2</sub>O · Área: 20 m<sup>2</sup></p>
+>> 1-3 ::: blockquote marca una cita larga; el navegador la dibuja con sangría. ::: Cita con margen
+>> 4 ::: cite marca la autoría de la cita; se ve en cursiva. ::: — Edsger Dijkstra
+>> 5 ::: sub baja el 2 y sup lo sube. ::: H₂O · 20 m²
+## errores
+!! Escribir < directamente como texto
+<p>Usa la etiqueta <h1> para el título.</p>
+:: El texto desaparece y aparece un título inesperado
+=> Para mostrar etiquetas como texto usa entidades: `&lt;h1&gt;`.
+!! Usar b e i por significado
+<b>Advertencia:</b> no apague el equipo.
+:: Se ve igual, pero los lectores de pantalla no transmiten la importancia
+=> Usa `<strong>` para importancia y `<em>` para énfasis.
+## ejercicio
+### Marcar significado
+<p>Escribe un párrafo que diga <code>Importante: entrega el viernes.</code>, con <code>Importante:</code> dentro de <code>strong</code> y la palabra <code>viernes</code> dentro de <code>em</code>.</p>
+--- start
+<p>___</p>
+--- solution
+<p><strong>Importante:</strong> entrega el <em>viernes</em>.</p>
+--- hint
+<p><strong>Importante:</strong> entrega el <em>viernes</em>.</p>
+--- tests
+d.querySelector("p strong")?.textContent.trim() === "Importante:" ::: "Importante:" está en strong
+d.querySelector("p em")?.textContent.trim() === "viernes" ::: "viernes" está en em
+d.querySelector("p")?.textContent.replace(/\s+/g, " ").trim() === "Importante: entrega el viernes." ::: El párrafo completo es correcto
+## ejercicio
+### Mostrar código como texto
+<p>Escribe un párrafo que muestre literalmente <code>Usa &lt;br&gt; para saltos de línea</code>, con <code>&lt;br&gt;</code> dentro de un elemento <code>code</code> y escrito con entidades para que no se interprete como etiqueta.</p>
+--- start
+<p>Usa <code>___</code> para saltos de línea</p>
+--- solution
+<p>Usa <code>&lt;br&gt;</code> para saltos de línea</p>
+--- hint
+Dentro de code escribe &lt;br&gt;.
+--- tests
+d.querySelector("p code")?.textContent === "<br>" ::: Se ve el texto <br> dentro de code
+!d.querySelector("p br") ::: No se creó un salto de línea real
+## quiz
+? ¿Qué etiqueta expresa importancia?
+* strong
+- b
+- mark
+= strong comunica importancia; b solo pone negrita.
+? ¿Cómo se muestra el signo < como texto?
+- <
+* &lt;
+- /<
+= Las entidades evitan que el navegador lo interprete como inicio de una etiqueta.
+? ¿Qué elemento conserva espacios y saltos de línea tal como están en el código?
+- p
+* pre
+- code
+= pre muestra el texto preformateado.
+## resumen
+- `strong` (importancia), `em` (énfasis), `mark`, `code`, `pre`, `blockquote`, `q`, `cite`, `abbr`, `sub`, `sup`, `small`.
+- Prefiere `strong`/`em` sobre `b`/`i`.
+- Entidades: `&lt;` `&gt;` `&amp;` `&copy;` `&nbsp;`.
+
+@@ 2.3 | Unidad 2 · Contenido de texto | Listas
+## objetivos
+- Crear listas ordenadas y no ordenadas.
+- Anidar listas para representar jerarquías.
+- Usar listas de definiciones.
+## teoria
+<ul>
+<li><code>&lt;ul&gt;</code> (<em>unordered list</em>): lista <b>sin orden</b>, con viñetas. Úsala cuando el orden no importa: ingredientes, características.</li>
+<li><code>&lt;ol&gt;</code> (<em>ordered list</em>): lista <b>numerada</b>. Úsala cuando el orden importa: pasos, rankings. Atributos: <code>start="5"</code> empieza en 5; <code>reversed</code> cuenta hacia atrás; <code>type="a"</code> usa letras.</li>
+<li><code>&lt;li&gt;</code> (<em>list item</em>): cada elemento. <b>Solo puede ir dentro de ul u ol</b>, y ul/ol solo pueden tener li como hijos directos.</li>
+<li><b>Listas anidadas:</b> una sublista va <b>dentro de un li</b>, no directamente dentro del ul.</li>
+<li><code>&lt;dl&gt;</code> (lista de definiciones): pares término (<code>&lt;dt&gt;</code>) y descripción (<code>&lt;dd&gt;</code>), como un glosario.</li>
+</ul>
+<p>Los menús de navegación de los sitios profesionales se construyen con listas de enlaces.</p>
+## anatomia
+<ol>
+  <li>Instalar</li>
+  <li>Configurar
+    <ul>
+      <li>Idioma</li>
+    </ul>
+  </li>
+</ol>
+>> <ol> ::: Lista ordenada: los elementos se numeran 1, 2…
+>> <li>Instalar</li> ::: Primer elemento.
+>> <li>Configurar ::: Segundo elemento; todavía no se cierra porque contiene una sublista.
+>> <ul> ... </ul> ::: Sublista sin orden, anidada DENTRO del li.
+>> </li> ::: Cierra el segundo elemento después de la sublista.
+## paso
+<dl>
+  <dt>HTML</dt>
+  <dd>Lenguaje de marcado para estructurar contenido.</dd>
+  <dt>CSS</dt>
+  <dd>Lenguaje de estilos.</dd>
+</dl>
+>> 1 ::: Abre una lista de definiciones. ::: —
+>> 2-3 ::: dt es el término; dd su descripción, con sangría. ::: HTML / descripción
+>> 4-5 ::: Segundo par término-descripción. ::: CSS / descripción
+## errores
+!! li fuera de una lista
+<li>Elemento suelto</li>
+:: Se ve, pero el HTML es inválido
+=> Todo li debe estar dentro de un ul o un ol.
+!! Sublista como hija directa del ul
+<ul>
+  <li>Frutas</li>
+  <ul><li>Mango</li></ul>
+</ul>
+:: HTML inválido: la sublista no pertenece a ningún elemento
+=> La sublista va dentro del li: `<li>Frutas <ul><li>Mango</li></ul></li>`.
+## ejercicio
+### Receta con pasos
+<p>Crea una lista <b>sin orden</b> con 3 ingredientes y debajo una lista <b>ordenada</b> con 3 pasos de preparación.</p>
+--- start
+<h2>Ingredientes</h2>
+___
+<h2>Preparación</h2>
+___
+--- solution
+<h2>Ingredientes</h2>
+<ul>
+  <li>Harina de maíz</li>
+  <li>Agua</li>
+  <li>Sal</li>
+</ul>
+<h2>Preparación</h2>
+<ol>
+  <li>Mezclar los ingredientes</li>
+  <li>Formar las arepas</li>
+  <li>Asar a fuego medio</li>
+</ol>
+--- hint
+<ul> con tres <li> y luego <ol> con tres <li>.
+--- tests
+d.querySelectorAll("ul > li").length === 3 ::: La lista sin orden tiene 3 elementos
+d.querySelectorAll("ol > li").length === 3 ::: La lista ordenada tiene 3 elementos
+[...d.querySelectorAll("li")].every(li => li.textContent.trim() && !li.textContent.includes("___")) ::: Ningún elemento está vacío
+## ejercicio
+### Menú con submenú
+<p>Crea una lista <code>ul</code> con los elementos <code>Inicio</code>, <code>Cursos</code> y <code>Contacto</code>. Dentro del elemento <code>Cursos</code>, anida otra <code>ul</code> con <code>HTML</code> y <code>CSS</code>.</p>
+--- start
+<ul>
+  <li>Inicio</li>
+  <li>Cursos
+    ___
+  </li>
+  <li>Contacto</li>
+</ul>
+--- solution
+<ul>
+  <li>Inicio</li>
+  <li>Cursos
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+  </li>
+  <li>Contacto</li>
+</ul>
+--- hint
+Dentro del li de Cursos: <ul><li>HTML</li><li>CSS</li></ul>.
+--- tests
+d.querySelectorAll("body > ul > li").length === 3 ::: El menú principal tiene 3 elementos
+[...d.querySelectorAll("li > ul > li")].map(li => li.textContent.trim()).join("|") === "HTML|CSS" ::: El submenú está dentro de un li y contiene HTML y CSS
+## quiz
+? ¿Qué lista usarías para los pasos de una instalación?
+* ol
+- ul
+- dl
+= El orden importa: lista ordenada.
+? ¿Dónde va una sublista?
+- Directamente dentro del ul
+* Dentro de un li
+- Fuera de la lista
+= ul y ol solo aceptan li como hijos directos.
+? En una lista de definiciones, ¿qué marca el término?
+* dt
+- dd
+- li
+= dt es el término y dd la descripción.
+## resumen
+- `ul` sin orden, `ol` numerada (`start`, `reversed`, `type`), `li` para cada elemento.
+- Las sublistas van dentro de un `li`.
+- `dl` con `dt` (término) y `dd` (descripción).
+- Los menús de navegación son listas de enlaces.
+
+@@ 3.1 | Unidad 3 · Enlaces y multimedia | Enlaces: rutas absolutas, relativas y anclas
+## objetivos
+- Crear enlaces a otros sitios, a otras páginas propias y a secciones de la misma página.
+- Diferenciar rutas absolutas y relativas.
+- Usar enlaces de correo y teléfono, y abrir pestañas nuevas de forma segura.
+## teoria
+<p>El enlace (<code>&lt;a&gt;</code>, de <em>anchor</em>) es lo que convierte documentos sueltos en una <b>red</b>. Su atributo esencial es <code>href</code> (<em>hypertext reference</em>): el destino.</p>
+<ul>
+<li><b>Ruta absoluta:</b> la dirección completa con protocolo: <code>https://developer.mozilla.org/es/</code>. Para ir a <b>otro sitio</b>.</li>
+<li><b>Ruta relativa:</b> parte de la ubicación del archivo actual. Para páginas del <b>mismo sitio</b>.
+  <ul><li><code>contacto.html</code>: archivo en la misma carpeta.</li><li><code>cursos/html.html</code>: dentro de la subcarpeta cursos.</li><li><code>../index.html</code>: en la carpeta de arriba (<code>..</code> = subir un nivel).</li></ul></li>
+<li><b>Ancla interna:</b> <code>href="#precios"</code> salta al elemento con <code>id="precios"</code> en la misma página. Los <code>id</code> deben ser <b>únicos</b>.</li>
+<li><code>mailto:correo@dominio.com</code> abre el programa de correo; <code>tel:+573001234567</code> marca en el celular.</li>
+</ul>
+<p><b>Nueva pestaña:</b> <code>target="_blank"</code>. Añade siempre <code>rel="noopener"</code> para que la página abierta no pueda controlar la tuya.</p>
+<p><b>Texto del enlace:</b> debe describir el destino (<em>"Ver la lista de precios"</em>), nunca <em>"clic aquí"</em>: quienes usan lectores de pantalla navegan por la lista de enlaces y los buscadores usan ese texto.</p>
+## anatomia
+<a href="https://developer.mozilla.org" target="_blank" rel="noopener">Documentación de MDN</a>
+>> <a ::: Elemento enlace.
+>> href="https://developer.mozilla.org" ::: Destino con ruta absoluta (otro sitio).
+>> target="_blank" ::: Abre el destino en una pestaña nueva.
+>> rel="noopener" ::: Medida de seguridad para enlaces que abren pestañas nuevas.
+>> Documentación de MDN ::: Texto descriptivo del destino.
+## paso
+<nav>
+  <a href="#cursos">Cursos</a>
+  <a href="contacto.html">Contacto</a>
+</nav>
+<h2 id="cursos">Nuestros cursos</h2>
+>> 2 ::: Enlace interno: al hacer clic, la página se desplaza al elemento con id="cursos". ::: Salta al h2
+>> 3 ::: Ruta relativa: abre contacto.html de la misma carpeta. ::: Cambia de página
+>> 5 ::: El id convierte este título en destino del ancla. ::: Destino #cursos
+## errores
+!! Olvidar el protocolo en un enlace externo
+<a href="www.google.com">Google</a>
+:: Busca un archivo llamado www.google.com dentro de tu sitio (error 404)
+=> Los enlaces a otros sitios llevan el protocolo: `https://www.google.com`.
+!! Ancla sin el id correspondiente
+<a href="#precio">Precios</a> ... <section id="precios">
+:: El enlace no desplaza la página
+=> El valor después de # debe coincidir exactamente con el id: `#precios`.
+!! Texto genérico
+Para más información haz <a href="info.html">clic aquí</a>.
+:: Funciona, pero es inaccesible y malo para SEO
+=> Describe el destino: `<a href="info.html">Información de inscripción</a>`.
+## ejercicio
+### Menú de una página
+<p>Crea dos enlaces internos: <code>Servicios</code> (a <code>#servicios</code>) y <code>Contacto</code> (a <code>#contacto</code>), y dos secciones <code>section</code> con esos <code>id</code>, cada una con un <code>h2</code>.</p>
+--- start
+<a href="___">Servicios</a>
+<a href="___">Contacto</a>
+
+<section id="___"><h2>Servicios</h2></section>
+<section id="___"><h2>Contacto</h2></section>
+--- solution
+<a href="#servicios">Servicios</a>
+<a href="#contacto">Contacto</a>
+
+<section id="servicios"><h2>Servicios</h2></section>
+<section id="contacto"><h2>Contacto</h2></section>
+--- hint
+Los href llevan # (#servicios, #contacto) y los id van sin #.
+--- tests
+d.querySelectorAll('a[href^="#"]').length === 2 ::: Hay dos enlaces internos
+[...d.querySelectorAll('a[href^="#"]')].every(a => a.getAttribute("href").length > 1 && d.querySelector("section" + a.getAttribute("href"))) ::: Cada enlace apunta a una sección existente
+## ejercicio
+### Enlace externo seguro y correo
+<p>Crea un enlace a <code>https://developer.mozilla.org</code> con el texto <code>Referencia de HTML</code> que abra en pestaña nueva de forma segura, y un enlace de correo a <code>contacto@ejemplo.com</code> con el texto <code>Escríbenos</code>.</p>
+--- start
+<a ___>Referencia de HTML</a>
+<a ___>Escríbenos</a>
+--- solution
+<a href="https://developer.mozilla.org" target="_blank" rel="noopener">Referencia de HTML</a>
+<a href="mailto:contacto@ejemplo.com">Escríbenos</a>
+--- hint
+Primer enlace: href, target="_blank" y rel="noopener". Segundo: href="mailto:contacto@ejemplo.com".
+--- tests
+(() => { const a = d.querySelector('a[href^="https://developer.mozilla.org"]'); return !!a && a.target === "_blank" && /noopener/.test(a.rel) && a.textContent.trim() === "Referencia de HTML"; })() ::: El enlace externo abre en pestaña nueva con rel="noopener"
+d.querySelector('a[href="mailto:contacto@ejemplo.com"]')?.textContent.trim() === "Escríbenos" ::: El enlace de correo es correcto
+## quiz
+? ¿Qué tipo de ruta es `cursos/html.html`?
+- Absoluta
+* Relativa
+- Ancla
+= No tiene protocolo ni dominio: parte de la carpeta actual.
+? ¿Qué hace `href="#faq"`?
+* Lleva al elemento con id="faq" de la misma página
+- Abre el archivo faq.html
+- Busca "faq" en Google
+= # indica un ancla dentro del documento.
+? ¿Qué se agrega junto a target="_blank"?
+* rel="noopener"
+- rel="blank"
+- id="nueva"
+= Evita que la página abierta controle la original.
+## resumen
+- `<a href="destino">texto</a>`; el texto describe el destino.
+- Absoluta (`https://…`) para otros sitios; relativa (`pagina.html`, `../`) para el propio.
+- Ancla: `href="#id"` + elemento con ese `id` único.
+- `mailto:` y `tel:`. Pestaña nueva: `target="_blank" rel="noopener"`.
+
+@@ 3.2 | Unidad 3 · Enlaces y multimedia | Imágenes, figuras y multimedia
+## objetivos
+- Insertar imágenes con sus atributos obligatorios.
+- Escribir textos alternativos útiles.
+- Agrupar imágenes con su descripción e insertar audio y video.
+## teoria
+<p><code>&lt;img&gt;</code> es un elemento vacío con dos atributos <b>obligatorios</b>:</p>
+<ul>
+<li><code>src</code> (<em>source</em>): ruta o URL del archivo.</li>
+<li><code>alt</code> (texto alternativo): describe la imagen para quien no la ve (lectores de pantalla, imagen rota, buscadores). Si la imagen es solo decorativa, se deja vacío: <code>alt=""</code>.</li>
+</ul>
+<p><code>width</code> y <code>height</code> (en píxeles, sin "px") reservan el espacio antes de que la imagen cargue y evitan que la página salte. <code>loading="lazy"</code> retrasa la carga de imágenes lejanas y acelera la página.</p>
+<p><b>Formatos:</b> JPG para fotografías; PNG para gráficos con transparencia; SVG para logos e íconos (vectores que no pierden calidad); WebP para fotos más livianas.</p>
+<p><code>&lt;figure&gt;</code> agrupa contenido ilustrativo (imagen, gráfico, código) con su descripción en <code>&lt;figcaption&gt;</code>.</p>
+<p><b>Audio y video:</b> <code>&lt;video src="clase.mp4" controls&gt;&lt;/video&gt;</code> y <code>&lt;audio src="podcast.mp3" controls&gt;&lt;/audio&gt;</code>. El atributo <code>controls</code> muestra los botones de reproducción.</p>
+## anatomia
+<img src="img/equipo.jpg" alt="Equipo de desarrollo en una reunión" width="600" height="400" loading="lazy">
+>> <img ::: Elemento imagen; es vacío, no tiene cierre.
+>> src="img/equipo.jpg" ::: Ruta relativa al archivo: carpeta img, archivo equipo.jpg.
+>> alt="Equipo de desarrollo en una reunión" ::: Descripción de lo que muestra la imagen.
+>> width="600" height="400" ::: Dimensiones en píxeles para reservar el espacio.
+>> loading="lazy" ::: Carga diferida: la imagen se descarga cuando está cerca de verse.
+## paso
+<figure>
+  <img src="grafico.png" alt="Ventas de enero a marzo: crecimiento del 20 %">
+  <figcaption>Figura 1. Ventas del primer trimestre.</figcaption>
+</figure>
+>> 1 ::: figure abre un bloque ilustrativo independiente. ::: —
+>> 2 ::: La imagen describe en alt el dato importante, no solo "gráfico". ::: Imagen
+>> 3 ::: figcaption es el pie de foto visible, asociado a la figura. ::: Figura 1…
+## errores
+!! Imagen sin alt
+<img src="logo.png">
+:: Los lectores de pantalla leen el nombre del archivo; es inaccesible
+=> Agrega siempre `alt`: descriptivo, o vacío si la imagen es decorativa.
+!! alt poco útil
+<img src="ceo.jpg" alt="imagen">
+:: No aporta información
+=> Describe el contenido: `alt="Laura Gómez, directora general"`.
+!! Ruta incorrecta
+<img src="Imagenes/Logo.PNG" alt="Logo">
+:: La imagen no carga (ícono roto) si la carpeta o el archivo se llaman distinto
+=> En los servidores las rutas distinguen mayúsculas. Usa nombres en minúscula y sin espacios.
+## ejercicio
+### Figura accesible
+<p>Crea una <code>figure</code> con una imagen de <code>https://picsum.photos/400/250</code>, con <code>alt</code> descriptivo, <code>width="400"</code> y <code>height="250"</code>, y un <code>figcaption</code> con un pie de foto.</p>
+--- start
+<figure>
+  <img ___>
+  ___
+</figure>
+--- solution
+<figure>
+  <img src="https://picsum.photos/400/250" alt="Paisaje de montaña al atardecer" width="400" height="250">
+  <figcaption>Figura 1. Paisaje de ejemplo.</figcaption>
+</figure>
+--- hint
+<img src="https://picsum.photos/400/250" alt="..." width="400" height="250"> y <figcaption>...</figcaption>.
+--- tests
+d.querySelector("figure img")?.getAttribute("src") === "https://picsum.photos/400/250" ::: La imagen usa la URL indicada
+(d.querySelector("figure img")?.getAttribute("alt") || "").trim().length >= 5 ::: Tiene un alt descriptivo
+d.querySelector("figure img")?.getAttribute("width") === "400" && d.querySelector("figure img")?.getAttribute("height") === "250" ::: Declara width y height
+(d.querySelector("figure figcaption")?.textContent || "").trim().length > 0 ::: Tiene figcaption con texto
+## quiz
+? ¿Qué atributos son obligatorios en img?
+* src y alt
+- src y width
+- alt y title
+= src indica el archivo y alt su alternativa en texto.
+? ¿Qué alt corresponde a una imagen decorativa?
+- alt="decoración"
+* alt=""
+- No poner alt
+= El alt vacío indica a los lectores de pantalla que pueden ignorarla.
+? ¿Qué formato es mejor para un logo que debe verse nítido en cualquier tamaño?
+- JPG
+* SVG
+- GIF
+= SVG es vectorial: escala sin perder calidad.
+## resumen
+- `img` es vacío y requiere `src` y `alt`.
+- `width` y `height` evitan saltos; `loading="lazy"` acelera la carga.
+- `figure` + `figcaption` para imágenes con descripción.
+- `video` y `audio` con `controls`.
+
+@@ 4.1 | Unidad 4 · Tablas | Tablas de datos
+## objetivos
+- Construir tablas con encabezados, cuerpo y título.
+- Asociar encabezados a filas o columnas.
+- Combinar celdas.
+## teoria
+<p>Las tablas representan <b>datos tabulares</b>: información con filas y columnas, como un horario o un reporte. <b>No se usan para maquetar</b> la página (eso es CSS).</p>
+<ul>
+<li><code>&lt;table&gt;</code>: la tabla.</li>
+<li><code>&lt;caption&gt;</code>: título de la tabla; primer hijo de table.</li>
+<li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>: encabezado, cuerpo y pie (totales).</li>
+<li><code>&lt;tr&gt;</code> (<em>table row</em>): una fila.</li>
+<li><code>&lt;th&gt;</code> (<em>table header</em>): celda de encabezado. <code>scope="col"</code> si encabeza una columna; <code>scope="row"</code> si encabeza una fila.</li>
+<li><code>&lt;td&gt;</code> (<em>table data</em>): celda de datos.</li>
+<li><code>colspan="2"</code> une dos columnas en una celda; <code>rowspan="2"</code> une dos filas.</li>
+</ul>
+<p>Regla de oro: cada fila debe tener el mismo número de columnas (contando los colspan).</p>
+## anatomia
+<table>
+  <caption>Notas del curso</caption>
+  <thead>
+    <tr><th scope="col">Estudiante</th><th scope="col">Nota</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Ana</td><td>4.5</td></tr>
+  </tbody>
+</table>
+>> <table> ::: Contenedor de la tabla.
+>> <caption>Notas del curso</caption> ::: Título visible de la tabla.
+>> <thead> ::: Grupo de filas de encabezado.
+>> <tr> ::: Una fila.
+>> <th scope="col">Estudiante</th> ::: Celda de encabezado de la columna Estudiante.
+>> <tbody> ::: Grupo de filas con los datos.
+>> <td>Ana</td> ::: Celda de datos.
+## paso
+<table>
+  <tr><th scope="col">Día</th><th scope="col">Clase</th></tr>
+  <tr><td>Lunes</td><td>HTML</td></tr>
+  <tr><td colspan="2">Martes: festivo</td></tr>
+</table>
+>> 2 ::: Primera fila: dos encabezados de columna. ::: Día | Clase
+>> 3 ::: Fila de datos con dos celdas. ::: Lunes | HTML
+>> 4 ::: colspan="2": una sola celda ocupa las dos columnas. ::: Martes: festivo (ancho completo)
+## errores
+!! Filas con distinto número de celdas
+<tr><td>Ana</td><td>4.5</td></tr>
+<tr><td>Luis</td></tr>
+:: La tabla queda desalineada, con huecos
+=> Cada fila debe sumar las mismas columnas. Completa la celda o usa colspan.
+!! Usar td para los encabezados
+<tr><td><b>Nombre</b></td></tr>
+:: Se ve en negrita, pero no es un encabezado para los lectores de pantalla
+=> Usa `<th scope="col">Nombre</th>`.
+## ejercicio
+### Horario de clases
+<p>Crea una tabla con <code>caption</code> <code>Horario</code>, un <code>thead</code> con 3 encabezados (<code>Día</code>, <code>Materia</code>, <code>Hora</code>) con <code>scope="col"</code>, y un <code>tbody</code> con al menos 3 filas de 3 celdas.</p>
+--- start
+<table>
+  ___
+</table>
+--- solution
+<table>
+  <caption>Horario</caption>
+  <thead>
+    <tr><th scope="col">Día</th><th scope="col">Materia</th><th scope="col">Hora</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Lunes</td><td>HTML</td><td>7:00</td></tr>
+    <tr><td>Miércoles</td><td>CSS</td><td>7:00</td></tr>
+    <tr><td>Viernes</td><td>JavaScript</td><td>9:00</td></tr>
+  </tbody>
+</table>
+--- hint
+Orden: caption, thead (una fila con 3 th), tbody (filas con 3 td).
+--- tests
+d.querySelector("table caption")?.textContent.trim() === "Horario" ::: El caption es "Horario"
+[...d.querySelectorAll("thead th")].map(t => t.textContent.trim()).join("|") === "Día|Materia|Hora" ::: Los encabezados son Día, Materia y Hora
+[...d.querySelectorAll("thead th")].every(t => t.getAttribute("scope") === "col") ::: Los encabezados tienen scope="col"
+d.querySelectorAll("tbody tr").length >= 3 && [...d.querySelectorAll("tbody tr")].every(r => r.querySelectorAll("td").length === 3) ::: El cuerpo tiene 3 o más filas de 3 celdas
+## ejercicio
+### Fila de total
+<p>Agrega un <code>tfoot</code> con una fila: la primera celda debe decir <code>Total</code> y ocupar dos columnas con <code>colspan</code>; la segunda, <code>150000</code>.</p>
+--- start
+<table>
+  <thead><tr><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Cuaderno</td><td>10</td><td>50000</td></tr>
+    <tr><td>Lapicero</td><td>50</td><td>100000</td></tr>
+  </tbody>
+  ___
+</table>
+--- solution
+<table>
+  <thead><tr><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Valor</th></tr></thead>
+  <tbody>
+    <tr><td>Cuaderno</td><td>10</td><td>50000</td></tr>
+    <tr><td>Lapicero</td><td>50</td><td>100000</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row" colspan="2">Total</th><td>150000</td></tr>
+  </tfoot>
+</table>
+--- hint
+<tfoot><tr><th scope="row" colspan="2">Total</th><td>150000</td></tr></tfoot>
+--- tests
+(() => { const c = d.querySelector("tfoot tr")?.cells; return !!c && c.length === 2 && c[0].textContent.trim() === "Total" && c[0].colSpan === 2 && c[1].textContent.trim() === "150000"; })() ::: El tfoot tiene "Total" con colspan="2" y el valor 150000
+## quiz
+? ¿Qué etiqueta marca una celda de encabezado?
+* th
+- td
+- thead
+= thead agrupa filas; th es cada celda de encabezado.
+? ¿Cuándo se debe usar una tabla?
+* Para datos organizados en filas y columnas
+- Para organizar el diseño de la página
+- Para cualquier lista
+= La maquetación se hace con CSS (Flexbox y Grid).
+? ¿Qué hace `colspan="3"`?
+- Crea tres celdas
+* Hace que una celda ocupe tres columnas
+- Crea tres filas
+= rowspan hace lo mismo con filas.
+## resumen
+- `table` > `caption`, `thead`, `tbody`, `tfoot` > `tr` > `th`/`td`.
+- `th` con `scope="col"` o `scope="row"`.
+- `colspan` y `rowspan` combinan celdas; todas las filas suman las mismas columnas.
+- Tablas solo para datos, nunca para maquetar.
+
+@@ 5.1 | Unidad 5 · Formularios | Formularios y tipos de campo
+## objetivos
+- Construir formularios con sus campos y etiquetas.
+- Elegir el tipo de campo adecuado para cada dato.
+- Entender el papel de `name`, `action` y `method`.
+## teoria
+<p>Un <b>formulario</b> recoge datos del usuario y los envía a un servidor (o a JavaScript) para procesarlos: inicio de sesión, registro, compras, encuestas.</p>
+<ul>
+<li><code>&lt;form action="/registro" method="post"&gt;</code>: <code>action</code> es a dónde se envían los datos; <code>method</code> es cómo: <code>get</code> (en la URL, para búsquedas) o <code>post</code> (ocultos, para datos sensibles o que crean información).</li>
+<li><code>&lt;label for="id"&gt;</code>: el texto del campo. Su <code>for</code> debe coincidir con el <code>id</code> del campo. Así, al hacer clic en la etiqueta se enfoca el campo, y los lectores de pantalla saben qué se pide. <b>Todo campo necesita su label.</b></li>
+<li><code>&lt;input&gt;</code>: campo de una línea; elemento vacío. Su atributo <code>type</code> define el teclado y la validación: <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>tel</code>, <code>date</code>, <code>checkbox</code>, <code>radio</code>, <code>file</code>.</li>
+<li><code>name</code>: el nombre con el que viaja el dato al servidor (<code>correo=ana@x.com</code>). Sin <code>name</code>, el dato no se envía.</li>
+<li><code>&lt;textarea&gt;</code>: texto de varias líneas. <code>&lt;select&gt;</code> con <code>&lt;option&gt;</code>: lista desplegable.</li>
+<li><b>radio</b>: una sola opción de un grupo (todas con el mismo <code>name</code>). <b>checkbox</b>: casillas independientes.</li>
+<li><code>&lt;button type="submit"&gt;</code>: envía el formulario.</li>
+<li><code>placeholder</code>: texto de ejemplo dentro del campo. <b>No reemplaza al label</b>: desaparece al escribir.</li>
+</ul>
+## anatomia
+<label for="correo">Correo</label>
+<input type="email" id="correo" name="correo" placeholder="ana@ejemplo.com">
+>> <label for="correo"> ::: Etiqueta del campo; for apunta al id "correo".
+>> Correo ::: Texto visible que describe el dato pedido.
+>> type="email" ::: Campo de correo: teclado con @ en celulares y validación de formato.
+>> id="correo" ::: Identificador único; conecta el campo con su label.
+>> name="correo" ::: Nombre con el que el dato se envía al servidor.
+>> placeholder="..." ::: Ejemplo de formato que se ve mientras el campo está vacío.
+## paso
+<form action="/buscar" method="get">
+  <label for="q">Buscar curso</label>
+  <input type="search" id="q" name="q">
+  <button type="submit">Buscar</button>
+</form>
+>> 1 ::: Define el destino /buscar y el método get. ::: —
+>> 2-3 ::: Label y campo de búsqueda conectados por for/id. ::: Campo con etiqueta
+>> 4 ::: Al pulsar el botón, el navegador envía los datos. ::: —
+>> Envío ::: Con get y el texto "html", el navegador va a /buscar?q=html. ::: URL /buscar?q=html
+## errores
+!! Label sin conexión con su campo
+<label>Nombre</label>
+<input type="text" id="nombre">
+:: Hacer clic en el texto no enfoca el campo; los lectores de pantalla no saben qué se pide
+=> Conecta ambos: `<label for="nombre">` con `id="nombre"`.
+!! Campo sin name
+<input type="text" id="ciudad">
+:: El dato no se envía al servidor
+=> Agrega `name="ciudad"`.
+!! Radios con distinto name
+<input type="radio" name="plan1"> <input type="radio" name="plan2">
+:: Se pueden marcar ambos
+=> Las opciones de un mismo grupo comparten `name`.
+## ejercicio
+### Formulario de contacto
+<p>Crea un <code>form</code> con <code>method="post"</code> que tenga: campo <code>nombre</code> (texto), campo <code>correo</code> (email), un <code>textarea</code> <code>mensaje</code> y un botón de envío. Cada campo con su <code>label</code> conectado y su atributo <code>name</code> igual a su <code>id</code>.</p>
+--- start
+<form method="___">
+  ___
+</form>
+--- solution
+<form method="post">
+  <label for="nombre">Nombre</label>
+  <input type="text" id="nombre" name="nombre">
+
+  <label for="correo">Correo</label>
+  <input type="email" id="correo" name="correo">
+
+  <label for="mensaje">Mensaje</label>
+  <textarea id="mensaje" name="mensaje"></textarea>
+
+  <button type="submit">Enviar</button>
+</form>
+--- hint
+Para cada dato: <label for="x">Texto</label> y el campo con id="x" y name="x".
+--- tests
+d.querySelector("form")?.getAttribute("method")?.toLowerCase() === "post" ::: El formulario usa method="post"
+d.querySelector("#nombre")?.type === "text" && d.querySelector("#correo")?.type === "email" && d.querySelector("#mensaje")?.tagName === "TEXTAREA" ::: Los tres campos tienen el tipo correcto
+["nombre", "correo", "mensaje"].every(id => d.querySelector(`label[for="${id}"]`) && d.getElementById(id)?.getAttribute("name") === id) ::: Cada campo tiene label conectado y name
+!!d.querySelector('form button[type="submit"], form input[type="submit"]') ::: Hay un botón de envío
+## ejercicio
+### Selección única y múltiple
+<p>Agrega un grupo de 3 opciones <code>radio</code> con <code>name="modalidad"</code> (valores <code>virtual</code>, <code>presencial</code>, <code>mixta</code>), cada una con su label, y un <code>select</code> con <code>id="nivel"</code> y 3 opciones.</p>
+--- start
+<form>
+  <p>Modalidad:</p>
+  ___
+
+  <label for="nivel">Nivel</label>
+  ___
+</form>
+--- solution
+<form>
+  <p>Modalidad:</p>
+  <input type="radio" id="m1" name="modalidad" value="virtual"><label for="m1">Virtual</label>
+  <input type="radio" id="m2" name="modalidad" value="presencial"><label for="m2">Presencial</label>
+  <input type="radio" id="m3" name="modalidad" value="mixta"><label for="m3">Mixta</label>
+
+  <label for="nivel">Nivel</label>
+  <select id="nivel" name="nivel">
+    <option value="basico">Básico</option>
+    <option value="intermedio">Intermedio</option>
+    <option value="avanzado">Avanzado</option>
+  </select>
+</form>
+--- hint
+Cada radio: <input type="radio" id="m1" name="modalidad" value="virtual"> seguido de <label for="m1">Virtual</label>.
+--- tests
+[...d.querySelectorAll('input[type="radio"][name="modalidad"]')].map(r => r.value).sort().join() === "mixta,presencial,virtual" ::: Hay 3 radios con name="modalidad" y los valores pedidos
+[...d.querySelectorAll('input[type="radio"]')].every(r => r.id && d.querySelector(`label[for="${r.id}"]`)) ::: Cada radio tiene su label
+d.querySelectorAll("select#nivel option").length === 3 ::: El select #nivel tiene 3 opciones
+## quiz
+? ¿Qué conecta un label con su campo?
+* El atributo for del label igual al id del campo
+- Que estén uno al lado del otro
+- El atributo name
+= for e id deben coincidir exactamente.
+? ¿Qué atributo define el nombre con el que se envía el dato?
+- id
+* name
+- value
+= Sin name el dato no viaja al servidor.
+? ¿Qué método se usa para enviar una contraseña?
+- get
+* post
+= get pone los datos en la URL; post los envía en el cuerpo de la petición.
+## resumen
+- `form` con `action` (destino) y `method` (`get` o `post`).
+- Cada campo: `label for` + `id` iguales, y un `name`.
+- Tipos: `text`, `email`, `password`, `number`, `tel`, `date`, `checkbox`, `radio`; además `textarea` y `select`.
+- Los radios de un grupo comparten `name`. `placeholder` no reemplaza al label.
+
+@@ 5.2 | Unidad 5 · Formularios | Validación nativa y organización de formularios
+## objetivos
+- Validar datos sin JavaScript con atributos de HTML.
+- Agrupar campos relacionados con `fieldset` y `legend`.
+- Mejorar la experiencia con `autocomplete` y textos de ayuda.
+## teoria
+<p>HTML valida los datos <b>antes de enviarlos</b>. Si algo no cumple, el navegador bloquea el envío y muestra un mensaje.</p>
+<ul>
+<li><code>required</code>: campo obligatorio.</li>
+<li><code>minlength</code> / <code>maxlength</code>: longitud mínima y máxima del texto.</li>
+<li><code>min</code> / <code>max</code> / <code>step</code>: límites e incrementos en números y fechas.</li>
+<li><code>pattern</code>: una <b>expresión regular</b> que el texto debe cumplir. Por ejemplo, <code>pattern="[0-9]{10}"</code> exige exactamente 10 dígitos (un celular colombiano).</li>
+<li><code>type="email"</code> y <code>type="url"</code> validan el formato automáticamente.</li>
+</ul>
+<p><b>Importante:</b> la validación del navegador mejora la experiencia, pero se puede saltar. El servidor <b>siempre</b> debe validar de nuevo.</p>
+<p><b>Organización:</b> <code>&lt;fieldset&gt;</code> agrupa campos relacionados (datos personales, dirección) y <code>&lt;legend&gt;</code> es el título de ese grupo. Es especialmente útil para grupos de radios.</p>
+<p><code>autocomplete</code> (<code>name</code>, <code>email</code>, <code>tel</code>, <code>new-password</code>) permite que el navegador rellene datos guardados.</p>
+## anatomia
+<input type="tel" id="cel" name="cel" required pattern="[0-9]{10}" autocomplete="tel">
+>> type="tel" ::: Campo de teléfono: muestra el teclado numérico en celulares.
+>> required ::: Atributo booleano: con solo escribirlo, el campo es obligatorio.
+>> pattern="[0-9]{10}" ::: [0-9] = un dígito; {10} = exactamente diez veces.
+>> autocomplete="tel" ::: Permite rellenar con el teléfono guardado en el navegador.
+## paso
+<form>
+  <fieldset>
+    <legend>Datos de acceso</legend>
+    <label for="u">Usuario</label>
+    <input id="u" name="u" required minlength="4">
+    <label for="p">Contraseña</label>
+    <input id="p" name="p" type="password" required minlength="8">
+  </fieldset>
+  <button>Entrar</button>
+</form>
+>> 2-3 ::: fieldset dibuja un recuadro y legend su título. ::: Grupo "Datos de acceso"
+>> 5 ::: Usuario obligatorio de mínimo 4 caracteres. ::: —
+>> 7 ::: Contraseña oculta, obligatoria, de mínimo 8 caracteres. ::: —
+>> Envío ::: Con usuario "ab" el navegador bloquea el envío y pide más caracteres. ::: Mensaje de validación
+## errores
+!! Confiar solo en la validación del navegador
+<input name="edad" type="number" min="18">
+:: Un usuario puede saltarse la restricción desde las herramientas del navegador
+=> Valida también en el servidor. HTML mejora la experiencia, no la seguridad.
+!! pattern que no coincide con el formato real
+<input pattern="[0-9]{10}" placeholder="300 123 4567">
+:: El ejemplo tiene espacios y el patrón no los permite: el usuario no entiende el error
+=> Haz que el ejemplo y el patrón coincidan, y explica el formato en el label.
+## ejercicio
+### Registro validado
+<p>Completa los atributos: <code>#usuario</code> obligatorio con mínimo 4 caracteres; <code>#clave</code> tipo password, obligatoria, mínimo 8; <code>#celular</code> tipo tel, obligatorio, con <code>pattern="[0-9]{10}"</code>; <code>#edad</code> tipo number con mínimo 14 y máximo 99.</p>
+--- start
+<form>
+  <label for="usuario">Usuario</label>
+  <input id="usuario" name="usuario" ___>
+
+  <label for="clave">Contraseña</label>
+  <input id="clave" name="clave" ___>
+
+  <label for="celular">Celular (10 dígitos)</label>
+  <input id="celular" name="celular" ___>
+
+  <label for="edad">Edad</label>
+  <input id="edad" name="edad" ___>
+
+  <button type="submit">Registrarme</button>
+</form>
+--- solution
+<form>
+  <label for="usuario">Usuario</label>
+  <input id="usuario" name="usuario" required minlength="4">
+
+  <label for="clave">Contraseña</label>
+  <input id="clave" name="clave" type="password" required minlength="8">
+
+  <label for="celular">Celular (10 dígitos)</label>
+  <input id="celular" name="celular" type="tel" required pattern="[0-9]{10}">
+
+  <label for="edad">Edad</label>
+  <input id="edad" name="edad" type="number" min="14" max="99">
+
+  <button type="submit">Registrarme</button>
+</form>
+--- hint
+Los atributos se separan con espacios: required minlength="4"; type="password" required minlength="8"; type="tel" required pattern="[0-9]{10}"; type="number" min="14" max="99".
+--- tests
+d.querySelector("#usuario")?.required && d.querySelector("#usuario").minLength === 4 ::: Usuario obligatorio con mínimo 4
+d.querySelector("#clave")?.type === "password" && d.querySelector("#clave").required && d.querySelector("#clave").minLength === 8 ::: Contraseña oculta, obligatoria, mínimo 8
+d.querySelector("#celular")?.type === "tel" && d.querySelector("#celular").required && d.querySelector("#celular").pattern === "[0-9]{10}" ::: Celular tel, obligatorio y con patrón de 10 dígitos
+d.querySelector("#edad")?.type === "number" && d.querySelector("#edad").min === "14" && d.querySelector("#edad").max === "99" ::: Edad numérica entre 14 y 99
+(() => { const c = d.querySelector("#celular"); if (!c) return false; c.value = "300123"; const a = c.checkValidity(); c.value = "3001234567"; const b = c.checkValidity(); c.value = ""; return !a && b; })() ::: El celular rechaza 6 dígitos y acepta 10
+## ejercicio
+### Agrupar con fieldset
+<p>Envuelve los dos radios en un <code>fieldset</code> con la <code>legend</code> <code>Tipo de documento</code>, y haz obligatoria la selección agregando <code>required</code> al primer radio.</p>
+--- start
+<form>
+  ___
+    <input type="radio" id="cc" name="doc" value="cc"><label for="cc">Cédula</label>
+    <input type="radio" id="ti" name="doc" value="ti"><label for="ti">Tarjeta de identidad</label>
+  ___
+</form>
+--- solution
+<form>
+  <fieldset>
+    <legend>Tipo de documento</legend>
+    <input type="radio" id="cc" name="doc" value="cc" required><label for="cc">Cédula</label>
+    <input type="radio" id="ti" name="doc" value="ti"><label for="ti">Tarjeta de identidad</label>
+  </fieldset>
+</form>
+--- hint
+<fieldset><legend>Tipo de documento</legend> ... </fieldset>, y required dentro del primer input.
+--- tests
+d.querySelector("fieldset legend")?.textContent.trim() === "Tipo de documento" ::: El fieldset tiene la legend pedida
+d.querySelectorAll('fieldset input[type="radio"]').length === 2 ::: Los dos radios están dentro del fieldset
+d.querySelector("#cc")?.required === true ::: La selección es obligatoria
+## quiz
+? ¿Qué exige `pattern="[0-9]{4}"`?
+* Exactamente 4 dígitos
+- Un número menor que 4
+- Cualquier texto de 4 letras
+= [0-9] es un dígito y {4} indica cuántas veces.
+? ¿La validación de HTML es suficiente para la seguridad?
+- Sí
+* No, el servidor debe validar de nuevo
+= El usuario puede modificar o saltarse la validación del navegador.
+? ¿Para qué sirve legend?
+- Para escribir una pista dentro del campo
+* Para dar título a un grupo de campos dentro de un fieldset
+- Para enviar el formulario
+= fieldset agrupa y legend nombra el grupo.
+## resumen
+- `required`, `minlength`, `maxlength`, `min`, `max`, `step`, `pattern` y los tipos `email`/`url` validan sin JavaScript.
+- La validación del navegador no reemplaza la del servidor.
+- `fieldset` + `legend` agrupan campos relacionados.
+- `autocomplete` acelera el llenado.
+
+@@ 6.1 | Unidad 6 · Semántica y accesibilidad | HTML semántico
+## objetivos
+- Estructurar una página con elementos semánticos.
+- Diferenciar section, article, aside y div.
+- Explicar por qué la semántica mejora el SEO, la accesibilidad y el mantenimiento.
+## teoria
+<p><b>Semántica</b> es usar el elemento que describe el <b>significado</b> de cada parte. Los buscadores entienden mejor la página, los lectores de pantalla permiten saltar entre regiones y otros desarrolladores leen el código más rápido.</p>
+<ul>
+<li><code>&lt;header&gt;</code>: encabezado de la página o de una sección (logo, título, navegación).</li>
+<li><code>&lt;nav&gt;</code>: bloque de navegación principal.</li>
+<li><code>&lt;main&gt;</code>: el contenido principal. <b>Uno solo por página.</b></li>
+<li><code>&lt;section&gt;</code>: una sección temática que normalmente lleva su propio encabezado.</li>
+<li><code>&lt;article&gt;</code>: contenido independiente que tendría sentido por sí solo: una noticia, un producto, un comentario.</li>
+<li><code>&lt;aside&gt;</code>: contenido complementario: barra lateral, publicidad, enlaces relacionados.</li>
+<li><code>&lt;footer&gt;</code>: pie de la página o de una sección (derechos, contacto).</li>
+<li><code>&lt;div&gt;</code> y <code>&lt;span&gt;</code>: contenedores <b>sin significado</b> (bloque y en línea). Úsalos solo para agrupar con fines de estilo cuando ningún elemento semántico aplica.</li>
+</ul>
+<p>Elementos <b>de bloque</b> (p, h1, div, section) ocupan todo el ancho y empiezan en una línea nueva. Elementos <b>en línea</b> (a, strong, em, span) ocupan solo lo que su contenido y fluyen dentro del texto.</p>
+## anatomia
+<body>
+  <header>…</header>
+  <main>
+    <article>…</article>
+    <aside>…</aside>
+  </main>
+  <footer>…</footer>
+</body>
+>> <header> ::: Región superior: identidad del sitio y navegación.
+>> <main> ::: Región principal y única con el contenido central.
+>> <article> ::: Pieza de contenido independiente dentro de main.
+>> <aside> ::: Contenido relacionado pero secundario.
+>> <footer> ::: Región inferior: información de cierre.
+## paso
+<article>
+  <header>
+    <h2>Nuevo curso de HTML</h2>
+    <p>Publicado el <time datetime="2026-12-11">11 de diciembre</time></p>
+  </header>
+  <p>Ya está disponible el curso 2…</p>
+</article>
+>> 1 ::: article: la noticia completa, que podría publicarse sola. ::: —
+>> 2-5 ::: Un header también puede encabezar un artículo, no solo la página. ::: Encabezado de la noticia
+>> 4 ::: time marca una fecha legible por máquinas con datetime. ::: 11 de diciembre
+>> 6 ::: Cuerpo del artículo. ::: —
+## errores
+!! Sopa de divs
+<div class="header"><div class="nav">…</div></div>
+:: Se ve igual, pero no tiene significado para buscadores ni lectores de pantalla
+=> Usa `<header>` y `<nav>`.
+!! Más de un main
+<main>…</main> <main>…</main>
+:: HTML inválido; las tecnologías de asistencia se confunden
+=> Un solo `main` por página.
+## ejercicio
+### Estructura semántica de un blog
+<p>Construye: un <code>header</code> con el único <code>h1</code> (<code>Blog de tecnología</code>) y un <code>nav</code> con 3 enlaces; un <code>main</code> con 2 <code>article</code>, cada uno con un <code>h2</code> y un párrafo; un <code>aside</code> dentro de main; y un <code>footer</code>.</p>
+--- start
+___
+--- solution
+<header>
+  <h1>Blog de tecnología</h1>
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#">Artículos</a>
+    <a href="#">Contacto</a>
+  </nav>
+</header>
+<main>
+  <article>
+    <h2>¿Qué es HTML?</h2>
+    <p>El lenguaje que estructura la web.</p>
+  </article>
+  <article>
+    <h2>Semántica en HTML</h2>
+    <p>Por qué usar el elemento correcto.</p>
+  </article>
+  <aside>
+    <p>Artículos relacionados</p>
+  </aside>
+</main>
+<footer>
+  <p>© 2026 Blog de tecnología</p>
+</footer>
+--- hint
+Orden: header (h1 + nav con 3 a), main (2 article con h2 + p, y un aside), footer.
+--- tests
+d.querySelectorAll("h1").length === 1 && d.querySelector("header h1")?.textContent.trim() === "Blog de tecnología" ::: El único h1 está en el header
+d.querySelectorAll("header nav a").length >= 3 ::: El nav tiene al menos 3 enlaces
+d.querySelectorAll("main").length === 1 && d.querySelectorAll("main > article").length === 2 ::: Un main con 2 artículos
+[...d.querySelectorAll("main > article")].every(a => a.querySelector("h2") && a.querySelector("p")) ::: Cada artículo tiene h2 y párrafo
+!!d.querySelector("main aside") && !!d.querySelector("body > footer") ::: Hay aside dentro de main y footer
+## quiz
+? ¿Qué elemento usarías para un comentario de un usuario?
+* article
+- aside
+- div
+= Es contenido independiente que tiene sentido por sí solo.
+? ¿Cuántos main puede tener una página?
+- Varios
+* Uno
+- Ninguno
+= main marca el contenido central único.
+? ¿Cuándo es correcto usar div?
+- Siempre
+* Cuando se necesita un contenedor solo para estilo y ningún elemento semántico aplica
+- Nunca
+= div no tiene significado: es el último recurso.
+## resumen
+- Regiones: `header`, `nav`, `main` (único), `section`, `article`, `aside`, `footer`.
+- `div` (bloque) y `span` (en línea) no tienen significado.
+- La semántica mejora el SEO, la accesibilidad y la legibilidad del código.
+
+@@ 6.2 | Unidad 6 · Semántica y accesibilidad | Accesibilidad web
+## objetivos
+- Aplicar las reglas básicas de accesibilidad (a11y).
+- Reemplazar patrones inaccesibles por elementos nativos.
+- Usar ARIA solo cuando HTML no es suficiente.
+## teoria
+<p><b>Accesibilidad</b> (a11y, porque hay 11 letras entre la a y la y) es que cualquier persona pueda usar el sitio: con lector de pantalla, solo con teclado, con baja visión o con limitaciones motoras. En Colombia y otros países es un requisito para entidades públicas, y para todos es una práctica profesional básica.</p>
+<p>Las reglas esenciales:</p>
+<ol>
+<li><b>Idioma</b> declarado: <code>&lt;html lang="es"&gt;</code>.</li>
+<li><b>Imágenes</b> con <code>alt</code> (vacío si son decorativas).</li>
+<li><b>Campos</b> con <code>label</code> conectado.</li>
+<li><b>Elementos nativos</b>: <code>&lt;button&gt;</code> para acciones y <code>&lt;a&gt;</code> para navegar. Un <code>&lt;div onclick&gt;</code> no recibe foco con Tab ni responde a Enter.</li>
+<li><b>Encabezados</b> en orden, sin saltar niveles.</li>
+<li><b>Enlaces</b> con texto descriptivo.</li>
+<li>Botones con solo un ícono: nombre accesible con <code>aria-label</code>.</li>
+</ol>
+<p><b>ARIA</b> (Accessible Rich Internet Applications) son atributos que agregan información para tecnologías de asistencia (<code>aria-label</code>, <code>aria-expanded</code>, <code>role</code>). Primera regla de ARIA: <b>si existe un elemento HTML nativo que hace lo que necesitas, úsalo en lugar de ARIA</b>.</p>
+<p>Prueba rápida: recorre tu página solo con la tecla Tab. Si no puedes completar una tarea sin el mouse, hay un problema.</p>
+## anatomia
+<button type="button" aria-label="Cerrar menú">✕</button>
+>> <button ::: Elemento nativo de acción: enfocable con Tab y activable con Enter o Espacio.
+>> type="button" ::: Indica que no envía formularios; solo ejecuta una acción.
+>> aria-label="Cerrar menú" ::: Nombre que leerá el lector de pantalla, porque el contenido es solo un símbolo.
+>> ✕ ::: Contenido visual del botón.
+## paso
+<html lang="es">
+<img src="banner.jpg" alt="Inscripciones abiertas hasta el 30 de enero">
+<label for="buscar">Buscar</label>
+<input id="buscar" type="search">
+<a href="/cursos">Ver todos los cursos</a>
+>> 1 ::: El lector de pantalla usa la pronunciación del español. ::: —
+>> 2 ::: Quien no ve la imagen recibe su información importante. ::: —
+>> 3-4 ::: El campo se anuncia como "Buscar, campo de búsqueda". ::: —
+>> 5 ::: El enlace se entiende fuera de contexto. ::: —
+## errores
+!! div como botón
+<div onclick="enviar()">Enviar</div>
+:: No se puede usar con teclado ni se anuncia como botón
+=> Usa `<button type="button">Enviar</button>`.
+!! Botón solo con ícono y sin nombre
+<button>🔍</button>
+:: El lector de pantalla dice solo "botón"
+=> Agrega `aria-label="Buscar"`.
+!! ARIA en lugar de HTML nativo
+<span role="button" tabindex="0">Guardar</span>
+:: Funciona a medias y requiere programar el teclado manualmente
+=> Usa el elemento nativo `<button>`.
+## ejercicio
+### Corregir una página inaccesible
+<p>Corrige los 6 problemas: falta <code>lang</code>; una imagen sin <code>alt</code>; el campo <code>#correo</code> sin label; un <code>div</code> con <code>onclick</code> que debe ser <code>button</code>; el botón <code>.icono</code> sin nombre accesible; y un enlace que dice "clic aquí".</p>
+--- start
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Boletín</title></head>
+<body>
+  <h1>Boletín de noticias</h1>
+  <img src="portada.jpg">
+  <input id="correo" type="email" placeholder="Tu correo">
+  <div class="enviar" onclick="console.log('ok')">Suscribirme</div>
+  <button class="icono" type="button">✕</button>
+  <p>Para ver ediciones anteriores haz <a href="/archivo">clic aquí</a>.</p>
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Boletín</title></head>
+<body>
+  <h1>Boletín de noticias</h1>
+  <img src="portada.jpg" alt="Portada del boletín de diciembre">
+  <label for="correo">Correo electrónico</label>
+  <input id="correo" type="email" placeholder="Tu correo">
+  <button class="enviar" type="submit">Suscribirme</button>
+  <button class="icono" type="button" aria-label="Cerrar">✕</button>
+  <p><a href="/archivo">Ver ediciones anteriores del boletín</a></p>
+</body>
+</html>
+--- hint
+lang="es" en html; alt en la imagen; <label for="correo">; cambia el div por <button>; aria-label en el botón de ícono; texto descriptivo en el enlace.
+--- tests
+d.documentElement.lang.startsWith("es") ::: El documento declara su idioma
+[...d.querySelectorAll("img")].every(i => i.hasAttribute("alt")) ::: Todas las imágenes tienen alt
+!!d.querySelector('label[for="correo"]') ::: El campo de correo tiene label
+!d.querySelector("[onclick]") && [...d.querySelectorAll("button")].some(b => /Suscribirme/.test(b.textContent)) ::: Suscribirme es un button real, sin div con onclick
+(d.querySelector("button.icono")?.getAttribute("aria-label") || "").trim().length > 0 ::: El botón de ícono tiene aria-label
+![...d.querySelectorAll("a")].some(a => /clic aqu[ií]|click aqu[ií]/i.test(a.textContent)) ::: Ningún enlace dice "clic aquí"
+## quiz
+? ¿Por qué no usar `<div onclick>` como botón?
+* No es enfocable con teclado ni se anuncia como botón
+- Porque no se puede poner color
+- Porque es más lento
+= button trae de serie foco, teclado y semántica.
+? ¿Cuál es la primera regla de ARIA?
+- Usar ARIA en todos los elementos
+* Preferir un elemento HTML nativo si existe
+- Usar role en lugar de etiquetas
+= ARIA complementa; no reemplaza la semántica nativa.
+? ¿Cómo se da nombre a un botón que solo tiene un ícono?
+- Con title en el body
+* Con aria-label
+- Con un comentario HTML
+= aria-label define el nombre accesible.
+## resumen
+- Idioma, `alt`, `label`, elementos nativos, encabezados en orden y enlaces descriptivos.
+- `button` para acciones, `a` para navegar.
+- ARIA solo cuando HTML no alcanza; `aria-label` para botones de ícono.
+- Prueba navegando únicamente con el teclado.
+
+@@ 7.1 | Unidad 7 · Proyecto final | Proyecto integrador: página de portafolio profesional
+## objetivos
+- Integrar estructura, texto, enlaces, imágenes, listas, tablas, formularios, semántica y accesibilidad.
+- Preparar la página para buscadores y redes sociales.
+- Construir una página lista para recibir estilos en el curso de CSS.
+## teoria
+<p><b>Enunciado:</b> construye la página de portafolio de un desarrollador. Es el tipo de página que se presenta a empleadores y clientes, y la base que vas a diseñar en el curso 3.</p>
+<p><b>Requisitos funcionales:</b></p>
+<ol>
+<li><b>Documento</b>: <code>lang="es"</code>, <code>charset</code>, <code>viewport</code>, <code>title</code> y <code>meta description</code> (resumen para Google, de 50 a 160 caracteres).</li>
+<li><b>Encabezado</b>: <code>header</code> con el nombre en el único <code>h1</code> y un <code>nav</code> con enlaces internos a las secciones.</li>
+<li><b>Sobre mí</b>: <code>section#sobre-mi</code> con foto (<code>img</code> con alt) y un párrafo.</li>
+<li><b>Proyectos</b>: <code>section#proyectos</code> con al menos 2 <code>article</code>, cada uno con <code>h3</code>, descripción y enlace.</li>
+<li><b>Habilidades</b>: <code>section#habilidades</code> con una lista.</li>
+<li><b>Contacto</b>: <code>section#contacto</code> con un formulario accesible y validado (nombre, correo, mensaje).</li>
+<li><b>Pie</b>: <code>footer</code> con © y el año.</li>
+</ol>
+<p><b>Metadatos para redes:</b> las etiquetas Open Graph controlan cómo se ve el enlace al compartirlo en WhatsApp o LinkedIn: <code>&lt;meta property="og:title" content="..."&gt;</code> y <code>og:description</code>.</p>
+<p><b>Método de trabajo:</b> primero el esqueleto semántico (header, main con secciones, footer), luego el contenido de cada sección y por último la revisión de accesibilidad con la lista del tema 6.2.</p>
+## anatomia
+<meta name="description" content="Portafolio de Ana Pérez, desarrolladora web en Bogotá.">
+>> <meta ::: Metadato: va en el head y no se dibuja.
+>> name="description" ::: Tipo de metadato: la descripción de la página.
+>> content="..." ::: El texto que los buscadores pueden mostrar bajo el título del resultado.
+## paso
+<nav>
+  <a href="#sobre-mi">Sobre mí</a>
+  <a href="#proyectos">Proyectos</a>
+</nav>
+<main>
+  <section id="sobre-mi">…</section>
+  <section id="proyectos">…</section>
+</main>
+>> 1-4 ::: El nav contiene enlaces internos a cada sección. ::: Menú
+>> 6-7 ::: Cada sección tiene el id que coincide con su enlace. ::: Destinos del menú
+>> Resultado ::: Una página de una sola pantalla (one-page) navegable. ::: —
+## errores
+!! Enlaces del menú que no llevan a ninguna parte
+<a href="#portafolio">Proyectos</a> … <section id="proyectos">
+:: El menú no funciona
+=> Cada `href="#x"` debe tener un elemento con `id="x"`.
+!! Formulario sin labels ni validación
+<input placeholder="Correo">
+:: Inaccesible y acepta datos inválidos
+=> `label` conectado, `type="email"` y `required`.
+## ejercicio
+### Portafolio completo
+<p>Construye la página cumpliendo los 7 requisitos del enunciado. Las pruebas revisan cada uno.</p>
+--- start
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  ___
+</head>
+<body>
+  ___
+</body>
+</html>
+--- solution
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Pérez | Desarrolladora web</title>
+  <meta name="description" content="Portafolio de Ana Pérez, desarrolladora web en Bogotá: proyectos, habilidades y contacto.">
+  <meta property="og:title" content="Ana Pérez | Desarrolladora web">
+  <meta property="og:description" content="Proyectos, habilidades y contacto.">
+</head>
+<body>
+  <header>
+    <h1>Ana Pérez</h1>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <img src="https://picsum.photos/200" alt="Retrato de Ana Pérez" width="200" height="200">
+      <p>Desarrolladora web enfocada en sitios accesibles y rápidos.</p>
+    </section>
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <article>
+        <h3>Tienda virtual</h3>
+        <p>Catálogo con carrito de compras.</p>
+        <a href="https://github.com">Ver el código del proyecto</a>
+      </article>
+      <article>
+        <h3>Sistema de notas</h3>
+        <p>Cálculo de promedios y reportes.</p>
+        <a href="https://github.com">Ver el código del proyecto</a>
+      </article>
+    </section>
+
+    <section id="habilidades">
+      <h2>Habilidades</h2>
+      <ul>
+        <li>HTML semántico</li>
+        <li>JavaScript</li>
+        <li>Accesibilidad web</li>
+      </ul>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <form method="post">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" required>
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" required>
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" required minlength="10"></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Ana Pérez</p>
+  </footer>
+</body>
+</html>
+--- hint
+Empieza por el esqueleto: header (h1 + nav), main con las cuatro section (con sus id), footer. Luego llena cada sección y completa el head.
+--- tests
+d.documentElement.lang.startsWith("es") && /width=device-width/.test(d.querySelector('meta[name="viewport"]')?.content || "") && d.title.trim().length > 0 ::: 1. Documento: idioma, viewport y título
+(() => { const c = d.querySelector('meta[name="description"]')?.content || ""; return c.length >= 50 && c.length <= 160; })() ::: 1. Meta description de 50 a 160 caracteres
+d.querySelectorAll("h1").length === 1 && !!d.querySelector("header h1") && (() => { const as = [...d.querySelectorAll('header nav a[href^="#"]')]; return as.length >= 4 && as.every(a => d.querySelector(a.getAttribute("href"))); })() ::: 2. Header con el único h1 y un nav de 4+ enlaces internos que funcionan
+(() => { const s = d.querySelector("main section#sobre-mi"); const i = s?.querySelector("img"); return !!s && !!i && (i.getAttribute("alt") || "").trim().length > 3 && !!s.querySelector("p"); })() ::: 3. Sobre mí con foto (alt descriptivo) y párrafo
+(() => { const a = d.querySelectorAll("section#proyectos article"); return a.length >= 2 && [...a].every(x => x.querySelector("h3") && x.querySelector("p") && x.querySelector("a[href]")); })() ::: 4. Proyectos: 2+ artículos con h3, descripción y enlace
+d.querySelectorAll("section#habilidades li").length >= 3 ::: 5. Habilidades en una lista de 3+ elementos
+(() => { const f = d.querySelector("section#contacto form"); if (!f) return false; const e = f.querySelector('input[type="email"]'); const t = f.querySelector("textarea"); const fields = [...f.querySelectorAll("input, textarea")]; return !!e && e.required && !!t && fields.every(x => x.id && d.querySelector(`label[for="${x.id}"]`)) && !!f.querySelector('[type="submit"]'); })() ::: 6. Formulario accesible: labels, email obligatorio, textarea y envío
+/©/.test(d.querySelector("body > footer")?.textContent || "") && /20\d\d/.test(d.querySelector("body > footer")?.textContent || "") ::: 7. Footer con © y año
+## quiz
+? ¿Dónde se escribe la meta description?
+* En el head
+- En el footer
+- En el h1
+= Es un metadato: va en el head y no se dibuja.
+? ¿Para qué sirven las etiquetas og:title y og:description?
+- Para el SEO de Google únicamente
+* Para definir cómo se ve el enlace al compartirlo en redes
+- Para validar formularios
+= Open Graph controla la vista previa en WhatsApp, LinkedIn, Facebook y otras redes.
+? ¿Qué orden de trabajo es el recomendado?
+* Esqueleto semántico, contenido y revisión de accesibilidad
+- Estilos, contenido y luego estructura
+- Escribir todo en divs y corregir al final
+= La estructura primero evita reescribir después.
+## resumen
+- Una página profesional combina documento completo, semántica, contenido accesible y metadatos.
+- `meta description` y Open Graph preparan la página para buscadores y redes.
+- Trabaja en orden: esqueleto, contenido, revisión.
+- Completaste el curso de HTML. Siguiente curso: CSS, para diseñar esta misma página.
+
+</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/runmode/runmode.min.js"></script>
@@ -2798,8 +4420,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const md = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
 
 const COURSES = [
-  { k: "js", n: "Fundamentos de Programación", lang: "JavaScript", on: true, d: "Lógica, datos, decisiones, ciclos, funciones, arreglos, objetos y errores." },
-  { k: "html", n: "Estructura de páginas web", lang: "HTML", on: false, d: "Documentos, semántica, formularios, accesibilidad y SEO." },
+  { k: "js", n: "Fundamentos de Programación", lang: "JavaScript", on: true, mode: "javascript", d: "Lógica, datos, decisiones, ciclos, funciones, arreglos, objetos y errores.",
+    intro: "Aprende a pensar como programador: representar datos, tomar decisiones, repetir procesos, organizar el código en funciones y trabajar con colecciones de datos reales. No necesitas conocimientos previos. Al final desarrollas un sistema de notas completo." },
+  { k: "html", n: "Estructura de páginas web", lang: "HTML", on: true, mode: "htmlmixed", d: "Documentos, semántica, formularios, accesibilidad y SEO.",
+    intro: "Aprende a construir páginas web bien estructuradas: documentos, texto, enlaces, imágenes, tablas, formularios validados, semántica y accesibilidad. Cada ejercicio se ve en vivo en la vista previa. Al final construyes tu portafolio profesional, que diseñarás en el curso de CSS." },
   { k: "css", n: "Diseño y maquetación web", lang: "CSS", on: false, d: "Selectores, modelo de caja, Flexbox, Grid y diseño responsivo." },
   { k: "py", n: "Programación con Python", lang: "Python", on: false, d: "Fundamentos aplicados a datos, archivos y automatización." },
   { k: "java", n: "Programación orientada a objetos", lang: "Java", on: false, d: "Tipos, clases, herencia, colecciones y arquitectura por capas." },
@@ -2845,11 +4469,11 @@ function parseQuiz(s) {
     return q;
   });
 }
-function parseCourse(id) {
-  return document.getElementById(id).textContent.split(/^@@ /m).slice(1).map(b => {
+function parseCourse(C) {
+  return document.getElementById("c-" + C.k).textContent.split(/^@@ /m).slice(1).map(b => {
     const nl = b.indexOf("\n");
     const [num, unit, title] = b.slice(0, nl).split("|").map(x => x.trim());
-    const T = { num, unit, title, id: "js-" + num.replace(".", "-"), ex: [] };
+    const T = { num, unit, title, id: C.k + "-" + num.replace(".", "-"), ex: [], C };
     const parts = b.slice(nl + 1).split(/^## (\w+)[ \t]*$/m);
     for (let i = 1; i < parts.length; i += 2) {
       const k = parts[i], v = parts[i + 1].replace(/^\n/, "").replace(/\s+$/, "");
@@ -2861,9 +4485,11 @@ function parseCourse(id) {
     return T;
   });
 }
-const TOPICS = parseCourse("c-js");
-const UNITS = [...new Set(TOPICS.map(t => t.unit))];
+const ON = COURSES.filter(c => c.on);
+for (const c of ON) { c.topics = parseCourse(c); c.units = [...new Set(c.topics.map(t => t.unit))]; }
+const TOPICS = ON.flatMap(c => c.topics);
 const byId = id => TOPICS.find(t => t.id === id);
+const course = k => ON.find(c => c.k === k);
 
 /* ---------- progreso ---------- */
 let P = { ex: {}, quiz: {}, code: {}, last: null };
@@ -2878,40 +4504,43 @@ function status(T) {
   return "";
 }
 const stLabel = s => s === "ok" ? "Aprobado" : s === "half" ? "En progreso" : "Pendiente";
-const nextPending = () => TOPICS.find(t => status(t) !== "ok") || TOPICS[TOPICS.length - 1];
+const nextPending = (list = TOPICS) => list.find(t => status(t) !== "ok") || list[list.length - 1];
 
 function renderTop(view) {
   const n = TOPICS.filter(t => status(t) === "ok").length;
   $("#mfill").style.width = (n / TOPICS.length * 100) + "%";
   $("#mtxt").textContent = `${n} de ${TOPICS.length} temas aprobados`;
   $("#n-cursos").setAttribute("aria-current", view === "cursos");
-  $("#n-js").setAttribute("aria-current", view === "js");
+  $("#ncourses").innerHTML = ON.map(c => `<a href="#curso-${c.k}" aria-current="${view === c.k}">${c.lang}</a>`).join("");
 }
 
 /* ---------- catálogo ---------- */
 function renderCursos() {
   const n = TOPICS.filter(t => status(t) === "ok").length;
   $("#path").innerHTML = `<h2>Ruta del programa, en este orden</h2>` + COURSES.map((c, i) => {
-    const tag = c.on ? (n ? `${n}/${TOPICS.length} temas` : "Disponible") : "Próximamente";
+    const cn = c.on ? c.topics.filter(t => status(t) === "ok").length : 0;
+    const tag = c.on ? (cn === c.topics.length ? "Aprobado" : cn ? `${cn}/${c.topics.length} temas` : `${c.topics.length} temas`) : "Próximamente";
     const inner = `<b>${i + 1}</b><span><strong>${c.n}</strong><small>${c.lang} · ${c.d}</small></span><em>${tag}</em>`;
     return c.on ? `<a class="step on" href="#curso-${c.k}">${inner}</a>` : `<div class="step">${inner}</div>`;
   }).join("");
-  $("#go").textContent = n ? "Continuar el curso 1" : "Empezar el curso 1";
-  $("#go").href = n ? "#" + nextPending().id : "#curso-js";
+  const np = nextPending();
+  $("#go").textContent = n ? `Continuar: ${np.C.lang} ${np.num}` : "Empezar el curso 1";
+  $("#go").href = n ? "#" + np.id : "#curso-js";
 }
 
 /* ---------- pénsum ---------- */
-function renderCurso() {
+function renderCurso(C) {
+  const TOPICS = C.topics, UNITS = C.units, pos = COURSES.indexOf(C) + 1;
   const done = TOPICS.filter(t => status(t) === "ok").length;
   const nex = TOPICS.reduce((a, t) => a + t.ex.length, 0);
   const nq = TOPICS.reduce((a, t) => a + t.qz.length, 0);
   $("#v-curso").innerHTML = `
     <div class="chead">
-      <div><small>Curso 1 · JavaScript</small><h1>Fundamentos de Programación</h1>
-      <p>Aprende a pensar como programador: representar datos, tomar decisiones, repetir procesos, organizar el código en funciones y trabajar con colecciones de datos reales. No necesitas conocimientos previos. Al final desarrollas un sistema de notas completo.</p></div>
+      <div><small>Curso ${pos} · ${C.lang}</small><h1>${C.n}</h1>
+      <p>${C.intro}</p></div>
       <div class="facts"><div><b>${UNITS.length}</b><span>unidades</span></div><div><b>${TOPICS.length}</b><span>temas</span></div><div><b>${nex}</b><span>ejercicios</span></div><div><b>${nq}</b><span>preguntas</span></div><div><b>≈ ${Math.round(TOPICS.length * 0.75)} h</b><span>de estudio</span></div><div><b>${done}</b><span>aprobados</span></div></div>
     </div>
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><b>Tu avance: ${Math.round(done / TOPICS.length * 100)} %</b><a class="btn pri" href="#${nextPending().id}">${done ? "Continuar" : "Empezar el tema 1.1"}</a></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><b>Tu avance: ${Math.round(done / TOPICS.length * 100)} %</b><a class="btn pri" href="#${nextPending(TOPICS).id}">${done ? "Continuar" : "Empezar el tema 1.1"}</a></div>
     <div class="pbar"><span style="width:${done / TOPICS.length * 100}%"></span></div>
     ${UNITS.map(u => {
       const ts = TOPICS.filter(t => t.unit === u), ok = ts.filter(t => status(t) === "ok").length;
@@ -2923,12 +4552,27 @@ function renderCurso() {
 }
 
 /* ---------- resaltado ---------- */
+let MODE = "javascript";
 function hl(code) {
   const el = document.createElement("code");
-  if (window.CodeMirror && CodeMirror.runMode) CodeMirror.runMode(code, "javascript", el); else el.textContent = code;
+  if (window.CodeMirror && CodeMirror.runMode) CodeMirror.runMode(code, MODE, el); else el.textContent = code;
   return el.innerHTML;
 }
 const hlLines = code => code.split("\n").map(l => `<span class="l">${l ? hl(l) : " "}</span>`).join("");
+
+/* ---------- HTML en vista previa ---------- */
+function frame(f, html) {
+  return new Promise(r => { f.onload = () => { f.onload = null; setTimeout(() => r(f), 50); }; f.srcdoc = html; });
+}
+async function frameTests(f, tests, code) {
+  const d = f.contentDocument, w = f.contentWindow;
+  const gs = (sel, p) => { const el = d.querySelector(sel); return el ? w.getComputedStyle(el).getPropertyValue(p).trim() : ""; };
+  const rules = () => { const out = []; for (const s of d.styleSheets) { try { for (const r of s.cssRules) out.push(r); } catch (e) {} } return out; };
+  const AF = Object.getPrototypeOf(async function () {}).constructor;
+  const res = [];
+  for (const t of tests) { try { res.push(!!(await new AF("d", "w", "gs", "rules", "__code", "return (" + t + ")")(d, w, gs, rules, code))); } catch (e) { res.push(false); } }
+  return res;
+}
 
 /* ---------- ejecución ---------- */
 async function core(code, tests) {
@@ -2981,18 +4625,21 @@ function explain(err) {
 /* ---------- vista de tema ---------- */
 let cur = null, exi = 0, cm = null, busy = false, saveT = null;
 function renderSide() {
-  $("#side").innerHTML = UNITS.map(u => `<h4>${esc(u)}</h4>` + TOPICS.filter(t => t.unit === u).map(t =>
+  const C = cur.C;
+  $("#side").innerHTML = `<h4 style="color:var(--ink);font-size:14px">${C.lang} · ${C.n}</h4>` + C.units.map(u => `<h4>${esc(u)}</h4>` + C.topics.filter(t => t.unit === u).map(t =>
     `<a href="#${t.id}" aria-current="${cur && t.id === cur.id}"><code>${t.num}</code><span>${esc(t.title)}</span><i class="dot ${status(t)}"></i></a>`).join("")).join("");
 }
 const SECS = [["s-obj", "Objetivos"], ["s-exp", "Explicación"], ["s-ana", "Anatomía"], ["s-pas", "Paso a paso"], ["s-err", "Errores comunes"], ["s-pra", "Práctica"], ["s-qz", "Evaluación"], ["s-res", "Resumen"]];
 
 function renderTema(T) {
   cur = T; P.last = T.id; save();
-  const i = TOPICS.indexOf(T), prev = TOPICS[i - 1], next = TOPICS[i + 1];
-  const runnable = /console\.log/.test(T.pas.code);
+  const C = T.C, isHtml = C.k === "html";
+  MODE = C.mode;
+  const i = C.topics.indexOf(T), prev = C.topics[i - 1], next = C.topics[i + 1];
+  const runnable = isHtml || /console\.log/.test(T.pas.code);
   const three = T.pas.rows.some(r => r.length > 2);
   $("#doc").innerHTML = `
-    <div class="crumb"><button class="btn menu-btn" id="menu">☰ Pénsum</button><a href="#curso-js">Fundamentos de Programación</a><span>›</span><span>${esc(T.unit)}</span></div>
+    <div class="crumb"><button class="btn menu-btn" id="menu">☰ Pénsum</button><a href="#curso-${C.k}">${C.n}</a><span>›</span><span>${esc(T.unit)}</span></div>
     <h1>${T.num} ${esc(T.title)}</h1>
     <nav class="toc" aria-label="Secciones del tema">${SECS.map(([id, n], k) => `<a href="#${T.id}" data-s="${id}">${k + 1}. ${n}</a>`).join("")}</nav>
 
@@ -3009,7 +4656,7 @@ function renderTema(T) {
     <section class="sec" id="s-pas"><h2><span>4</span>Paso a paso</h2>
       <p>Así ejecuta la computadora este programa, línea por línea:</p>
       <pre class="ex ln"><code>${hlLines(T.pas.code)}</code></pre>
-      ${runnable ? `<div class="runex"><button class="btn dark" id="exrun">▶ Ejecutar este ejemplo</button><pre id="exout"></pre></div>` : ""}
+      ${runnable ? `<div class="runex"><button class="btn dark" id="exrun">${isHtml ? "▶ Ver el resultado en el navegador" : "▶ Ejecutar este ejemplo"}</button>${isHtml ? `<iframe id="exprev" class="exprev" title="Resultado del ejemplo"></iframe>` : `<pre id="exout"></pre>`}</div>` : ""}
       <table class="stack"><thead><tr><th>Línea / paso</th><th>Qué ocurre</th>${three ? "<th>Resultado</th>" : ""}</tr></thead><tbody>${T.pas.rows.map(r => `<tr><td class="r"><code>${esc(r[0])}</code></td><td>${md(r[1] || "")}</td>${three ? `<td><code>${esc(r[2] || "")}</code></td>` : ""}</tr>`).join("")}</tbody></table>
     </section>
 
@@ -3018,14 +4665,14 @@ function renderTema(T) {
       <dl><dt>Lo que verás</dt><dd>${md(e.msg)}</dd><dt>Cómo corregirlo</dt><dd>${md(e.fix)}</dd></dl></div>`).join("")}</div></section>
 
     <section class="sec" id="s-pra"><h2><span>6</span>Práctica</h2>
-      <p>Completa los espacios <code>___</code> o escribe el código pedido. <b>▶ Ejecutar</b> muestra la salida; <b>✓ Comprobar</b> califica con las pruebas.</p>
+      <p>Completa los espacios <code>___</code> o escribe el código pedido. <b>▶ Ejecutar</b> muestra ${isHtml ? "el resultado en la vista previa (también se actualiza mientras escribes)" : "la salida"}; <b>✓ Comprobar</b> califica con las pruebas.</p>
       <div class="lab">
         <div class="etabs" role="tablist">${T.ex.map((e, k) => `<button role="tab" data-e="${k}" aria-selected="false"><i class="dot ${P.ex[exKey(T, k)] ? "ok" : ""}"></i>Ejercicio ${k + 1}</button>`).join("")}</div>
         <div class="task" id="task"></div>
         <div class="work">
           <div class="tb"><button class="btn" id="run">▶ Ejecutar</button><button class="btn pri" id="check">✓ Comprobar</button><button class="btn" id="hintb">Pista</button><button class="btn" id="sol">Solución</button><button class="btn" id="reset">Reiniciar</button><span class="stat" id="stat"></span></div>
           <div class="edwrap"><textarea id="code" spellcheck="false" aria-label="Editor de código"></textarea></div>
-          <div class="out"><div><h4>Consola</h4><pre id="console"></pre></div><div><h4>Pruebas</h4><ul id="tests"></ul><div id="notes"></div></div></div>
+          <div class="out">${isHtml ? `<div class="pv"><h4>Vista previa</h4><iframe id="prev" title="Vista previa"></iframe></div>` : `<div><h4>Consola</h4><pre id="console"></pre></div>`}<div><h4>Pruebas</h4><ul id="tests"></ul><div id="notes"></div></div></div>
         </div>
       </div>
     </section>
@@ -3038,11 +4685,12 @@ function renderTema(T) {
     <section class="sec" id="s-res"><h2><span>8</span>Resumen</h2><ul class="sum">${T.resumen.map(r => `<li>${md(r)}</li>`).join("")}</ul>
       <p id="tstate"></p></section>
 
-    <div class="nav2">${prev ? `<a class="btn" href="#${prev.id}">← ${prev.num} ${esc(prev.title)}</a>` : `<a class="btn" href="#curso-js">← Pénsum</a>`}${next ? `<a class="btn dark" href="#${next.id}">${next.num} ${esc(next.title)} →</a>` : `<a class="btn dark" href="#curso-js">Ver pénsum →</a>`}</div>`;
+    <div class="nav2">${prev ? `<a class="btn" href="#${prev.id}">← ${prev.num} ${esc(prev.title)}</a>` : `<a class="btn" href="#curso-${C.k}">← Pénsum</a>`}${next ? `<a class="btn dark" href="#${next.id}">${next.num} ${esc(next.title)} →</a>` : `<a class="btn dark" href="#curso-${C.k}">Ver pénsum →</a>`}</div>`;
 
   $("#doc").querySelector(".toc").addEventListener("click", e => { const a = e.target.closest("[data-s]"); if (!a) return; e.preventDefault(); document.getElementById(a.dataset.s).scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("#menu").addEventListener("click", e => { e.stopPropagation(); $("#side").classList.toggle("open"); });
-  if (runnable) $("#exrun").addEventListener("click", async () => {
+  if (runnable && isHtml) $("#exrun").addEventListener("click", () => { const f = $("#exprev"); f.style.display = "block"; frame(f, T.pas.code); });
+  else if (runnable) $("#exrun").addEventListener("click", async () => {
     const o = $("#exout"); o.style.display = "block"; o.textContent = "Ejecutando…";
     const r = await runJS(T.pas.code, []);
     o.textContent = r.logs.join("\n") + (r.err ? (r.logs.length ? "\n" : "") + "✖ " + r.err : "") || "(sin salida)";
@@ -3058,7 +4706,7 @@ function renderTema(T) {
   const ta = $("#code");
   cm = null;
   if (window.CodeMirror) {
-    cm = CodeMirror.fromTextArea(ta, { lineNumbers: true, theme: "tc", mode: "javascript", indentUnit: 2, tabSize: 2, autoCloseBrackets: true, matchBrackets: true,
+    cm = CodeMirror.fromTextArea(ta, { lineNumbers: true, theme: "tc", mode: C.mode, indentUnit: 2, tabSize: 2, autoCloseBrackets: true, matchBrackets: true,
       extraKeys: { "Ctrl-Enter": () => run(false), "Cmd-Enter": () => run(false), "Shift-Ctrl-Enter": () => run(true), "Shift-Cmd-Enter": () => run(true), Tab: c => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("  ") } });
     cm.on("change", onEdit);
   } else {
@@ -3068,7 +4716,7 @@ function renderTema(T) {
   const firstOpen = T.ex.findIndex((e, k) => !P.ex[exKey(T, k)]);
   openEx(firstOpen < 0 ? 0 : firstOpen);
   tstate();
-  renderSide(); renderTop("js");
+  renderSide(); renderTop(C.k);
   $("#side").classList.remove("open");
   window.scrollTo(0, 0);
 }
@@ -3081,7 +4729,11 @@ function arm(sel, label, ask, fn) {
 }
 const getCode = () => cm ? cm.getValue() : $("#code").value;
 function setCode(v) { if (cm) { cm.setValue(v); cm.clearHistory(); } else $("#code").value = v; onEdit(); }
-function onEdit() { clearTimeout(saveT); saveT = setTimeout(() => { if (cur) { P.code[exKey(cur, exi)] = getCode(); save(); } }, 400); }
+let liveT = null;
+function onEdit() {
+  clearTimeout(saveT); saveT = setTimeout(() => { if (cur) { P.code[exKey(cur, exi)] = getCode(); save(); } }, 400);
+  if (cur && cur.C.k === "html") { clearTimeout(liveT); liveT = setTimeout(() => { const f = $("#prev"); if (f) frame(f, getCode()); }, 450); }
+}
 const stat = t => { $("#stat").textContent = t; };
 function note(kind, html, replace) { const n = $("#notes"); const d = `<div class="note ${kind}">${html}</div>`; n.innerHTML = replace ? d : n.innerHTML + d; }
 function openEx(k) {
@@ -3092,7 +4744,8 @@ function openEx(k) {
   $("#task").innerHTML = `<h3>${esc(E.title)}</h3>${E.task}`;
   const v = P.code[exKey(cur, k)] ?? E.start ?? "";
   if (cm) { cm.setValue(v); cm.clearHistory(); setTimeout(() => cm.refresh(), 0); } else $("#code").value = v;
-  $("#console").innerHTML = `<span class="m">La salida de tu programa aparecerá aquí.</span>`;
+  if ($("#console")) $("#console").innerHTML = `<span class="m">La salida de tu programa aparecerá aquí.</span>`;
+  if ($("#prev")) frame($("#prev"), v);
   $("#tests").innerHTML = E.tests.map(t => `<li><span class="ic">·</span><span>${esc(t.m)}</span></li>`).join("");
   $("#notes").innerHTML = P.ex[exKey(cur, k)] ? `<div class="note win">Ya superaste este ejercicio.</div>` : "";
   stat("");
@@ -3107,11 +4760,17 @@ async function run(check) {
   busy = true;
   const T = cur, k = exi, E = T.ex[k], code = getCode();
   stat(check ? "Comprobando…" : "Ejecutando…");
-  const r = await runJS(code, check ? E.tests.map(t => t.e) : []);
+  let r;
+  if (T.C.k === "html") {
+    const f = await frame($("#prev"), code);
+    r = { res: check ? await frameTests(f, E.tests.map(t => t.e), code) : [] };
+  } else {
+    r = await runJS(code, check ? E.tests.map(t => t.e) : []);
+  }
   busy = false;
   if (cur !== T || exi !== k) return;
-  consoleOut(r.logs, r.err);
-  if (!check) { stat(r.err ? "Terminó con error" : "Listo"); return; }
+  if (T.C.k !== "html") consoleOut(r.logs, r.err);
+  if (!check) { stat(r.err ? "Terminó con error" : T.C.k === "html" ? "Vista previa actualizada" : "Listo"); return; }
   const ok = r.res.filter(Boolean).length, all = E.tests.length;
   $("#tests").innerHTML = E.tests.map((t, j) => `<li class="${r.res[j] ? "ok" : "no"}"><span class="ic">${r.res[j] ? "✓" : "✕"}</span><span>${esc(t.m)}</span></li>`).join("");
   if (ok === all) {
@@ -3120,7 +4779,7 @@ async function run(check) {
     const nk = T.ex.findIndex((e, j) => !P.ex[exKey(T, j)]);
     note("win", `<b>Ejercicio superado.</b> ${nk >= 0 ? `Sigue con el ejercicio ${nk + 1}.` : "Completaste la práctica: sigue con la evaluación (sección 7)."}`, true);
     stat("Todas las pruebas pasan");
-    tstate(); renderSide(); renderTop("js");
+    tstate(); renderSide(); renderTop(T.C.k);
   } else {
     let h = "";
     if (code.includes("___")) h += `<div class="note tip">Todavía hay espacios <code>___</code> sin completar.</div>`;
@@ -3146,7 +4805,7 @@ function gradeQuiz(e) {
   if (answered < T.qz.length) { $("#qres").textContent = `Responde todas las preguntas (${answered} de ${T.qz.length}).`; return; }
   P.quiz[T.id] = Math.max(ok, P.quiz[T.id] || 0); save();
   $("#qres").textContent = ok === T.qz.length ? `${ok} de ${T.qz.length}: evaluación aprobada.` : `${ok} de ${T.qz.length}. Lee las explicaciones, repasa y vuelve a intentarlo.`;
-  tstate(); renderSide(); renderTop("js");
+  tstate(); renderSide(); renderTop(T.C.k);
 }
 function tstate() {
   const s = status(cur), el = $("#tstate"); if (!el) return;
@@ -3164,10 +4823,11 @@ function route() {
   $("#v-cursos").style.display = "none"; $("#v-curso").style.display = "none"; $("#v-tema").style.display = "none";
   if (T) {
     $("#v-tema").style.display = "grid"; renderTema(T);
-    document.title = `${T.num} ${T.title} · Fundamentos de Programación`;
-  } else if (h === "curso-js") {
-    cur = null; $("#v-curso").style.display = "block"; renderCurso(); renderTop("js");
-    document.title = "Fundamentos de Programación · Taller de Código"; window.scrollTo(0, 0);
+    document.title = `${T.num} ${T.title} · ${T.C.n}`;
+  } else if (h.startsWith("curso-") && course(h.slice(6))) {
+    const C = course(h.slice(6));
+    cur = null; $("#v-curso").style.display = "block"; renderCurso(C); renderTop(C.k);
+    document.title = `${C.n} · Taller de Código`; window.scrollTo(0, 0);
   } else {
     cur = null; $("#v-cursos").style.display = "block"; renderCursos(); renderTop("cursos");
     document.title = "Taller de Código · Programa de formación"; window.scrollTo(0, 0);

@@ -5,7 +5,7 @@ Programa de formación en desarrollo de software, organizado como un pénsum uni
 | # | Curso | Lenguaje | Estado |
 |---|-------|----------|--------|
 | 1 | Fundamentos de Programación | JavaScript | Disponible: 9 unidades, 23 temas, 40 ejercicios, 69 preguntas |
-| 2 | Estructura de páginas web | HTML | Próximamente |
+| 2 | Estructura de páginas web | HTML | Disponible: 7 unidades, 14 temas, 24 ejercicios, 42 preguntas |
 | 3 | Diseño y maquetación web | CSS | Próximamente |
 | 4 | Programación con Python | Python | Próximamente |
 | 5 | Programación orientada a objetos | Java | Próximamente |
@@ -19,7 +19,7 @@ El **Laboratorio** (`taller.html`) reúne 87 ejercicios prácticos de JavaScript
 
 ## Estructura del contenido
 
-Los temas del curso están en el bloque `<script type="text/plain" id="c-js">` de `index.html`:
+Los temas de cada curso están en bloques `<script type="text/plain" id="c-js">`, `id="c-html"`, etc., de `index.html`:
 
 ```
 @@ 2.2 | Unidad 2 · Datos y variables | Variables y constantes
