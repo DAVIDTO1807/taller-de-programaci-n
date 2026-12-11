@@ -4404,6 +4404,1870 @@ d.querySelectorAll("section#habilidades li").length >= 3 ::: 5. Habilidades en u
 - Completaste el curso de HTML. Siguiente curso: CSS, para diseñar esta misma página.
 
 </script>
+<script type="text/plain" id="c-css">
+@@ 1.1 | Unidad 1 · Fundamentos de CSS | Qué es CSS y cómo se aplica
+## objetivos
+- Explicar el papel de CSS frente a HTML.
+- Escribir reglas CSS e identificar sus partes.
+- Conocer las tres formas de aplicar CSS y cuál se usa profesionalmente.
+## teoria
+<p><b>CSS</b> (Cascading Style Sheets, hojas de estilo en cascada) define la <b>presentación</b>: colores, tipografía, espacios, tamaños y distribución. HTML dice <em>qué es</em> cada cosa; CSS dice <em>cómo se ve</em>. Separarlos permite cambiar el diseño de todo un sitio sin tocar el contenido.</p>
+<p><b>Regla CSS:</b> un <b>selector</b> (a qué elementos se aplica) y un <b>bloque de declaraciones</b> entre llaves. Cada <b>declaración</b> es <code>propiedad: valor;</code>.</p>
+<p><b>Tres formas de aplicar CSS:</b></p>
+<ul>
+<li><b>Hoja externa</b> (la profesional): un archivo <code>estilos.css</code> enlazado en el head con <code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code>. Un solo archivo da estilo a todas las páginas y el navegador lo guarda en caché.</li>
+<li><b>Interna</b>: dentro de <code>&lt;style&gt;...&lt;/style&gt;</code> en el head. Útil para pruebas o páginas únicas.</li>
+<li><b>En línea</b>: atributo <code>style="color: red"</code> en un elemento. Evítala: mezcla contenido y diseño y es difícil de mantener.</li>
+</ul>
+<p><b>Comentarios:</b> <code>/* comentario */</code>.</p>
+<p>En este curso, el HTML de cada ejercicio ya está escrito: tú escribes el CSS en el editor y ves el resultado en la <b>Vista previa</b>.</p>
+## anatomia
+h1 {
+  color: navy;
+  font-size: 32px;
+}
+>> h1 ::: Selector: la regla se aplica a todos los elementos h1.
+>> { ::: Abre el bloque de declaraciones.
+>> color: navy; ::: Declaración: propiedad color con valor navy (azul marino). Termina en punto y coma.
+>> font-size: 32px; ::: Segunda declaración: tamaño de letra de 32 píxeles.
+>> } ::: Cierra el bloque.
+## demo
+<h1>Título principal</h1>
+<p>Un párrafo de ejemplo.</p>
+## paso
+h1 {
+  color: navy;
+}
+p {
+  color: gray;
+  font-size: 18px;
+}
+>> 1-3 ::: El navegador busca todos los h1 y les aplica color azul marino. ::: Título azul
+>> 4-7 ::: Busca todos los p y les aplica color gris y tamaño 18px. ::: Párrafo gris de 18px
+## errores
+!! Olvidar el punto y coma
+p {
+  color: red
+  font-size: 20px;
+}
+:: Ninguna de las dos declaraciones funciona
+=> El navegador lee `red font-size: 20px` como un solo valor inválido. Cierra cada declaración con `;`.
+!! Usar = en lugar de :
+p { color = red; }
+:: La declaración se ignora
+=> Entre propiedad y valor va dos puntos: `color: red;`.
+!! Unidad separada del número
+p { font-size: 20 px; }
+:: La declaración se ignora
+=> El número y la unidad van pegados: `20px`.
+## ejercicio
+### Primera regla
+<p>Haz que el título <code>h1</code> sea de color <code>darkgreen</code> y que los párrafos tengan <code>font-size: 18px</code>.</p>
+--- html
+<h1>Mi página con estilo</h1>
+<p>CSS controla la presentación.</p>
+--- start
+h1 {
+  color: ___;
+}
+
+p {
+  ___
+}
+--- solution
+h1 {
+  color: darkgreen;
+}
+
+p {
+  font-size: 18px;
+}
+--- hint
+color: darkgreen; y en p: font-size: 18px;
+--- tests
+gs("h1", "color") === "rgb(0, 100, 0)" ::: El h1 es verde oscuro (darkgreen)
+gs("p", "font-size") === "18px" ::: Los párrafos miden 18px
+## quiz
+? En `p { color: red; }`, ¿qué es `color`?
+- El selector
+* La propiedad
+- El valor
+= p es el selector, color la propiedad y red el valor.
+? ¿Cuál es la forma profesional de aplicar CSS a un sitio?
+* Una hoja externa enlazada con link
+- El atributo style en cada elemento
+- Un style distinto en cada página
+= Una hoja externa sirve a todas las páginas y se guarda en caché.
+? ¿Qué separa la propiedad del valor?
+- =
+* :
+- ;
+= Dos puntos entre propiedad y valor; punto y coma al final de la declaración.
+## resumen
+- CSS define la presentación; HTML, la estructura.
+- Regla: `selector { propiedad: valor; }`.
+- Hoja externa con `<link rel="stylesheet" href="...">` (recomendada), `<style>` interno o `style` en línea (evitar).
+- Comentarios: `/* ... */`.
+
+@@ 1.2 | Unidad 1 · Fundamentos de CSS | Selectores
+## objetivos
+- Seleccionar elementos por etiqueta, clase, id y atributo.
+- Combinar selectores por relación (descendiente, hijo).
+- Aplicar estilos a estados con pseudoclases.
+## teoria
+<p>El selector decide <b>a qué elementos</b> se aplica una regla.</p>
+<ul>
+<li><b>Tipo</b>: <code>p</code> → todos los párrafos.</li>
+<li><b>Clase</b>: <code>.destacado</code> → elementos con <code>class="destacado"</code>. Es el selector más usado: reutilizable y de especificidad moderada. Un elemento puede tener varias clases: <code>class="btn btn-grande"</code>.</li>
+<li><b>Id</b>: <code>#portada</code> → el elemento con <code>id="portada"</code>. Úsalo poco para estilos: es demasiado específico.</li>
+<li><b>Universal</b>: <code>*</code> → todos los elementos.</li>
+<li><b>Agrupación</b>: <code>h1, h2</code> → aplica la misma regla a ambos.</li>
+<li><b>Descendiente</b>: <code>nav a</code> → los a que están dentro de un nav, a cualquier profundidad.</li>
+<li><b>Hijo directo</b>: <code>ul &gt; li</code> → solo los li que son hijos inmediatos del ul.</li>
+<li><b>Atributo</b>: <code>input[type="email"]</code>.</li>
+<li><b>Pseudoclases</b> (estados y posiciones): <code>a:hover</code> (mouse encima), <code>:focus</code> (con el foco), <code>li:first-child</code>, <code>li:last-child</code>, <code>li:nth-child(2)</code>.</li>
+</ul>
+## anatomia
+nav ul > li:first-child a.activo { }
+>> nav ::: Dentro de un nav…
+>> ul ::: …un ul (descendiente, separado por espacio)…
+>> > li ::: …cuyo hijo directo sea un li…
+>> :first-child ::: …y que ese li sea el primero de sus hermanos…
+>> a.activo ::: …selecciona los a que tengan la clase activo.
+## demo
+<ul class="menu">
+  <li><a href="#">Inicio</a></li>
+  <li><a href="#" class="activo">Cursos</a></li>
+  <li><a href="#">Contacto</a></li>
+</ul>
+## paso
+.menu li {
+  padding: 4px;
+}
+.menu a.activo {
+  font-weight: bold;
+}
+.menu li:last-child a {
+  color: crimson;
+}
+>> 1-3 ::: Todos los li dentro de .menu reciben un relleno de 4px. ::: 3 elementos
+>> 4-6 ::: Solo el enlace con la clase activo va en negrita. ::: Cursos en negrita
+>> 7-9 ::: El enlace del último li queda en rojo carmesí. ::: Contacto en rojo
+## errores
+!! Olvidar el punto de la clase
+destacado { color: red; }
+:: No se aplica: busca una etiqueta llamada destacado
+=> Las clases se seleccionan con punto: `.destacado`.
+!! Espacio de más en un selector compuesto
+p .nota { }
+:: Busca un elemento .nota DENTRO de un p, no un p con la clase nota
+=> Sin espacio: `p.nota` selecciona los p que tienen la clase nota.
+## ejercicio
+### Seleccionar con precisión
+<p>Con selectores apropiados: los enlaces dentro de <code>nav</code> sin subrayado (<code>text-decoration: none</code>); el elemento con clase <code>alerta</code> en color <code>red</code>; y el primer <code>li</code> de la lista <code>.pasos</code> en negrita (<code>font-weight: bold</code>).</p>
+--- html
+<nav><a href="#">Inicio</a> <a href="#">Cursos</a></nav>
+<p class="alerta">Inscripciones hasta el viernes.</p>
+<ul class="pasos"><li>Regístrate</li><li>Elige un curso</li><li>Empieza</li></ul>
+<a href="#" class="externo">Enlace fuera del nav</a>
+--- start
+___ {
+  text-decoration: none;
+}
+
+___ {
+  color: red;
+}
+
+___ {
+  font-weight: bold;
+}
+--- solution
+nav a {
+  text-decoration: none;
+}
+
+.alerta {
+  color: red;
+}
+
+.pasos li:first-child {
+  font-weight: bold;
+}
+--- hint
+nav a, .alerta y .pasos li:first-child
+--- tests
+gs("nav a", "text-decoration-line") === "none" ::: Los enlaces del nav no tienen subrayado
+gs("a.externo", "text-decoration-line") === "underline" ::: El enlace fuera del nav conserva el subrayado
+gs(".alerta", "color") === "rgb(255, 0, 0)" ::: .alerta es roja
+Number(gs(".pasos li:first-child", "font-weight")) >= 700 && Number(gs(".pasos li:nth-child(2)", "font-weight")) < 700 ::: Solo el primer paso va en negrita
+## quiz
+? ¿Qué selecciona `.card`?
+- Todas las etiquetas card
+* Los elementos con class="card"
+- El elemento con id="card"
+= El punto indica clase; el numeral indica id.
+? ¿Qué diferencia hay entre `ul li` y `ul > li`?
+* El primero incluye li a cualquier profundidad; el segundo solo hijos directos
+- Ninguna
+- El segundo es inválido
+= El espacio es descendiente; > es hijo directo.
+? ¿Qué pseudoclase aplica estilos al pasar el mouse?
+- :focus
+* :hover
+- :active
+= :hover se activa con el puntero encima.
+## resumen
+- Tipo `p`, clase `.x`, id `#x`, universal `*`, atributo `[type="email"]`.
+- Agrupar con coma; descendiente con espacio; hijo directo con `>`.
+- Pseudoclases: `:hover`, `:focus`, `:first-child`, `:last-child`, `:nth-child(n)`.
+- Prefiere clases para dar estilo.
+
+@@ 1.3 | Unidad 1 · Fundamentos de CSS | Cascada, especificidad y herencia
+## objetivos
+- Predecir qué regla gana cuando varias afectan al mismo elemento.
+- Calcular la especificidad de un selector.
+- Saber qué propiedades se heredan.
+## teoria
+<p>Cuando varias reglas asignan la misma propiedad a un elemento, el navegador decide con la <b>cascada</b>, en este orden:</p>
+<ol>
+<li><b>Importancia</b>: una declaración con <code>!important</code> gana. Úsalo casi nunca: rompe el orden natural y es difícil de anular.</li>
+<li><b>Especificidad</b>: gana el selector más específico.</li>
+<li><b>Orden</b>: con igual especificidad, gana la regla escrita <b>después</b>.</li>
+</ol>
+<p><b>Especificidad</b> se cuenta como tres números (ids, clases, tipos):</p>
+<ul>
+<li>Cada <b>id</b> suma (1,0,0).</li>
+<li>Cada <b>clase, atributo o pseudoclase</b> suma (0,1,0).</li>
+<li>Cada <b>etiqueta</b> suma (0,0,1).</li>
+</ul>
+<p>Se compara de izquierda a derecha: <code>#menu a</code> (1,0,1) gana a <code>.nav .link</code> (0,2,0). El estilo en línea (<code>style=""</code>) gana a cualquier selector.</p>
+<p><b>Herencia</b>: algunas propiedades pasan de padres a hijos automáticamente, sobre todo las de <b>texto</b> (<code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>line-height</code>). Las de <b>caja</b> (<code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>) no se heredan. Por eso se define la tipografía en <code>body</code> una sola vez.</p>
+<p><b>Práctica profesional:</b> mantener la especificidad baja (clases) y evitar ids y <code>!important</code> en los estilos.</p>
+## anatomia
+#principal .tarjeta p { color: blue; }
+>> #principal ::: Un id: suma (1,0,0).
+>> .tarjeta ::: Una clase: suma (0,1,0).
+>> p ::: Una etiqueta: suma (0,0,1).
+>> Total ::: Especificidad (1,1,1): le gana a cualquier selector sin id.
+## demo
+<p class="nota" id="aviso">¿De qué color soy?</p>
+## paso
+p { color: green; }
+.nota { color: orange; }
+p { color: purple; }
+#aviso { color: crimson; }
+>> 1 ::: p: especificidad (0,0,1). ::: verde (por ahora)
+>> 2 ::: .nota: (0,1,0) supera a p. ::: naranja
+>> 3 ::: p vuelve a aparecer después, pero (0,0,1) pierde contra (0,1,0): el orden solo desempata. ::: sigue naranja
+>> 4 ::: #aviso: (1,0,0), el más específico. ::: carmesí (final)
+## errores
+!! Creer que el orden siempre manda
+.btn { color: white; }
+button { color: black; }
+:: El botón sigue blanco
+=> `button` (0,0,1) pierde contra `.btn` (0,1,0) aunque esté después. El orden solo desempata a igual especificidad.
+!! Abusar de !important
+.titulo { color: red !important; }
+:: Luego ninguna regla normal puede cambiarlo
+=> Resuelve el conflicto con un selector adecuado o reordenando, no con !important.
+## ejercicio
+### Ganar la cascada sin !important
+<p>El enlace con clase <code>boton</code> se ve azul porque otra regla tiene más especificidad. Escribe <b>debajo</b> una regla para <code>.menu a.boton</code> que lo ponga en color <code>white</code> con fondo <code>crimson</code>. No uses <code>!important</code>.</p>
+--- html
+<nav class="menu"><a href="#">Inicio</a> <a href="#" class="boton">Inscribirme</a></nav>
+--- start
+.menu a {
+  color: blue;
+}
+
+___ {
+  color: white;
+  background-color: crimson;
+}
+--- solution
+.menu a {
+  color: blue;
+}
+
+.menu a.boton {
+  color: white;
+  background-color: crimson;
+}
+--- hint
+El selector .menu a.boton tiene especificidad (0,2,1), mayor que .menu a (0,1,1).
+--- tests
+gs("a.boton", "color") === "rgb(255, 255, 255)" && gs("a.boton", "background-color") === "rgb(220, 20, 60)" ::: El botón queda blanco sobre carmesí
+gs(".menu a:not(.boton)", "color") === "rgb(0, 0, 255)" ::: Los demás enlaces siguen azules
+!/!important/.test(__code) ::: No se usa !important
+## ejercicio
+### Herencia desde body
+<p>Define en <code>body</code> la tipografía <code>font-family: Georgia, serif</code> y el color <code>#333333</code>. Verifica que el párrafo dentro de <code>article</code> los hereda sin escribir una regla para él.</p>
+--- html
+<article><h2>Artículo</h2><p>Este párrafo hereda la tipografía y el color.</p></article>
+--- start
+body {
+  ___
+}
+--- solution
+body {
+  font-family: Georgia, serif;
+  color: #333333;
+}
+--- hint
+font-family: Georgia, serif; y color: #333333;
+--- tests
+/Georgia/.test(gs("article p", "font-family")) ::: El párrafo hereda la tipografía Georgia
+gs("article p", "color") === "rgb(51, 51, 51)" ::: El párrafo hereda el color #333333
+!rules().some(r => /\bp\b/.test(r.selectorText || "")) ::: No se escribió una regla para p
+## quiz
+? ¿Qué gana: `.caja p` o `#zona p`?
+- .caja p, por estar escrita después
+* #zona p, por tener un id
+= (1,0,1) supera a (0,1,1) sin importar el orden.
+? Con igual especificidad, ¿qué regla gana?
+* La que está escrita después
+- La que está escrita primero
+- Ninguna
+= El orden solo desempata cuando la especificidad es igual.
+? ¿Cuál de estas propiedades se hereda?
+- margin
+- border
+* color
+= Las propiedades de texto se heredan; las de caja no.
+## resumen
+- Cascada: importancia → especificidad → orden.
+- Especificidad (ids, clases, etiquetas); en línea gana a todo; evita `!important`.
+- Se heredan las propiedades de texto; no las de caja.
+- Define la tipografía en `body` y usa clases para mantener la especificidad baja.
+
+@@ 2.1 | Unidad 2 · Color, unidades y texto | Colores y unidades de medida
+## objetivos
+- Expresar colores en nombre, hexadecimal, RGB y HSL, con transparencia.
+- Elegir unidades absolutas y relativas según el caso.
+- Entender por qué rem es la unidad recomendada para textos.
+## teoria
+<p><b>Colores:</b></p>
+<ul>
+<li><b>Nombre</b>: <code>red</code>, <code>navy</code>, <code>white</code>. Útil para pruebas.</li>
+<li><b>Hexadecimal</b>: <code>#RRGGBB</code>, cada par de 00 a FF indica cuánto rojo, verde y azul: <code>#ff0000</code> es rojo. Forma corta: <code>#f00</code>. Es el formato más común en diseño.</li>
+<li><b>RGB</b>: <code>rgb(255 0 0)</code>, cada canal de 0 a 255. Con transparencia: <code>rgb(0 0 0 / 0.5)</code> (50 % de opacidad).</li>
+<li><b>HSL</b>: <code>hsl(210 80% 40%)</code>: tono (0-360 en la rueda de color), saturación y luminosidad. Ideal para crear variaciones del mismo color.</li>
+</ul>
+<p><b>Unidades:</b></p>
+<ul>
+<li><b>px</b>: absoluta. Precisa para bordes y sombras.</li>
+<li><b>%</b>: relativa al elemento padre (por ejemplo, <code>width: 50%</code> es la mitad del ancho del padre).</li>
+<li><b>em</b>: relativa al tamaño de letra del propio elemento. Se acumula en elementos anidados.</li>
+<li><b>rem</b>: relativa al tamaño de letra de la raíz (<code>html</code>, normalmente 16px). <code>1.5rem</code> = 24px. <b>Recomendada para textos y espacios</b>: respeta el tamaño que la persona configuró en su navegador.</li>
+<li><b>vw</b> / <b>vh</b>: 1 % del ancho / alto de la ventana. <code>100vh</code> = alto completo de la pantalla.</li>
+</ul>
+## anatomia
+.aviso { background-color: rgb(232 37 26 / 0.15); padding: 1rem; }
+>> background-color ::: Propiedad del color de fondo.
+>> rgb(232 37 26 ::: Rojo 232, verde 37, azul 26: un rojo intenso.
+>> / 0.15) ::: Canal alfa: 15 % de opacidad; deja ver el fondo.
+>> padding: 1rem ::: Relleno de 1 rem = 16px con la configuración por defecto.
+## demo
+<div class="caja">Caja de ejemplo</div>
+## paso
+.caja {
+  width: 50%;
+  padding: 1rem;
+  background-color: #0b5d63;
+  color: hsl(0 0% 100%);
+}
+>> 2 ::: Ocupa la mitad del ancho del contenedor padre. ::: 50 %
+>> 3 ::: Relleno de 16px (1rem). ::: 16px
+>> 4 ::: Fondo verde azulado en hexadecimal. ::: #0b5d63
+>> 5 ::: Luminosidad 100 %: blanco. ::: texto blanco
+## errores
+!! Hexadecimal sin numeral
+.x { color: ff0000; }
+:: La declaración se ignora
+=> Los hexadecimales llevan `#`: `#ff0000`.
+!! Usar em en elementos anidados sin prever que se acumula
+li { font-size: 1.2em; }
+:: En listas anidadas, cada nivel es 1.2 veces más grande que el anterior
+=> Usa `rem` para tamaños que no deben acumularse.
+## ejercicio
+### Paleta de un aviso
+<p>Para <code>.aviso</code>: fondo <code>#fff3cd</code>, color de texto <code>rgb(102 77 3)</code>, borde izquierdo <code>4px solid #ffc107</code> y relleno de <code>1rem</code>.</p>
+--- html
+<div class="aviso">Recuerda guardar tu trabajo.</div>
+--- start
+.aviso {
+  ___
+}
+--- solution
+.aviso {
+  background-color: #fff3cd;
+  color: rgb(102 77 3);
+  border-left: 4px solid #ffc107;
+  padding: 1rem;
+}
+--- hint
+background-color: #fff3cd; color: rgb(102 77 3); border-left: 4px solid #ffc107; padding: 1rem;
+--- tests
+gs(".aviso", "background-color") === "rgb(255, 243, 205)" ::: Fondo #fff3cd
+gs(".aviso", "color") === "rgb(102, 77, 3)" ::: Texto rgb(102 77 3)
+gs(".aviso", "border-left-width") === "4px" && gs(".aviso", "border-left-color") === "rgb(255, 193, 7)" ::: Borde izquierdo de 4px #ffc107
+gs(".aviso", "padding-top") === "16px" ::: Relleno de 1rem (16px)
+## ejercicio
+### Transparencia y unidades relativas
+<p>Haz que <code>.velo</code> tenga fondo negro al 60 % de opacidad con <code>rgb(0 0 0 / 0.6)</code>, ancho <code>80%</code> de su contenedor y tamaño de letra <code>1.25rem</code>.</p>
+--- html
+<div style="width:400px"><div class="velo" style="color:white">Texto sobre fondo semitransparente</div></div>
+--- start
+.velo {
+  ___
+}
+--- solution
+.velo {
+  background-color: rgb(0 0 0 / 0.6);
+  width: 80%;
+  font-size: 1.25rem;
+}
+--- hint
+background-color: rgb(0 0 0 / 0.6); width: 80%; font-size: 1.25rem;
+--- tests
+gs(".velo", "background-color") === "rgba(0, 0, 0, 0.6)" ::: Fondo negro al 60 %
+d.querySelector(".velo").offsetWidth === 320 ::: Ocupa el 80 % de su contenedor de 400px
+gs(".velo", "font-size") === "20px" ::: El texto mide 1.25rem (20px)
+## quiz
+? ¿Qué color es `#000000`?
+* Negro
+- Blanco
+- Rojo
+= Los tres canales en 00: sin luz, negro.
+? Si html tiene 16px, ¿cuánto es 2rem?
+- 2px
+* 32px
+- 16px
+= rem multiplica el tamaño de letra de la raíz.
+? ¿Qué unidad es relativa al ancho de la ventana?
+- %
+- em
+* vw
+= 1vw es el 1 % del ancho de la ventana; % es relativo al padre.
+## resumen
+- Colores: nombre, `#hex`, `rgb()` (con `/ alfa`) y `hsl()`.
+- Unidades: `px` (absoluta), `%` (padre), `em` (propio elemento), `rem` (raíz), `vw`/`vh` (ventana).
+- Usa `rem` para textos y espacios.
+
+@@ 2.2 | Unidad 2 · Color, unidades y texto | Tipografía
+## objetivos
+- Definir familias tipográficas con alternativas.
+- Controlar tamaño, peso, interlineado y alineación.
+- Cargar fuentes web de Google Fonts.
+## teoria
+<ul>
+<li><code>font-family</code>: lista de fuentes en orden de preferencia, terminando en una <b>familia genérica</b> (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>) por si ninguna está disponible. Los nombres con espacios van entre comillas: <code>"Open Sans"</code>.</li>
+<li><code>font-size</code>: tamaño. <code>font-weight</code>: grosor (<code>400</code> normal, <code>700</code> negrita).</li>
+<li><code>line-height</code>: interlineado. Se escribe <b>sin unidad</b> (<code>1.6</code> = 1,6 veces el tamaño de letra). Entre 1.4 y 1.7 para texto de lectura.</li>
+<li><code>text-align</code>: <code>left</code>, <code>center</code>, <code>right</code>, <code>justify</code>.</li>
+<li><code>text-transform</code>: <code>uppercase</code>, <code>lowercase</code>, <code>capitalize</code>.</li>
+<li><code>text-decoration</code>: <code>none</code>, <code>underline</code>. <code>letter-spacing</code>: espacio entre letras.</li>
+<li><code>font-style: italic</code>: cursiva.</li>
+</ul>
+<p><b>Fuentes web:</b> Google Fonts entrega un <code>&lt;link&gt;</code> para el head; luego se usa el nombre en <code>font-family</code>. Limita a dos familias (una para títulos y otra para texto) para que la página cargue rápido.</p>
+<p><b>Legibilidad:</b> texto de 16px o más, líneas de 60 a 75 caracteres (<code>max-width: 65ch</code>) y buen contraste.</p>
+## anatomia
+body { font: 400 1rem/1.6 "Inter", system-ui, sans-serif; }
+>> font ::: Propiedad abreviada que define varias propiedades de fuente a la vez.
+>> 400 ::: Peso normal.
+>> 1rem/1.6 ::: Tamaño 1rem e interlineado 1.6, separados por una barra.
+>> "Inter", system-ui, sans-serif ::: Fuente preferida, alternativa del sistema y familia genérica final.
+## demo
+<h1>Guía de estilo</h1>
+<p>El interlineado y el ancho de línea definen qué tan cómodo es leer un texto largo en pantalla.</p>
+## paso
+body {
+  font-family: Georgia, serif;
+  line-height: 1.6;
+}
+h1 {
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+p {
+  max-width: 40ch;
+}
+>> 2-3 ::: Todo el documento hereda Georgia y un interlineado cómodo. ::: Texto serif
+>> 6-8 ::: El título usa otra familia, en mayúsculas y con letras más separadas. ::: GUÍA DE ESTILO
+>> 11 ::: Limita el ancho del párrafo a unos 40 caracteres. ::: Líneas cortas
+## errores
+!! Nombre de fuente con espacios sin comillas y sin genérica
+p { font-family: Open Sans; }
+:: Si la fuente no está instalada, el navegador usa su fuente por defecto
+=> `font-family: "Open Sans", sans-serif;`
+!! line-height en píxeles en el body
+body { line-height: 20px; }
+:: Los títulos grandes quedan con las líneas encimadas
+=> Usa un número sin unidad (`1.5`): se ajusta al tamaño de cada elemento.
+## ejercicio
+### Tipografía legible
+<p>En <code>body</code>: <code>font-family: Verdana, sans-serif</code> y <code>line-height: 1.6</code>. En <code>h1</code>: <code>text-align: center</code> y <code>text-transform: uppercase</code>. En <code>.lectura</code>: <code>max-width: 60ch</code>.</p>
+--- html
+<h1>Artículo</h1>
+<p class="lectura">Un texto cómodo de leer tiene buen interlineado, buen contraste y líneas de longitud moderada.</p>
+--- start
+body {
+  ___
+}
+
+h1 {
+  ___
+}
+
+.lectura {
+  ___
+}
+--- solution
+body {
+  font-family: Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.lectura {
+  max-width: 60ch;
+}
+--- hint
+Escribe cada declaración en su regla, con dos puntos y punto y coma.
+--- tests
+/Verdana/.test(gs("p", "font-family")) ::: El texto usa Verdana (heredada de body)
+Math.abs(parseFloat(gs("p", "line-height")) / parseFloat(gs("p", "font-size")) - 1.6) < 0.01 ::: Interlineado de 1.6
+gs("h1", "text-align") === "center" && gs("h1", "text-transform") === "uppercase" ::: El título está centrado y en mayúsculas
+rules().some(r => r.selectorText === ".lectura" && r.style.maxWidth === "60ch") ::: .lectura tiene max-width: 60ch
+## quiz
+? ¿Por qué terminar font-family con sans-serif?
+* Para tener una alternativa si las fuentes anteriores no están disponibles
+- Porque es obligatorio para que funcione
+- Para cargar Google Fonts
+= La familia genérica garantiza un resultado razonable.
+? ¿Cómo se recomienda escribir line-height?
+- En píxeles
+* Como número sin unidad, por ejemplo 1.6
+- En porcentaje del ancho
+= Así escala con el tamaño de letra de cada elemento.
+? ¿Qué font-weight corresponde a negrita?
+- 400
+* 700
+- 100
+= 400 es normal y 700 es negrita.
+## resumen
+- `font-family` con alternativas y familia genérica final.
+- `font-size`, `font-weight`, `line-height` sin unidad, `text-align`, `text-transform`, `letter-spacing`.
+- Fuentes web con Google Fonts: máximo dos familias.
+- Legibilidad: 16px o más, `max-width: 65ch`, buen contraste.
+
+@@ 3.1 | Unidad 3 · Modelo de caja | El modelo de caja
+## objetivos
+- Identificar las cuatro capas de toda caja: contenido, padding, border y margin.
+- Calcular el tamaño real de un elemento y controlarlo con box-sizing.
+- Centrar bloques y limitar su ancho.
+## teoria
+<p>En CSS <b>todo elemento es una caja</b> rectangular con cuatro capas, de adentro hacia afuera:</p>
+<ol>
+<li><b>Contenido</b> (content): el texto o la imagen. Su tamaño se controla con <code>width</code> y <code>height</code>.</li>
+<li><b>Relleno</b> (<code>padding</code>): espacio <b>interno</b> entre el contenido y el borde. Toma el color de fondo del elemento.</li>
+<li><b>Borde</b> (<code>border</code>): la línea que rodea la caja: <code>border: 2px solid #333</code> (grosor, estilo, color).</li>
+<li><b>Margen</b> (<code>margin</code>): espacio <b>externo</b> que separa la caja de las demás. Es transparente.</li>
+</ol>
+<p><b>Valores abreviados</b>: <code>padding: 10px</code> (los 4 lados); <code>padding: 10px 20px</code> (arriba/abajo, izquierda/derecha); <code>padding: 5px 10px 15px 20px</code> (arriba, derecha, abajo, izquierda: en el sentido del reloj).</p>
+<p><b>box-sizing:</b> por defecto (<code>content-box</code>), <code>width</code> mide solo el contenido y el padding y el borde se suman encima: <code>width: 300px</code> + <code>padding: 20px</code> + <code>border: 2px</code> ocupa 344px. Con <code>box-sizing: border-box</code>, <code>width</code> incluye padding y borde: ocupa exactamente 300px. Por eso casi todos los proyectos empiezan con:</p>
+<pre class="ex"><code>*, *::before, *::after { box-sizing: border-box; }</code></pre>
+<p><b>Centrar un bloque</b>: darle un ancho y <code>margin: 0 auto</code>. <b>max-width</b> limita el ancho sin impedir que se encoja en pantallas pequeñas.</p>
+<p><b>border-radius</b> redondea las esquinas; <code>50%</code> en una caja cuadrada produce un círculo.</p>
+## anatomia
+.tarjeta { box-sizing: border-box; width: 300px; padding: 20px; border: 2px solid #333; margin: 24px auto; }
+>> box-sizing: border-box ::: El ancho declarado incluye padding y borde.
+>> width: 300px ::: Ancho total de la caja: 300px exactos.
+>> padding: 20px ::: 20px de espacio interno en los cuatro lados.
+>> border: 2px solid #333 ::: Borde de 2px, línea continua, gris oscuro.
+>> margin: 24px auto ::: 24px arriba y abajo; auto a los lados reparte el espacio y centra la caja.
+## demo
+<div class="caja">Contenido</div>
+## paso
+.caja {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid teal;
+  margin: 10px;
+}
+>> 2 ::: El contenido mide 200px de ancho. ::: 200
+>> 3 ::: Se suman 20px de relleno a cada lado. ::: 200 + 40 = 240
+>> 4 ::: Se suman 5px de borde a cada lado. ::: 240 + 10 = 250px visibles
+>> 5 ::: El margen agrega 10px de separación externa, pero no forma parte de la caja visible. ::: ocupa 270px
+## errores
+!! Calcular mal el ancho con content-box
+.col { width: 50%; padding: 20px; }
+:: Dos columnas al 50 % no caben en la misma fila: cada una mide 50 % + 40px
+=> Usa `box-sizing: border-box`.
+!! Intentar centrar sin ancho
+.contenedor { margin: 0 auto; }
+:: No se centra: un bloque sin ancho ya ocupa el 100 %
+=> Define `width` o `max-width`.
+## ejercicio
+### Tarjeta centrada
+<p>Para <code>.tarjeta</code>: <code>box-sizing: border-box</code>, ancho de <code>320px</code>, relleno de <code>24px</code>, borde de <code>1px solid #cccccc</code>, esquinas redondeadas de <code>12px</code>, y centrada horizontalmente con un margen superior e inferior de <code>32px</code>.</p>
+--- html
+<div class="tarjeta"><h3>Plan básico</h3><p>Acceso a todos los cursos.</p></div>
+--- start
+.tarjeta {
+  ___
+}
+--- solution
+.tarjeta {
+  box-sizing: border-box;
+  width: 320px;
+  padding: 24px;
+  border: 1px solid #cccccc;
+  border-radius: 12px;
+  margin: 32px auto;
+}
+--- hint
+margin: 32px auto; centra y separa arriba y abajo. No olvides box-sizing: border-box.
+--- tests
+d.querySelector(".tarjeta").offsetWidth === 320 ::: La tarjeta mide exactamente 320px (border-box)
+gs(".tarjeta", "padding-left") === "24px" && gs(".tarjeta", "border-top-width") === "1px" ::: Relleno de 24px y borde de 1px
+gs(".tarjeta", "border-top-left-radius") === "12px" ::: Esquinas redondeadas de 12px
+gs(".tarjeta", "margin-top") === "32px" && gs(".tarjeta", "margin-left") === gs(".tarjeta", "margin-right") && parseFloat(gs(".tarjeta", "margin-left")) > 0 ::: Centrada con 32px arriba
+## ejercicio
+### Avatar circular
+<p>Convierte <code>.avatar</code> en un círculo de <code>96px</code> por <code>96px</code> con un borde de <code>3px solid #e8251a</code>.</p>
+--- html
+<img class="avatar" src="https://picsum.photos/200" alt="Foto de perfil">
+--- start
+.avatar {
+  ___
+}
+--- solution
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid #e8251a;
+}
+--- hint
+width y height iguales y border-radius: 50%.
+--- tests
+rules().some(r => r.selectorText === ".avatar" && r.style.width === "96px" && r.style.height === "96px") ::: Mide 96 × 96
+gs(".avatar", "border-top-left-radius") === "50%" ::: Es circular (border-radius: 50%)
+gs(".avatar", "border-top-width") === "3px" && gs(".avatar", "border-top-color") === "rgb(232, 37, 26)" ::: Borde de 3px rojo
+## quiz
+? ¿Qué capa es el espacio entre el contenido y el borde?
+* padding
+- margin
+- outline
+= padding es interno; margin es externo.
+? Con content-box, `width: 100px; padding: 10px; border: 1px` ocupa…
+- 100px
+* 122px
+- 111px
+= 100 + 10 × 2 + 1 × 2 = 122.
+? ¿Qué hace `margin: 0 auto` en un bloque con ancho?
+* Lo centra horizontalmente
+- Lo pega a la izquierda
+- Elimina el ancho
+= Los márgenes automáticos se reparten por igual a ambos lados.
+## resumen
+- Caja: contenido → `padding` → `border` → `margin`.
+- Abreviaturas en sentido del reloj: arriba, derecha, abajo, izquierda.
+- `box-sizing: border-box` hace que `width` incluya padding y borde.
+- Centrar: ancho + `margin: 0 auto`. `border-radius: 50%` para círculos.
+
+@@ 3.2 | Unidad 3 · Modelo de caja | display, visibilidad y desbordamiento
+## objetivos
+- Diferenciar elementos de bloque, en línea y en bloque en línea.
+- Ocultar elementos correctamente.
+- Controlar el contenido que se desborda.
+## teoria
+<p>La propiedad <code>display</code> define cómo participa una caja en el flujo de la página:</p>
+<ul>
+<li><code>block</code>: ocupa todo el ancho disponible y empieza en una línea nueva. Acepta width, height, margin y padding completos. Ejemplos: <code>div</code>, <code>p</code>, <code>h1</code>, <code>section</code>.</li>
+<li><code>inline</code>: fluye dentro del texto y ocupa solo lo que mide su contenido. <b>Ignora width y height</b> y los márgenes verticales. Ejemplos: <code>a</code>, <code>span</code>, <code>strong</code>.</li>
+<li><code>inline-block</code>: fluye en línea como el texto, pero acepta width, height y márgenes. Útil para botones.</li>
+<li><code>none</code>: elimina el elemento de la página; no ocupa espacio.</li>
+<li><code>flex</code> y <code>grid</code>: sistemas de distribución (unidades 5 y 6).</li>
+</ul>
+<p><b>Ocultar:</b> <code>display: none</code> quita el elemento y su espacio; <code>visibility: hidden</code> lo vuelve invisible pero conserva su espacio; <code>opacity: 0</code> lo hace transparente y sigue siendo interactivo.</p>
+<p><b>Desbordamiento</b> (<code>overflow</code>): qué hacer cuando el contenido no cabe en la caja: <code>visible</code> (se sale, por defecto), <code>hidden</code> (se recorta), <code>auto</code> (aparece barra de desplazamiento si hace falta).</p>
+## anatomia
+.boton { display: inline-block; padding: 10px 18px; }
+>> display: inline-block ::: Se ubica en la línea, junto al texto, pero respeta tamaños y rellenos.
+>> padding: 10px 18px ::: 10px arriba y abajo, 18px a los lados: con inline-block, el relleno vertical sí empuja a los elementos vecinos.
+## demo
+<p>Texto con <a class="boton" href="#">un botón</a> en medio.</p>
+<div class="mensaje">Mensaje temporal</div>
+<div class="lista">Uno<br>Dos<br>Tres<br>Cuatro<br>Cinco</div>
+## paso
+.boton {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #0b5d63;
+  color: white;
+}
+.mensaje {
+  display: none;
+}
+.lista {
+  height: 60px;
+  overflow: auto;
+  border: 1px solid #999;
+}
+>> 1-6 ::: El enlace se vuelve un botón dentro de la línea de texto. ::: Botón en línea
+>> 7-9 ::: El mensaje desaparece y no deja espacio. ::: (oculto)
+>> 10-14 ::: La lista solo mide 60px: el resto se ve desplazándose. ::: Barra de desplazamiento
+## errores
+!! Dar ancho a un elemento inline
+a { width: 200px; height: 40px; }
+:: No cambia de tamaño
+=> Los inline ignoran width y height. Usa `display: inline-block` o `block`.
+!! Ocultar con visibility esperando que se cierre el hueco
+.aviso { visibility: hidden; }
+:: Queda un espacio en blanco donde estaba
+=> Para quitarlo del flujo usa `display: none`.
+## ejercicio
+### Botones en línea y contenido oculto
+<p>Convierte los enlaces <code>.btn</code> en <code>inline-block</code> con <code>padding: 10px 16px</code> y fondo <code>#0b5d63</code>. Oculta <code>.borrador</code> sin dejar espacio. Haz que <code>.terminos</code> mida <code>80px</code> de alto y muestre barra de desplazamiento solo cuando sea necesario.</p>
+--- html
+<p><a class="btn" href="#">Aceptar</a> <a class="btn" href="#">Cancelar</a></p>
+<p class="borrador">Este texto no debe verse.</p>
+<div class="terminos">Términos y condiciones. Línea 1.<br>Línea 2.<br>Línea 3.<br>Línea 4.<br>Línea 5.<br>Línea 6.</div>
+--- start
+.btn {
+  ___
+}
+
+.borrador {
+  ___
+}
+
+.terminos {
+  ___
+}
+--- solution
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: #0b5d63;
+  color: white;
+}
+
+.borrador {
+  display: none;
+}
+
+.terminos {
+  height: 80px;
+  overflow: auto;
+}
+--- hint
+display: inline-block; ... display: none; ... height: 80px; overflow: auto;
+--- tests
+gs(".btn", "display") === "inline-block" && gs(".btn", "padding-top") === "10px" && gs(".btn", "padding-left") === "16px" ::: Los botones son inline-block con padding 10px 16px
+gs(".btn", "background-color") === "rgb(11, 93, 99)" ::: Fondo #0b5d63
+gs(".borrador", "display") === "none" ::: El borrador está oculto sin ocupar espacio
+gs(".terminos", "height") === "80px" && gs(".terminos", "overflow-y") === "auto" ::: Términos de 80px con desplazamiento automático
+## quiz
+? ¿Qué elemento es inline por defecto?
+- div
+- p
+* span
+= span, a y strong son en línea; div y p son de bloque.
+? ¿Qué propiedad oculta un elemento sin conservar su espacio?
+* display: none
+- visibility: hidden
+- opacity: 0
+= visibility y opacity lo vuelven invisible, pero el espacio permanece.
+? ¿Qué hace `overflow: auto`?
+- Siempre muestra barras
+* Muestra barras de desplazamiento solo si el contenido no cabe
+- Recorta el contenido
+= hidden recorta; auto desplaza cuando es necesario.
+## resumen
+- `block` (línea completa), `inline` (en el texto, sin width/height), `inline-block` (en el texto con tamaño).
+- `display: none` quita el elemento; `visibility: hidden` lo oculta conservando el espacio.
+- `overflow`: `visible`, `hidden`, `auto`.
+
+@@ 4.1 | Unidad 4 · Posicionamiento | position y z-index
+## objetivos
+- Usar los cinco valores de position.
+- Ubicar elementos con top, right, bottom y left.
+- Controlar qué elemento queda encima con z-index.
+## teoria
+<ul>
+<li><code>static</code>: valor por defecto; el elemento sigue el flujo normal. top/left no tienen efecto.</li>
+<li><code>relative</code>: sigue en el flujo, pero puede desplazarse respecto a su posición original. Su uso principal: servir de <b>referencia</b> a hijos con position absolute.</li>
+<li><code>absolute</code>: sale del flujo (no ocupa espacio) y se ubica respecto al <b>ancestro posicionado más cercano</b> (el primero con position distinta de static). Ejemplo: una etiqueta "Nuevo" en la esquina de una tarjeta.</li>
+<li><code>fixed</code>: sale del flujo y se ubica respecto a la <b>ventana</b>; no se mueve al hacer scroll. Ejemplo: botón de WhatsApp flotante.</li>
+<li><code>sticky</code>: se comporta como relative hasta que, al hacer scroll, llega a la posición indicada (<code>top: 0</code>) y se queda pegado. Ejemplo: encabezados de tabla.</li>
+</ul>
+<p><code>top</code>, <code>right</code>, <code>bottom</code> y <code>left</code> indican la distancia a cada borde de la referencia. <code>inset: 0</code> equivale a los cuatro en 0.</p>
+<p><b>z-index</b>: orden de apilamiento en elementos posicionados; un número mayor queda encima. Define una escala (10 menús, 100 avisos, 1000 ventanas modales) en lugar de números al azar.</p>
+## anatomia
+.insignia { position: absolute; top: 8px; right: 8px; }
+>> position: absolute ::: Sale del flujo y se ubica respecto al ancestro posicionado más cercano.
+>> top: 8px ::: A 8px del borde superior de la referencia.
+>> right: 8px ::: A 8px del borde derecho. Resultado: esquina superior derecha.
+## demo
+<div class="tarjeta"><span class="insignia">Nuevo</span><h3>Curso de CSS</h3><p>Diseño y maquetación.</p></div>
+## paso
+.tarjeta {
+  position: relative;
+  border: 1px solid #ccc;
+  padding: 16px;
+}
+.insignia {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: crimson;
+  color: white;
+  padding: 2px 8px;
+}
+>> 2 ::: La tarjeta se vuelve la referencia de posicionamiento, sin moverse. ::: referencia
+>> 7 ::: La insignia sale del flujo: el título ya no se desplaza por ella. ::: —
+>> 8-9 ::: Se ubica en la esquina superior derecha de la tarjeta. ::: "Nuevo" en la esquina
+## errores
+!! absolute sin un padre posicionado
+.insignia { position: absolute; top: 0; right: 0; }
+:: La insignia aparece en la esquina de la página, no de la tarjeta
+=> Agrega `position: relative` al contenedor que debe servir de referencia.
+!! z-index sin position
+.menu { z-index: 100; }
+:: No tiene efecto
+=> z-index solo funciona en elementos posicionados (o hijos de flex/grid).
+## ejercicio
+### Insignia en la esquina
+<p>Haz que <code>.producto</code> sea la referencia de posicionamiento y que <code>.oferta</code> quede en su esquina superior <b>izquierda</b>, a <code>10px</code> de cada borde.</p>
+--- html
+<div class="producto" style="border:1px solid #ccc;padding:40px 16px 16px;width:260px"><span class="oferta" style="background:#e8251a;color:#fff;padding:2px 8px">-20 %</span><h3>Audífonos</h3><p>$120.000</p></div>
+--- start
+.producto {
+  ___
+}
+
+.oferta {
+  ___
+}
+--- solution
+.producto {
+  position: relative;
+}
+
+.oferta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+--- hint
+position: relative en el padre; position: absolute; top: 10px; left: 10px; en la oferta.
+--- tests
+gs(".producto", "position") === "relative" ::: El producto es la referencia (relative)
+gs(".oferta", "position") === "absolute" ::: La oferta usa absolute
+(() => { const p = d.querySelector(".producto").getBoundingClientRect(), o = d.querySelector(".oferta").getBoundingClientRect(); return Math.round(o.top - p.top) === 11 && Math.round(o.left - p.left) === 11; })() ::: Está a 10px de los bordes superior e izquierdo (más el borde de 1px)
+## ejercicio
+### Botón flotante fijo
+<p>Fija <code>.whatsapp</code> en la esquina inferior derecha de la ventana, a <code>20px</code> de los bordes, con <code>z-index: 100</code>.</p>
+--- html
+<p style="height:600px">Contenido largo de la página…</p>
+<a class="whatsapp" href="#" style="background:#25d366;color:#fff;padding:12px 16px;border-radius:30px">Escríbenos</a>
+--- start
+.whatsapp {
+  ___
+}
+--- solution
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
+--- hint
+position: fixed; bottom: 20px; right: 20px; z-index: 100;
+--- tests
+gs(".whatsapp", "position") === "fixed" ::: Usa position: fixed
+gs(".whatsapp", "bottom") === "20px" && gs(".whatsapp", "right") === "20px" ::: A 20px de los bordes inferior y derecho
+gs(".whatsapp", "z-index") === "100" ::: z-index de 100
+## quiz
+? ¿Respecto a qué se ubica un elemento absolute?
+- La ventana siempre
+* Su ancestro posicionado más cercano
+- Su posición original
+= Si no hay ancestro posicionado, toma como referencia el documento.
+? ¿Qué valor mantiene un elemento visible al hacer scroll, pegado a la ventana?
+- relative
+- absolute
+* fixed
+= fixed se ubica respecto a la ventana; sticky se pega solo al llegar a su posición.
+? ¿En qué elementos funciona z-index?
+* En elementos posicionados (o hijos de flex y grid)
+- En todos
+- Solo en imágenes
+= Con position: static no tiene efecto.
+## resumen
+- `static` (normal), `relative` (referencia), `absolute` (respecto al ancestro posicionado), `fixed` (respecto a la ventana), `sticky` (se pega al hacer scroll).
+- Ubicar con `top`, `right`, `bottom`, `left` o `inset`.
+- `z-index` ordena elementos posicionados; usa una escala.
+
+@@ 5.1 | Unidad 5 · Flexbox | Flexbox: el contenedor flexible
+## objetivos
+- Activar Flexbox y entender sus dos ejes.
+- Alinear y distribuir elementos con justify-content y align-items.
+- Controlar dirección, separación y salto de línea.
+## teoria
+<p><b>Flexbox</b> distribuye elementos en <b>una dimensión</b>: una fila o una columna. Es la herramienta estándar para barras de navegación, botones alineados, tarjetas en fila y centrar contenido.</p>
+<p>Se activa en el <b>contenedor</b> con <code>display: flex</code>; sus hijos directos se vuelven <b>elementos flexibles</b>.</p>
+<p><b>Dos ejes:</b> el <b>eje principal</b> sigue la dirección (<code>flex-direction: row</code>, horizontal, por defecto; o <code>column</code>, vertical) y el <b>eje cruzado</b> es el perpendicular.</p>
+<ul>
+<li><code>justify-content</code> (eje principal): <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code> (extremos pegados a los bordes y espacio igual entre ellos), <code>space-around</code>, <code>space-evenly</code>.</li>
+<li><code>align-items</code> (eje cruzado): <code>stretch</code> (por defecto, estira), <code>flex-start</code>, <code>center</code>, <code>flex-end</code>.</li>
+<li><code>gap</code>: espacio entre elementos, sin márgenes.</li>
+<li><code>flex-wrap: wrap</code>: permite pasar a otra línea cuando no caben.</li>
+</ul>
+<p><b>Centrar cualquier cosa</b> (horizontal y verticalmente): <code>display: flex; justify-content: center; align-items: center;</code>.</p>
+## anatomia
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+>> display: flex ::: Convierte a .nav en contenedor flexible; sus hijos se alinean en fila.
+>> justify-content: space-between ::: Eje principal: el primer hijo a la izquierda, el último a la derecha.
+>> align-items: center ::: Eje cruzado: todos centrados verticalmente.
+>> gap: 16px ::: 16px de separación entre hijos.
+## demo
+<nav class="nav"><strong>Logo</strong><a href="#">Inicio</a><a href="#">Cursos</a><a href="#">Contacto</a></nav>
+## paso
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #0b0d0f;
+}
+.nav a, .nav strong {
+  color: white;
+}
+>> 2 ::: Los cuatro hijos pasan a estar en una sola fila. ::: fila
+>> 3 ::: El espacio libre se reparte entre ellos: Logo a la izquierda, Contacto a la derecha. ::: extremos
+>> 4 ::: Quedan centrados en el eje vertical. ::: centrados
+## errores
+!! display flex en el hijo en lugar del contenedor
+.nav a { display: flex; }
+:: Los enlaces siguen uno debajo del otro o sin alinearse
+=> `display: flex` va en el elemento padre que contiene a los que quieres distribuir.
+!! Confundir los ejes con flex-direction: column
+.col { display: flex; flex-direction: column; justify-content: center; }
+:: Centra verticalmente, no horizontalmente
+=> En columna, justify-content actúa en vertical y align-items en horizontal.
+## ejercicio
+### Barra de navegación
+<p>Convierte <code>.barra</code> en contenedor flexible con el logo a la izquierda y el menú a la derecha (<code>space-between</code>), centrados verticalmente. El <code>.menu</code> también debe ser flexible, con <code>gap: 20px</code>, sin viñetas, margen ni relleno.</p>
+--- html
+<header class="barra"><span class="logo">Taller</span><ul class="menu"><li>Inicio</li><li>Cursos</li><li>Contacto</li></ul></header>
+--- start
+.barra {
+  ___
+}
+
+.menu {
+  ___
+}
+--- solution
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+--- hint
+.barra: display flex, justify-content space-between, align-items center. .menu: display flex, gap 20px, list-style none, margin 0, padding 0.
+--- tests
+gs(".barra", "display") === "flex" && gs(".barra", "justify-content") === "space-between" && gs(".barra", "align-items") === "center" ::: La barra es flex con space-between y centrada
+gs(".menu", "display") === "flex" && gs(".menu", "column-gap") === "20px" ::: El menú es flex con gap de 20px
+gs(".menu", "list-style-type") === "none" && gs(".menu", "padding-left") === "0px" && gs(".menu", "margin-top") === "0px" ::: El menú no tiene viñetas, margen ni relleno
+(() => { const b = d.querySelector(".barra").getBoundingClientRect(), m = d.querySelector(".menu").getBoundingClientRect(); return Math.abs(b.right - m.right) < 2; })() ::: El menú queda pegado a la derecha
+## ejercicio
+### Centrar en ambos ejes
+<p>Centra el contenido de <code>.portada</code> horizontal y verticalmente con Flexbox. Ya tiene un alto de 220px.</p>
+--- html
+<section class="portada" style="height:220px;background:#eef1f3"><h2 style="margin:0">Bienvenido</h2></section>
+--- start
+.portada {
+  ___
+}
+--- solution
+.portada {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+--- hint
+display: flex; justify-content: center; align-items: center;
+--- tests
+(() => { const p = d.querySelector(".portada").getBoundingClientRect(), h = d.querySelector(".portada h2").getBoundingClientRect(); return Math.abs((p.left + p.right) / 2 - (h.left + h.right) / 2) < 2 && Math.abs((p.top + p.bottom) / 2 - (h.top + h.bottom) / 2) < 2; })() ::: El título queda centrado en ambos ejes
+gs(".portada", "display") === "flex" ::: Se usa Flexbox
+## quiz
+? ¿Dónde se escribe display: flex?
+* En el contenedor padre
+- En cada hijo
+- En el body siempre
+= Los hijos directos del contenedor se vuelven elementos flexibles.
+? En una fila (row), ¿qué propiedad alinea en vertical?
+- justify-content
+* align-items
+- flex-wrap
+= justify-content actúa en el eje principal (horizontal en row); align-items en el cruzado.
+? ¿Qué hace space-between?
+* Pega el primero y el último a los bordes y reparte el espacio entre ellos
+- Deja espacio igual alrededor de todos
+- Junta todo al centro
+= Es el patrón típico de logo a la izquierda y menú a la derecha.
+## resumen
+- `display: flex` en el contenedor; los hijos directos se distribuyen en una dimensión.
+- `flex-direction`, `justify-content` (eje principal), `align-items` (eje cruzado), `gap`, `flex-wrap`.
+- Centrar: `justify-content: center` + `align-items: center`.
+
+@@ 5.2 | Unidad 5 · Flexbox | Flexbox: elementos flexibles y patrones
+## objetivos
+- Controlar cómo crecen y se encogen los elementos con flex.
+- Construir filas de tarjetas que se adaptan al ancho.
+- Alinear un elemento individual y empujar elementos con márgenes automáticos.
+## teoria
+<p>Propiedades que se aplican a los <b>hijos</b> del contenedor flexible:</p>
+<ul>
+<li><code>flex-grow</code>: cuánto crece el elemento para ocupar espacio libre (0 = no crece; 1 = crece en partes iguales con los demás que tengan 1).</li>
+<li><code>flex-shrink</code>: cuánto se encoge si falta espacio (1 por defecto).</li>
+<li><code>flex-basis</code>: tamaño inicial antes de repartir el espacio (<code>200px</code>, <code>30%</code>, <code>auto</code>).</li>
+<li><code>flex</code>: abreviatura de las tres. <code>flex: 1</code> = todos iguales; <code>flex: 1 1 250px</code> = parte de 250px, crece y se encoge.</li>
+<li><code>align-self</code>: alineación propia en el eje cruzado, distinta a la del grupo.</li>
+<li><code>order</code>: cambia el orden visual (no el del HTML; úsalo con moderación por accesibilidad).</li>
+<li><code>margin-left: auto</code>: empuja el elemento (y los siguientes) al extremo derecho.</li>
+</ul>
+<p><b>Patrón de tarjetas responsivas</b> sin media queries: contenedor con <code>display: flex; flex-wrap: wrap; gap</code> y tarjetas con <code>flex: 1 1 250px</code>. En pantallas anchas se ponen en fila; en angostas pasan a la siguiente línea.</p>
+## anatomia
+.tarjeta { flex: 1 1 250px; }
+>> flex ::: Abreviatura de flex-grow, flex-shrink y flex-basis.
+>> 1 ::: flex-grow: crece para repartir el espacio libre.
+>> 1 ::: flex-shrink: puede encogerse si falta espacio.
+>> 250px ::: flex-basis: tamaño de partida; si no caben a 250px, pasan a otra línea (con wrap).
+## demo
+<div class="fila"><div class="c">A</div><div class="c">B</div><div class="c grande">C</div></div>
+## paso
+.fila {
+  display: flex;
+  gap: 8px;
+}
+.c {
+  flex: 1;
+  background: #d5dbe0;
+  padding: 12px;
+}
+.grande {
+  flex: 2;
+}
+>> 1-4 ::: Contenedor flexible con separación de 8px. ::: —
+>> 5-9 ::: A, B y C crecen en proporción 1. ::: —
+>> 10-12 ::: C crece en proporción 2: ocupa el doble que A o que B. ::: A: 1 parte, B: 1 parte, C: 2 partes
+## errores
+!! Tarjetas que no bajan de línea
+.tarjetas { display: flex; } .tarjeta { flex: 0 0 300px; }
+:: En pantallas pequeñas se desbordan hacia la derecha
+=> Agrega `flex-wrap: wrap` al contenedor y deja que las tarjetas se encojan (`flex: 1 1 300px`).
+!! Usar width en lugar de flex-basis sin entender el reparto
+.c { width: 50%; } (con gap)
+:: Dos elementos al 50 % más el gap no caben
+=> Usa `flex: 1` o descuenta el gap.
+## ejercicio
+### Tarjetas que se adaptan
+<p>Haz que <code>.tarjetas</code> sea flexible, con salto de línea y <code>gap: 16px</code>, y que cada <code>.tarjeta</code> use <code>flex: 1 1 200px</code>.</p>
+--- html
+<div class="tarjetas"><div class="tarjeta">Web</div><div class="tarjeta">Móvil</div><div class="tarjeta">Datos</div><div class="tarjeta">Nube</div></div>
+<style>:where(.tarjeta){background:#d5dbe0;padding:16px;border-radius:8px}</style>
+--- start
+.tarjetas {
+  ___
+}
+
+.tarjeta {
+  ___
+}
+--- solution
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tarjeta {
+  flex: 1 1 200px;
+}
+--- hint
+display: flex; flex-wrap: wrap; gap: 16px; y en la tarjeta flex: 1 1 200px;
+--- tests
+gs(".tarjetas", "display") === "flex" && gs(".tarjetas", "flex-wrap") === "wrap" && gs(".tarjetas", "row-gap") === "16px" ::: Contenedor flexible con wrap y gap de 16px
+gs(".tarjeta", "flex-grow") === "1" && gs(".tarjeta", "flex-shrink") === "1" && gs(".tarjeta", "flex-basis") === "200px" ::: Cada tarjeta usa flex: 1 1 200px
+## ejercicio
+### Empujar a la derecha
+<p>La barra <code>.acciones</code> ya es flexible. Haz que el botón <code>.salir</code> quede pegado al extremo derecho usando <code>margin-left: auto</code>, sin mover los otros botones.</p>
+--- html
+<div class="acciones" style="display:flex;gap:8px;border:1px solid #ccc;padding:8px"><button>Guardar</button><button>Vista previa</button><button class="salir">Salir</button></div>
+--- start
+.salir {
+  ___
+}
+--- solution
+.salir {
+  margin-left: auto;
+}
+--- hint
+margin-left: auto;
+--- tests
+(() => { const a = d.querySelector(".acciones").getBoundingClientRect(), s = d.querySelector(".salir").getBoundingClientRect(); return a.right - s.right < 12; })() ::: Salir queda en el extremo derecho
+gs(".salir", "margin-left") !== "0px" ::: Se usa un margen automático
+## quiz
+? Con `flex: 1` en tres hijos, ¿cómo se reparte el espacio?
+* En partes iguales
+- El primero ocupa todo
+- Según el contenido de cada uno
+= Todos tienen el mismo flex-grow.
+? ¿Qué hace `margin-left: auto` en un hijo flexible?
+- Lo centra
+* Lo empuja hacia el extremo derecho
+- Lo oculta
+= El margen automático absorbe todo el espacio libre a su izquierda.
+? ¿Qué falta para que las tarjetas bajen de línea en pantallas pequeñas?
+* flex-wrap: wrap en el contenedor
+- order: 1
+- align-self: center
+= Sin wrap, los elementos se quedan en una sola línea.
+## resumen
+- `flex: grow shrink basis`; `flex: 1` reparte por igual.
+- Tarjetas responsivas: contenedor con `flex-wrap: wrap` + hijos con `flex: 1 1 250px`.
+- `align-self` alinea un elemento individual; `margin-left: auto` lo empuja a la derecha.
+
+@@ 6.1 | Unidad 6 · CSS Grid | Grid: columnas, filas y celdas
+## objetivos
+- Crear cuadrículas de columnas y filas con Grid.
+- Usar la unidad fr y la función repeat.
+- Hacer que un elemento ocupe varias columnas o filas.
+## teoria
+<p><b>CSS Grid</b> distribuye elementos en <b>dos dimensiones</b> a la vez: filas y columnas. Es la herramienta para el <b>esqueleto de la página</b> (encabezado, menú lateral, contenido) y para galerías.</p>
+<ul>
+<li><code>display: grid</code> en el contenedor.</li>
+<li><code>grid-template-columns</code>: define las columnas. <code>200px 1fr</code> = una columna fija de 200px y otra que ocupa el resto.</li>
+<li><b>fr</b> (fracción): parte del espacio <b>libre</b>. <code>1fr 2fr</code> = la segunda mide el doble que la primera.</li>
+<li><code>repeat(3, 1fr)</code> = <code>1fr 1fr 1fr</code>.</li>
+<li><code>grid-template-rows</code>: define filas (si no, se crean automáticamente según el contenido).</li>
+<li><code>gap</code>: separación entre celdas (<code>row-gap</code> y <code>column-gap</code> por separado).</li>
+<li>En los hijos: <code>grid-column: span 2</code> ocupa dos columnas; <code>grid-row: span 2</code>, dos filas. También por líneas: <code>grid-column: 1 / 3</code> (de la línea 1 a la 3).</li>
+</ul>
+<p><b>Flexbox o Grid:</b> Flexbox para alinear elementos en una sola dirección (componentes); Grid para estructuras de filas y columnas (layouts). Se combinan: una página en Grid cuyas tarjetas usan Flexbox por dentro.</p>
+## anatomia
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+>> display: grid ::: Convierte a .galeria en una cuadrícula.
+>> repeat(3, ::: Repite la definición 3 veces: tres columnas.
+>> 1fr) ::: Cada columna ocupa una fracción igual del espacio libre.
+>> gap: 12px ::: 12px entre filas y entre columnas.
+## demo
+<div class="g"><div>1</div><div class="ancho">2</div><div>3</div><div>4</div><div>5</div></div>
+<style>:where(.g>div){background:#d5dbe0;padding:14px;font:600 16px system-ui}</style>
+## paso
+.g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ancho {
+  grid-column: span 2;
+}
+>> 2-3 ::: Tres columnas iguales; los hijos se colocan de izquierda a derecha y bajan de fila. ::: 3 columnas
+>> 4 ::: 8px entre todas las celdas. ::: —
+>> 6-8 ::: El elemento 2 ocupa dos columnas: el 1 y el 2 llenan la primera fila. ::: Fila 1: [1][ 2 ]
+>> Resto ::: 3, 4 y 5 forman la segunda fila. ::: Fila 2: [3][4][5]
+## errores
+!! Poner grid-template-columns en los hijos
+.item { grid-template-columns: 1fr 1fr; }
+:: No pasa nada
+=> La definición de columnas va en el contenedor con `display: grid`.
+!! Usar porcentajes con gap
+.g { grid-template-columns: 50% 50%; gap: 20px; }
+:: Se desborda horizontalmente: 100 % + 20px
+=> Usa `fr`, que reparte el espacio que queda después del gap: `1fr 1fr`.
+## ejercicio
+### Galería de 3 columnas
+<p>Convierte <code>.galeria</code> en una cuadrícula de 3 columnas iguales con <code>gap: 10px</code>, y haz que <code>.destacada</code> ocupe 2 columnas.</p>
+--- html
+<div class="galeria"><div class="destacada">Destacada</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div></div>
+<style>:where(.galeria>div){background:#d5dbe0;padding:20px;font:600 16px system-ui}</style>
+--- start
+.galeria {
+  ___
+}
+
+.destacada {
+  ___
+}
+--- solution
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.destacada {
+  grid-column: span 2;
+}
+--- hint
+display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; y grid-column: span 2;
+--- tests
+gs(".galeria", "display") === "grid" && gs(".galeria", "grid-template-columns").trim().split(/\s+/).length === 3 ::: Cuadrícula de 3 columnas
+(() => { const c = gs(".galeria", "grid-template-columns").trim().split(/\s+/).map(parseFloat); return Math.abs(c[0] - c[2]) < 1; })() ::: Las columnas son iguales
+gs(".galeria", "column-gap") === "10px" ::: gap de 10px
+d.querySelector(".destacada").offsetWidth > d.querySelectorAll(".galeria > div")[1].offsetWidth * 1.9 ::: La destacada ocupa 2 columnas
+## ejercicio
+### Layout con barra lateral
+<p>Crea en <code>.layout</code> dos columnas: una fija de <code>220px</code> para el menú y otra flexible (<code>1fr</code>) para el contenido, con <code>gap: 20px</code>.</p>
+--- html
+<div class="layout"><aside style="background:#d5dbe0;padding:12px">Menú</aside><main style="background:#eef1f3;padding:12px">Contenido principal</main></div>
+--- start
+.layout {
+  ___
+}
+--- solution
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+}
+--- hint
+grid-template-columns: 220px 1fr;
+--- tests
+gs(".layout", "display") === "grid" ::: Usa Grid
+d.querySelector(".layout aside").offsetWidth === 220 ::: La columna del menú mide 220px
+(() => { const l = d.querySelector(".layout").getBoundingClientRect(), m = d.querySelector(".layout main").getBoundingClientRect(); return Math.abs(l.right - m.right) < 1 && Math.round(m.left - l.left) === 240; })() ::: El contenido ocupa el resto, separado 20px
+## quiz
+? ¿Qué significa `1fr 3fr`?
+* La segunda columna recibe el triple del espacio libre que la primera
+- La primera mide 1px y la segunda 3px
+- Hay 4 columnas
+= fr reparte el espacio libre en proporciones.
+? ¿Cuándo es más adecuado Grid que Flexbox?
+- Para alinear tres botones en fila
+* Para el esqueleto de la página con filas y columnas
+= Grid es bidimensional; Flexbox, unidimensional.
+? ¿Qué hace `grid-column: span 2` en un hijo?
+* Lo hace ocupar dos columnas
+- Crea dos columnas nuevas
+- Lo mueve a la columna 2
+= span indica cuántas pistas ocupa.
+## resumen
+- `display: grid` + `grid-template-columns` (y `rows`) en el contenedor.
+- `fr` reparte el espacio libre; `repeat(n, …)` evita repetir.
+- `gap` separa celdas; `grid-column: span n` amplía un elemento.
+- Grid para layouts; Flexbox para componentes.
+
+@@ 6.2 | Unidad 6 · CSS Grid | Áreas con nombre y cuadrículas automáticas
+## objetivos
+- Diseñar layouts completos con grid-template-areas.
+- Crear cuadrículas que se adaptan solas con auto-fit y minmax.
+## teoria
+<p><b>grid-template-areas</b> dibuja el layout con nombres, como un mapa. Cada texto entre comillas es una fila; cada palabra, una celda. Repetir un nombre hace que el área ocupe varias celdas.</p>
+<pre class="ex"><code>.app {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-areas:
+    "cabecera cabecera"
+    "menu     contenido"
+    "pie      pie";
+}
+.cabecera { grid-area: cabecera; }</code></pre>
+<p>Cada hijo se ubica con <code>grid-area: nombre</code>. Es la forma más legible de construir la estructura de una página.</p>
+<p><b>Cuadrículas automáticas:</b></p>
+<pre class="ex"><code>grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));</code></pre>
+<ul>
+<li><code>minmax(200px, 1fr)</code>: cada columna mide como mínimo 200px y como máximo una fracción del espacio.</li>
+<li><code>auto-fit</code>: crea tantas columnas como quepan.</li>
+<li>Resultado: 4 columnas en pantallas anchas, 2 en tabletas y 1 en celulares, <b>sin media queries</b>.</li>
+</ul>
+## anatomia
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+>> repeat( ::: Repite un patrón de columnas.
+>> auto-fit ::: En lugar de un número fijo, tantas columnas como quepan.
+>> minmax(200px, ::: Ancho mínimo de cada columna: 200px.
+>> 1fr) ::: Ancho máximo: reparten el espacio sobrante en partes iguales.
+## demo
+<div class="app"><header class="cab">Cabecera</header><nav class="men">Menú</nav><main class="con">Contenido</main><footer class="pie">Pie</footer></div>
+<style>:where(.app>*){background:#d5dbe0;padding:10px;font:600 15px system-ui}</style>
+## paso
+.app {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  grid-template-areas:
+    "cab cab"
+    "men con"
+    "pie pie";
+  gap: 6px;
+}
+.cab { grid-area: cab; }
+.men { grid-area: men; }
+.con { grid-area: con; }
+.pie { grid-area: pie; }
+>> 3 ::: Dos columnas: 120px y el resto. ::: 2 columnas
+>> 4-7 ::: Fila 1: cab ocupa ambas columnas. Fila 2: men y con. Fila 3: pie ocupa ambas. ::: mapa de 3 filas
+>> 10-13 ::: Cada hijo se asigna a su área por nombre. ::: Layout completo
+## errores
+!! Áreas que no forman rectángulos
+"cab cab"
+"men cab"
+:: La plantilla es inválida y se ignora
+=> Cada área con nombre debe ser un rectángulo.
+!! Filas con distinto número de celdas
+"cab cab"
+"men"
+:: La plantilla es inválida
+=> Todas las filas deben tener la misma cantidad de celdas.
+## ejercicio
+### Estructura de una aplicación
+<p>En <code>.app</code>: columnas <code>200px 1fr</code> y áreas <code>"cab cab" "lat prin" "pie pie"</code>. Asigna <code>grid-area</code> a <code>.cabecera</code> (cab), <code>.lateral</code> (lat), <code>.principal</code> (prin) y <code>.pie</code> (pie).</p>
+--- html
+<div class="app"><header class="cabecera">Cabecera</header><nav class="lateral">Menú</nav><main class="principal">Contenido</main><footer class="pie">Pie</footer></div>
+<style>:where(.app>*){background:#d5dbe0;padding:10px;font:600 15px system-ui}</style>
+--- start
+.app {
+  display: grid;
+  ___
+}
+
+.cabecera { ___ }
+.lateral { ___ }
+.principal { ___ }
+.pie { ___ }
+--- solution
+.app {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "cab cab"
+    "lat prin"
+    "pie pie";
+}
+
+.cabecera { grid-area: cab; }
+.lateral { grid-area: lat; }
+.principal { grid-area: prin; }
+.pie { grid-area: pie; }
+--- hint
+grid-template-columns: 200px 1fr; grid-template-areas: "cab cab" "lat prin" "pie pie"; y en cada hijo grid-area: nombre;
+--- tests
+gs(".cabecera", "grid-row-start") === "cab" && gs(".lateral", "grid-row-start") === "lat" && gs(".principal", "grid-row-start") === "prin" && gs(".pie", "grid-row-start") === "pie" ::: Cada zona tiene su grid-area
+d.querySelector(".lateral").offsetWidth === 200 ::: La columna lateral mide 200px
+d.querySelector(".cabecera").offsetWidth === d.querySelector(".app").offsetWidth && d.querySelector(".pie").offsetWidth === d.querySelector(".app").offsetWidth ::: Cabecera y pie ocupan todo el ancho
+## ejercicio
+### Cuadrícula automática
+<p>Haz que <code>.productos</code> sea una cuadrícula con <code>repeat(auto-fit, minmax(150px, 1fr))</code> y <code>gap: 12px</code>.</p>
+--- html
+<div class="productos"><div>Teclado</div><div>Mouse</div><div>Monitor</div><div>Cámara</div><div>Parlante</div></div>
+<style>:where(.productos>div){background:#d5dbe0;padding:18px;font:600 15px system-ui}</style>
+--- start
+.productos {
+  ___
+}
+--- solution
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+--- hint
+display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+--- tests
+gs(".productos", "display") === "grid" && gs(".productos", "row-gap") === "12px" ::: Cuadrícula con gap de 12px
+rules().some(r => r.selectorText === ".productos" && /auto-fit/.test(r.style.gridTemplateColumns) && /minmax\(\s*150px/.test(r.style.gridTemplateColumns)) ::: Usa repeat(auto-fit, minmax(150px, 1fr))
+[...d.querySelectorAll(".productos > div")].every(x => x.offsetWidth >= 150) ::: Ningún producto mide menos de 150px
+## quiz
+? ¿Qué propiedad ubica a un hijo en un área con nombre?
+* grid-area
+- grid-template-areas
+- area-name
+= grid-template-areas define el mapa en el contenedor; grid-area asigna cada hijo.
+? ¿Qué logra `repeat(auto-fit, minmax(200px, 1fr))`?
+* Tantas columnas de mínimo 200px como quepan, sin media queries
+- Siempre 200 columnas
+- Una sola columna de 200px
+= Es el patrón de cuadrícula responsiva más usado.
+? ¿Qué regla deben cumplir las áreas con nombre?
+- Ser de una sola celda
+* Formar rectángulos
+- Estar en orden alfabético
+= Un área en forma de L invalida la plantilla.
+## resumen
+- `grid-template-areas` dibuja el layout; `grid-area` ubica cada hijo.
+- Las áreas deben ser rectángulos y las filas tener las mismas celdas.
+- `repeat(auto-fit, minmax(min, 1fr))` crea cuadrículas responsivas sin media queries.
+
+@@ 7.1 | Unidad 7 · Diseño responsivo y moderno | Diseño responsivo y media queries
+## objetivos
+- Adaptar un diseño a celulares, tabletas y escritorio.
+- Escribir media queries con enfoque mobile-first.
+- Hacer imágenes y contenedores fluidos.
+## teoria
+<p><b>Diseño responsivo</b>: una sola página que se adapta a cualquier tamaño de pantalla. Más del 60 % del tráfico web llega desde celulares.</p>
+<p><b>Requisito previo:</b> <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> en el HTML (curso 2, tema 1.3).</p>
+<p><b>Media queries:</b> reglas que se aplican solo si se cumple una condición:</p>
+<pre class="ex"><code>@media (min-width: 768px) {
+  .layout { grid-template-columns: 220px 1fr; }
+}</code></pre>
+<ul>
+<li><b>Mobile-first</b> (recomendado): los estilos base son para celular (una columna) y se añaden mejoras con <code>min-width</code> para pantallas más grandes. El código queda más simple.</li>
+<li>Puntos de quiebre habituales: <code>600px</code>, <code>768px</code> (tableta), <code>1024px</code> (escritorio). Elígelos según dónde se rompe <b>tu</b> diseño, no por dispositivos.</li>
+<li><b>Imágenes fluidas</b>: <code>img { max-width: 100%; height: auto; }</code>.</li>
+<li><b>Contenedor</b> centrado y limitado: <code>max-width: 1100px; margin: 0 auto; padding: 0 16px;</code>.</li>
+<li><code>clamp(min, ideal, max)</code>: tamaños que escalan entre límites: <code>font-size: clamp(1.75rem, 4vw, 3rem)</code>.</li>
+</ul>
+<p>Herramienta: el <b>modo dispositivo</b> de las herramientas de desarrollador de Chrome (Ctrl+Shift+M).</p>
+## anatomia
+@media (min-width: 768px) { .tarjetas { grid-template-columns: 1fr 1fr; } }
+>> @media ::: Regla condicional: su contenido solo se aplica si se cumple la condición.
+>> (min-width: 768px) ::: Condición: que la ventana mida 768px o más.
+>> .tarjetas { ... } ::: Regla normal que se activa en pantallas medianas y grandes.
+## demo
+<div class="cols"><div>Columna A</div><div>Columna B</div></div>
+<style>:where(.cols>div){background:#d5dbe0;padding:14px;font:600 15px system-ui}</style>
+## paso
+.cols {
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 500px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+>> 1-4 ::: Base mobile-first: una columna (grid sin columnas definidas). ::: A arriba, B abajo
+>> 5 ::: El navegador evalúa el ancho de la ventana. ::: —
+>> 6-8 ::: Si mide 500px o más, se aplican dos columnas. ::: A | B lado a lado
+## errores
+!! Olvidar el meta viewport
+@media (max-width: 600px) { ... }
+:: En el celular la página se ve como escritorio en miniatura y la media query no se activa
+=> Agrega `<meta name="viewport" content="width=device-width, initial-scale=1">` en el head.
+!! Imágenes con ancho fijo
+img { width: 900px; }
+:: Desbordan en pantallas pequeñas y aparece scroll horizontal
+=> `max-width: 100%; height: auto;`
+## ejercicio
+### Mobile-first
+<p>Escribe la base de <code>.layout</code> como <code>display: grid</code> con <code>gap: 16px</code> (una columna). Luego, con <code>@media (min-width: 768px)</code>, dale columnas <code>220px 1fr</code>. Agrega también <code>img { max-width: 100%; height: auto; }</code>.</p>
+--- html
+<div class="layout"><aside style="background:#d5dbe0;padding:12px">Menú</aside><main style="background:#eef1f3;padding:12px"><img src="https://picsum.photos/1200/300" alt="Banner">Contenido</main></div>
+--- start
+img {
+  ___
+}
+
+.layout {
+  ___
+}
+
+@media (___) {
+  .layout {
+    ___
+  }
+}
+--- solution
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.layout {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: 220px 1fr;
+  }
+}
+--- hint
+La condición es min-width: 768px y dentro va grid-template-columns: 220px 1fr;
+--- tests
+gs(".layout", "display") === "grid" && gs(".layout", "row-gap") === "16px" ::: Base: grid con gap de 16px
+!rules().some(r => r.selectorText === ".layout" && r.style.gridTemplateColumns) ::: La base no define columnas (mobile-first)
+rules().some(r => r.media && /min-width:\s*768px/.test(r.media.mediaText) && [...r.cssRules].some(x => x.selectorText === ".layout" && x.style.gridTemplateColumns.replace(/\s+/g, " ").trim() === "220px 1fr")) ::: Desde 768px: columnas 220px 1fr
+d.querySelector("img").getBoundingClientRect().width <= d.querySelector("main").clientWidth ::: La imagen no se desborda
+## quiz
+? ¿Qué significa mobile-first?
+* Escribir los estilos base para celular y ampliar con min-width
+- Hacer solo la versión móvil
+- Usar max-width en todas las reglas
+= Se parte de lo simple (una columna) y se agregan mejoras.
+? ¿Qué hace `img { max-width: 100%; }`?
+* Impide que la imagen sea más ancha que su contenedor
+- Agranda todas las imágenes
+- Oculta las imágenes en celular
+= Las imágenes se vuelven fluidas.
+? Sin `meta viewport`, ¿qué pasa en el celular?
+- Nada, todo funciona igual
+* La página se ve como escritorio reducido y las media queries no responden como se espera
+= El navegador móvil simula una pantalla ancha.
+## resumen
+- Requisito: `meta viewport` en el HTML.
+- `@media (min-width: …)` con enfoque mobile-first.
+- Imágenes fluidas: `max-width: 100%; height: auto`.
+- Contenedor: `max-width` + `margin: 0 auto`; tamaños flexibles con `clamp()`.
+
+@@ 7.2 | Unidad 7 · Diseño responsivo y moderno | Variables CSS, estados y transiciones
+## objetivos
+- Centralizar colores y medidas con variables CSS.
+- Diseñar estados interactivos accesibles (hover, focus-visible, active).
+- Animar cambios con transiciones.
+## teoria
+<p><b>Variables CSS</b> (propiedades personalizadas): se declaran con dos guiones, normalmente en <code>:root</code> (la raíz del documento, disponible para todos), y se leen con <code>var()</code>:</p>
+<pre class="ex"><code>:root { --primario: #0b5d63; --radio: 8px; }
+.btn { background: var(--primario); border-radius: var(--radio); }</code></pre>
+<p>Ventaja: cambias el color de marca en un solo lugar. Son la base de los <b>temas</b> (modo oscuro: redefinir las variables dentro de <code>@media (prefers-color-scheme: dark)</code>).</p>
+<p><b>Estados:</b></p>
+<ul>
+<li><code>:hover</code>: puntero encima (no existe en pantallas táctiles: no dependas solo de él).</li>
+<li><code>:focus-visible</code>: foco con el teclado. <b>Nunca quites el contorno de foco sin poner uno visible</b>: es esencial para la accesibilidad.</li>
+<li><code>:active</code>: mientras se presiona. <code>:disabled</code>: deshabilitado.</li>
+</ul>
+<p><b>Transiciones</b>: suavizan el cambio entre estados: <code>transition: background-color 0.2s ease;</code> (propiedad, duración y curva). Anima propiedades baratas como <code>opacity</code>, <code>transform</code> y colores. <code>transform: translateY(-2px)</code> o <code>scale(0.97)</code> dan sensación de respuesta.</p>
+<p>Respeta a quienes prefieren menos movimiento con <code>@media (prefers-reduced-motion: reduce)</code>.</p>
+## anatomia
+.btn { background: var(--primario); transition: background-color 0.2s ease; }
+>> var(--primario) ::: Lee el valor de la variable --primario.
+>> transition: ::: Indica que los cambios de propiedades se animan.
+>> background-color ::: Qué propiedad se anima.
+>> 0.2s ::: Duración: 200 milisegundos.
+>> ease ::: Curva: empieza rápido y termina suave.
+## demo
+<button class="btn">Inscribirme</button>
+## paso
+:root {
+  --primario: #0b5d63;
+  --primario-oscuro: #073f43;
+}
+.btn {
+  background: var(--primario);
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+.btn:hover {
+  background: var(--primario-oscuro);
+}
+.btn:focus-visible {
+  outline: 3px solid #e8251a;
+  outline-offset: 2px;
+}
+>> 1-4 ::: Declara dos colores de marca en la raíz. ::: variables
+>> 5-12 ::: El botón usa la variable y prepara una transición del fondo. ::: Botón verde azulado
+>> 13-15 ::: Al pasar el mouse, el fondo se oscurece en 0,2 s. ::: hover
+>> 16-19 ::: Con Tab aparece un contorno rojo separado 2px. ::: foco accesible
+## errores
+!! Variable sin los dos guiones o sin var()
+:root { primario: blue; } .btn { color: primario; }
+:: No funciona
+=> Se declara `--primario` y se lee con `var(--primario)`.
+!! Quitar el foco sin reemplazo
+button:focus { outline: none; }
+:: Quien navega con teclado no sabe dónde está
+=> Define un estilo visible en `:focus-visible`.
+## ejercicio
+### Botón con sistema de diseño
+<p>Declara en <code>:root</code> las variables <code>--primario: #e8251a</code> y <code>--radio: 8px</code>. En <code>.btn</code>: fondo <code>var(--primario)</code>, texto blanco, sin borde, radio <code>var(--radio)</code>, cursor <code>pointer</code> y <code>transition</code> de 0.2s. Agrega estados <code>.btn:hover</code> (con <code>opacity: 0.9</code>) y <code>.btn:focus-visible</code> con un <code>outline</code>.</p>
+--- html
+<button class="btn" style="padding:12px 20px;font:600 16px system-ui">Comprar</button>
+--- start
+:root {
+  ___
+}
+
+.btn {
+  ___
+}
+
+.btn:hover {
+  ___
+}
+
+.btn:focus-visible {
+  ___
+}
+--- solution
+:root {
+  --primario: #e8251a;
+  --radio: 8px;
+}
+
+.btn {
+  background-color: var(--primario);
+  color: white;
+  border: none;
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #0b0d0f;
+  outline-offset: 2px;
+}
+--- hint
+En :root: --primario: #e8251a; --radio: 8px; en .btn usa var(--primario) y var(--radio).
+--- tests
+getComputedStyle(d.documentElement).getPropertyValue("--primario").trim().toLowerCase() === "#e8251a" && getComputedStyle(d.documentElement).getPropertyValue("--radio").trim() === "8px" ::: Variables --primario y --radio declaradas
+gs(".btn", "background-color") === "rgb(232, 37, 26)" && rules().some(r => r.selectorText === ".btn" && /var\(--primario\)/.test(r.cssText) && /var\(--radio\)/.test(r.cssText)) ::: El botón usa var(--primario) y var(--radio)
+gs(".btn", "color") === "rgb(255, 255, 255)" && gs(".btn", "border-top-style") === "none" && gs(".btn", "cursor") === "pointer" ::: Texto blanco, sin borde y cursor pointer
+parseFloat(gs(".btn", "transition-duration")) === 0.2 ::: Transición de 0.2s
+rules().some(r => r.selectorText === ".btn:hover" && r.style.opacity === "0.9") ::: Estado hover con opacity 0.9
+rules().some(r => r.selectorText === ".btn:focus-visible" && /outline/.test(r.cssText)) ::: Estado focus-visible con outline
+## quiz
+? ¿Dónde se declaran normalmente las variables globales?
+* En :root
+- En body con var()
+- En cada elemento
+= :root las hace disponibles para todo el documento.
+? ¿Por qué no basta con :hover?
+* En pantallas táctiles no existe y con teclado no se activa
+- Porque es lento
+- Porque no funciona en Chrome
+= Complementa con :focus-visible y :active.
+? ¿Qué propiedades conviene animar por rendimiento?
+* opacity y transform
+- width y height
+- margin y padding
+= opacity y transform no obligan a recalcular el diseño de la página.
+## resumen
+- Variables: `--nombre: valor` en `:root`; se usan con `var(--nombre)`.
+- Estados: `:hover`, `:focus-visible` (siempre visible), `:active`, `:disabled`.
+- `transition: propiedad duración curva`; anima `opacity` y `transform`.
+- Respeta `prefers-reduced-motion`.
+
+@@ 8.1 | Unidad 8 · Proyecto final | Proyecto integrador: diseñar el portafolio
+## objetivos
+- Aplicar tipografía, color, modelo de caja, Flexbox, Grid, diseño responsivo y estados a una página real.
+- Organizar una hoja de estilos profesional con variables.
+- Dejar el portafolio del curso 2 listo para publicar.
+## teoria
+<p><b>Enunciado:</b> el HTML del portafolio (curso 2) ya está en el ejercicio. Escribe la hoja de estilos completa cumpliendo estos requisitos:</p>
+<ol>
+<li><b>Base</b>: <code>box-sizing: border-box</code> para todos los elementos; en <code>:root</code>, variables <code>--fondo</code>, <code>--texto</code> y <code>--primario</code>; <code>body</code> sin margen, con tipografía sans-serif, <code>line-height</code> de 1.5 o más, y los colores tomados de las variables.</li>
+<li><b>Encabezado</b>: <code>header</code> flexible, con el nombre a la izquierda y el menú a la derecha (<code>space-between</code>), centrados verticalmente. El menú (<code>nav ul</code>) en fila con <code>gap</code> y sin viñetas.</li>
+<li><b>Contenedor</b>: las secciones con un ancho máximo (<code>max-width</code>) centrado con <code>margin: 0 auto</code>.</li>
+<li><b>Proyectos</b>: <code>.proyectos</code> en cuadrícula automática con <code>auto-fit</code> y <code>minmax</code>; cada <code>article</code> con relleno, borde y esquinas redondeadas.</li>
+<li><b>Imágenes</b> fluidas.</li>
+<li><b>Botón</b> del formulario: fondo <code>var(--primario)</code>, estados <code>:hover</code> y <code>:focus-visible</code>.</li>
+<li><b>Responsivo</b>: al menos una <code>@media</code>.</li>
+</ol>
+<p><b>Organización recomendada de la hoja:</b> 1) variables y base, 2) componentes generales (enlaces, botones, imágenes), 3) secciones de la página en el orden del HTML, 4) media queries al final.</p>
+## anatomia
+:root { --fondo: #ffffff; --texto: #1b1f22; --primario: #0b5d63; }
+>> :root ::: La raíz del documento: las variables quedan disponibles en toda la página.
+>> --fondo ::: Color de fondo general.
+>> --texto ::: Color del texto.
+>> --primario ::: Color de marca para enlaces y botones; cambiarlo aquí cambia todo el sitio.
+## demo
+<header class="cab"><strong>Ana Pérez</strong><nav><a href="#">Proyectos</a> <a href="#">Contacto</a></nav></header>
+## paso
+.cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #0b0d0f;
+  color: white;
+}
+.cab a {
+  color: white;
+  margin-left: 16px;
+}
+>> 1-4 ::: Encabezado flexible: nombre a la izquierda, menú a la derecha, centrados. ::: Barra
+>> 5-7 ::: Relleno y colores de marca. ::: Fondo oscuro
+>> 9-12 ::: Enlaces blancos y separados. ::: Menú legible
+## errores
+!! Estilos repetidos en cada sección
+section { color: #1b1f22; } footer { color: #1b1f22; } ...
+:: Cambiar el color exige editar muchas reglas
+=> Define el color en `body` (se hereda) o en una variable.
+!! Media queries dispersas por toda la hoja
+:: Difícil saber qué cambia en cada tamaño
+=> Agrúpalas al final, ordenadas de menor a mayor `min-width`.
+## ejercicio
+### Hoja de estilos del portafolio
+<p>Escribe la hoja de estilos completa. Las pruebas revisan los 7 requisitos del enunciado.</p>
+--- html
+<header>
+  <h1>Ana Pérez</h1>
+  <nav aria-label="Principal"><ul><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+</header>
+<main>
+  <section id="sobre-mi"><h2>Sobre mí</h2><img src="https://picsum.photos/1000/300" alt="Banner del portafolio"><p>Desarrolladora web enfocada en sitios accesibles y rápidos.</p></section>
+  <section id="proyectos"><h2>Proyectos</h2>
+    <div class="proyectos">
+      <article><h3>Tienda virtual</h3><p>Catálogo con carrito.</p><a href="#">Ver proyecto</a></article>
+      <article><h3>Sistema de notas</h3><p>Promedios y reportes.</p><a href="#">Ver proyecto</a></article>
+      <article><h3>Landing page</h3><p>Página de servicios.</p><a href="#">Ver proyecto</a></article>
+    </div>
+  </section>
+  <section id="contacto"><h2>Contacto</h2>
+    <form><label for="correo">Correo</label> <input id="correo" type="email" required> <button type="submit">Enviar</button></form>
+  </section>
+</main>
+<footer><p>© 2026 Ana Pérez</p></footer>
+--- start
+/* 1. Variables y base */
+___
+
+/* 2. Encabezado */
+
+/* 3. Secciones y contenedor */
+
+/* 4. Proyectos */
+
+/* 5. Imágenes */
+
+/* 6. Botón */
+
+/* 7. Responsivo */
+--- solution
+/* 1. Variables y base */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --fondo: #ffffff;
+  --texto: #1b1f22;
+  --primario: #0b5d63;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* 2. Encabezado */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+header h1 { margin: 0; font-size: 1.4rem; }
+
+nav ul {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a { color: var(--fondo); text-decoration: none; }
+
+/* 3. Secciones y contenedor */
+section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+/* 4. Proyectos */
+.proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.proyectos article {
+  padding: 16px;
+  border: 1px solid #d5dbe0;
+  border-radius: 10px;
+}
+
+/* 5. Imágenes */
+img { max-width: 100%; height: auto; }
+
+/* 6. Botón */
+button {
+  background: var(--primario);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:hover { opacity: 0.9; }
+button:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+
+/* 7. Responsivo */
+@media (min-width: 768px) {
+  header h1 { font-size: 1.8rem; }
+}
+--- hint
+Sigue los comentarios del editor en orden y revisa cada requisito del enunciado; la lista de pruebas dice qué falta.
+--- tests
+gs("section", "box-sizing") === "border-box" && ["--fondo", "--texto", "--primario"].every(v => getComputedStyle(d.documentElement).getPropertyValue(v).trim()) ::: 1. border-box y variables --fondo, --texto y --primario
+gs("body", "margin-top") === "0px" && /sans-serif/.test(gs("body", "font-family")) && parseFloat(gs("body", "line-height")) / parseFloat(gs("body", "font-size")) >= 1.5 && rules().some(r => r.selectorText === "body" && /var\(--/.test(r.cssText)) ::: 1. body sin margen, sans-serif, interlineado ≥ 1.5 y colores con variables
+gs("header", "display") === "flex" && gs("header", "justify-content") === "space-between" && gs("header", "align-items") === "center" ::: 2. Header flexible con space-between y centrado
+gs("nav ul", "display") === "flex" && gs("nav ul", "list-style-type") === "none" && parseFloat(gs("nav ul", "column-gap")) > 0 ::: 2. Menú en fila, sin viñetas y con gap
+gs("section", "max-width") !== "none" && rules().some(r => r.selectorText === "section" && r.style.maxWidth && r.style.marginLeft === "auto" && r.style.marginRight === "auto") ::: 3. Secciones con max-width centradas con margin auto
+gs(".proyectos", "display") === "grid" && rules().some(r => r.selectorText === ".proyectos" && /auto-fit/.test(r.style.gridTemplateColumns) && /minmax/.test(r.style.gridTemplateColumns)) ::: 4. Proyectos en cuadrícula auto-fit con minmax
+parseFloat(gs(".proyectos article", "padding-top")) > 0 && gs(".proyectos article", "border-top-style") !== "none" && parseFloat(gs(".proyectos article", "border-top-left-radius")) > 0 ::: 4. Tarjetas con relleno, borde y esquinas redondeadas
+d.querySelector("img").getBoundingClientRect().width <= d.querySelector("#sobre-mi").clientWidth ::: 5. Imágenes fluidas
+rules().some(r => /button/.test(r.selectorText || "") && /var\(--primario\)/.test(r.cssText)) && rules().some(r => /button:hover/.test(r.selectorText || "")) && rules().some(r => /button:focus-visible/.test(r.selectorText || "")) ::: 6. Botón con var(--primario), :hover y :focus-visible
+rules().some(r => r.media && /width/.test(r.media.mediaText)) ::: 7. Al menos una media query
+## quiz
+? ¿Por qué usar variables para los colores del sitio?
+* Para cambiar la paleta en un solo lugar
+- Porque CSS no acepta colores directos
+- Para que la página cargue más rápido
+= Centralizar valores hace el diseño consistente y fácil de mantener.
+? ¿Dónde conviene ubicar las media queries?
+- Al inicio
+* Agrupadas al final, de menor a mayor min-width
+- Dentro de cada selector
+= Así es fácil saber qué cambia en cada tamaño.
+? ¿Qué herramienta usarías para la cuadrícula de proyectos?
+* Grid con auto-fit y minmax
+- position: absolute
+- Tablas HTML
+= Se adapta sola al ancho disponible.
+## resumen
+- Una hoja profesional: variables y base, componentes, secciones y media queries al final.
+- El portafolio combina tipografía, caja, Flexbox, Grid, estados y diseño responsivo.
+- Completaste el curso de CSS. Siguiente curso: Python.
+
+</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
@@ -4424,7 +6288,8 @@ const COURSES = [
     intro: "Aprende a pensar como programador: representar datos, tomar decisiones, repetir procesos, organizar el código en funciones y trabajar con colecciones de datos reales. No necesitas conocimientos previos. Al final desarrollas un sistema de notas completo." },
   { k: "html", n: "Estructura de páginas web", lang: "HTML", on: true, mode: "htmlmixed", d: "Documentos, semántica, formularios, accesibilidad y SEO.",
     intro: "Aprende a construir páginas web bien estructuradas: documentos, texto, enlaces, imágenes, tablas, formularios validados, semántica y accesibilidad. Cada ejercicio se ve en vivo en la vista previa. Al final construyes tu portafolio profesional, que diseñarás en el curso de CSS." },
-  { k: "css", n: "Diseño y maquetación web", lang: "CSS", on: false, d: "Selectores, modelo de caja, Flexbox, Grid y diseño responsivo." },
+  { k: "css", n: "Diseño y maquetación web", lang: "CSS", on: true, mode: "css", d: "Selectores, modelo de caja, Flexbox, Grid y diseño responsivo.",
+    intro: "Aprende a diseñar páginas profesionales: selectores, cascada, color, tipografía, modelo de caja, posicionamiento, Flexbox, Grid, diseño responsivo, variables y estados. Cada ejercicio trae su HTML listo: tú escribes el CSS y ves el resultado en vivo. Al final diseñas el portafolio del curso de HTML." },
   { k: "py", n: "Programación con Python", lang: "Python", on: false, d: "Fundamentos aplicados a datos, archivos y automatización." },
   { k: "java", n: "Programación orientada a objetos", lang: "Java", on: false, d: "Tipos, clases, herencia, colecciones y arquitectura por capas." },
 ];
@@ -4561,6 +6426,8 @@ function hl(code) {
 const hlLines = code => code.split("\n").map(l => `<span class="l">${l ? hl(l) : " "}</span>`).join("");
 
 /* ---------- HTML en vista previa ---------- */
+const cssDoc = (html, css) => `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>:where(body){font-family:system-ui,sans-serif}</style><style>${css.replace(/<\/style/gi, "<\\/style")}</style></head><body>${html || ""}</body></html>`;
+const previewDoc = (C, E, code) => C.k === "css" ? cssDoc(E.html, code) : code;
 function frame(f, html) {
   return new Promise(r => { f.onload = () => { f.onload = null; setTimeout(() => r(f), 50); }; f.srcdoc = html; });
 }
@@ -4633,7 +6500,7 @@ const SECS = [["s-obj", "Objetivos"], ["s-exp", "Explicación"], ["s-ana", "Anat
 
 function renderTema(T) {
   cur = T; P.last = T.id; save();
-  const C = T.C, isHtml = C.k === "html";
+  const C = T.C, isHtml = C.k === "html" || C.k === "css";
   MODE = C.mode;
   const i = C.topics.indexOf(T), prev = C.topics[i - 1], next = C.topics[i + 1];
   const runnable = isHtml || /console\.log/.test(T.pas.code);
@@ -4689,7 +6556,7 @@ function renderTema(T) {
 
   $("#doc").querySelector(".toc").addEventListener("click", e => { const a = e.target.closest("[data-s]"); if (!a) return; e.preventDefault(); document.getElementById(a.dataset.s).scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("#menu").addEventListener("click", e => { e.stopPropagation(); $("#side").classList.toggle("open"); });
-  if (runnable && isHtml) $("#exrun").addEventListener("click", () => { const f = $("#exprev"); f.style.display = "block"; frame(f, T.pas.code); });
+  if (runnable && isHtml) $("#exrun").addEventListener("click", () => { const f = $("#exprev"); f.style.display = "block"; frame(f, C.k === "css" ? cssDoc(T.demo, T.pas.code) : T.pas.code); });
   else if (runnable) $("#exrun").addEventListener("click", async () => {
     const o = $("#exout"); o.style.display = "block"; o.textContent = "Ejecutando…";
     const r = await runJS(T.pas.code, []);
@@ -4732,7 +6599,7 @@ function setCode(v) { if (cm) { cm.setValue(v); cm.clearHistory(); } else $("#co
 let liveT = null;
 function onEdit() {
   clearTimeout(saveT); saveT = setTimeout(() => { if (cur) { P.code[exKey(cur, exi)] = getCode(); save(); } }, 400);
-  if (cur && cur.C.k === "html") { clearTimeout(liveT); liveT = setTimeout(() => { const f = $("#prev"); if (f) frame(f, getCode()); }, 450); }
+  if (cur && $("#prev")) { clearTimeout(liveT); liveT = setTimeout(() => { const f = $("#prev"); if (f) frame(f, previewDoc(cur.C, cur.ex[exi], getCode())); }, 450); }
 }
 const stat = t => { $("#stat").textContent = t; };
 function note(kind, html, replace) { const n = $("#notes"); const d = `<div class="note ${kind}">${html}</div>`; n.innerHTML = replace ? d : n.innerHTML + d; }
@@ -4745,7 +6612,7 @@ function openEx(k) {
   const v = P.code[exKey(cur, k)] ?? E.start ?? "";
   if (cm) { cm.setValue(v); cm.clearHistory(); setTimeout(() => cm.refresh(), 0); } else $("#code").value = v;
   if ($("#console")) $("#console").innerHTML = `<span class="m">La salida de tu programa aparecerá aquí.</span>`;
-  if ($("#prev")) frame($("#prev"), v);
+  if ($("#prev")) frame($("#prev"), previewDoc(cur.C, E, v));
   $("#tests").innerHTML = E.tests.map(t => `<li><span class="ic">·</span><span>${esc(t.m)}</span></li>`).join("");
   $("#notes").innerHTML = P.ex[exKey(cur, k)] ? `<div class="note win">Ya superaste este ejercicio.</div>` : "";
   stat("");
@@ -4761,16 +6628,16 @@ async function run(check) {
   const T = cur, k = exi, E = T.ex[k], code = getCode();
   stat(check ? "Comprobando…" : "Ejecutando…");
   let r;
-  if (T.C.k === "html") {
-    const f = await frame($("#prev"), code);
+  if ($("#prev")) {
+    const f = await frame($("#prev"), previewDoc(T.C, E, code));
     r = { res: check ? await frameTests(f, E.tests.map(t => t.e), code) : [] };
   } else {
     r = await runJS(code, check ? E.tests.map(t => t.e) : []);
   }
   busy = false;
   if (cur !== T || exi !== k) return;
-  if (T.C.k !== "html") consoleOut(r.logs, r.err);
-  if (!check) { stat(r.err ? "Terminó con error" : T.C.k === "html" ? "Vista previa actualizada" : "Listo"); return; }
+  if (!$("#prev")) consoleOut(r.logs, r.err);
+  if (!check) { stat(r.err ? "Terminó con error" : $("#prev") ? "Vista previa actualizada" : "Listo"); return; }
   const ok = r.res.filter(Boolean).length, all = E.tests.length;
   $("#tests").innerHTML = E.tests.map((t, j) => `<li class="${r.res[j] ? "ok" : "no"}"><span class="ic">${r.res[j] ? "✓" : "✕"}</span><span>${esc(t.m)}</span></li>`).join("");
   if (ok === all) {
