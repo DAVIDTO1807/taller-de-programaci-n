@@ -1,48 +1,40 @@
 # Taller de Código
 
-App web para aprender a programar haciendo: **87 lecciones prácticas** de JavaScript, Python, HTML, CSS y Java, en cinco niveles: Desde cero (para quien nunca ha programado), Principiante, Intermedio, Avanzado y Profesional.
+Programa de formación en desarrollo de software, organizado como un pénsum universitario.
 
-Cada lección trae una explicación corta, un ejemplo que se puede ejecutar y un reto que se comprueba con pruebas automáticas.
+| # | Curso | Lenguaje | Estado |
+|---|-------|----------|--------|
+| 1 | Fundamentos de Programación | JavaScript | Disponible: 9 unidades, 23 temas, 40 ejercicios, 69 preguntas |
+| 2 | Estructura de páginas web | HTML | Próximamente |
+| 3 | Diseño y maquetación web | CSS | Próximamente |
+| 4 | Programación con Python | Python | Próximamente |
+| 5 | Programación orientada a objetos | Java | Próximamente |
 
-## Cómo funciona
+Cada tema tiene ocho secciones: objetivos, explicación, anatomía del código, ejecución paso a paso, errores comunes, práctica con pruebas automáticas, evaluación y resumen. Un tema se aprueba al superar todos sus ejercicios y responder bien toda la evaluación.
 
-| Lenguaje   | Ejecución                                                        |
-|------------|------------------------------------------------------------------|
-| JavaScript | En el navegador (Web Worker con límite de tiempo)                |
-| Python     | En el navegador con [Pyodide](https://pyodide.org)               |
-| HTML / CSS | Vista previa en vivo; las pruebas revisan el DOM y los estilos   |
-| Java       | Revisión de estructura (no hay JVM en el navegador); se indica la salida esperada |
+El **Laboratorio** (`taller.html`) reúne 87 ejercicios prácticos de JavaScript, Python, HTML, CSS y Java.
 
-- Sin backend, sin cuentas y sin rastreo: el progreso se guarda en el `localStorage` de cada navegador.
-- Todo está en un solo archivo: `index.html`.
-- Atajos: `Ctrl+Enter` ejecuta y `Ctrl+Shift+Enter` comprueba.
+- Sin backend, sin cuentas y sin rastreo: el progreso se guarda en el navegador (`localStorage`).
+- El código de los estudiantes se ejecuta en el navegador (Web Worker con límite de tiempo; Python con Pyodide en el laboratorio).
+
+## Estructura del contenido
+
+Los temas del curso están en el bloque `<script type="text/plain" id="c-js">` de `index.html`:
+
+```
+@@ 2.2 | Unidad 2 · Datos y variables | Variables y constantes
+## objetivos      líneas que empiezan con "- "
+## teoria         HTML
+## anatomia       código, luego filas ">> parte ::: explicación"
+## paso           código, luego filas ">> línea ::: qué ocurre ::: resultado"
+## errores        bloques "!! título", código, ":: mensaje", "=> corrección"
+## ejercicio      "### título", enunciado y secciones --- start / solution / hint / tests
+## quiz           "? pregunta", opciones "- ", correcta "* ", explicación "= "
+## resumen        líneas que empiezan con "- "
+```
 
 ## Ejecutar en local
 
-Abre `index.html` en el navegador o sírvelo con cualquier servidor estático:
-
 ```bash
 python -m http.server 8000
-```
-
-## Agregar lecciones
-
-Las lecciones están en bloques `<script type="text/plain" id="d-LENGUAJE">` dentro de `index.html`, con este formato:
-
-```
-@@ js-13 | Avanzado | Título de la lección
-## theory
-<p>Explicación en HTML</p>
-## example
-código de ejemplo
-## task
-<p>Enunciado del reto</p>
-## start
-código inicial
-## solution
-solución
-## hint
-pista
-## tests
-expresión que debe ser verdadera ::: mensaje para el estudiante
 ```
