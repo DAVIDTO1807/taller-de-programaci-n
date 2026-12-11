@@ -211,6 +211,10 @@ td.r{white-space:nowrap}td.r code{white-space:nowrap}
 .note.tip{background:#3a3420;color:#ffe9a8}.note.win{background:#163a26;color:#c9f5dc}
 .note code{background:#00000040;padding:1px 4px;border-radius:4px}
 @media(max-width:700px){.out{grid-template-columns:1fr}.out>div+div{border-left:0;border-top:1px solid #262c31}.edwrap{height:260px}}
+.junit{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--soft)}
+.junit h3{font-size:18px;margin-bottom:4px}.junit p{margin:.3em 0 10px}
+.jbtns{display:flex;gap:8px;flex-wrap:wrap}.jcmd{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}.jcmd pre{flex:1 1 300px;margin:0}
+.jt{max-height:420px;overflow:auto}
 .q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
 .q p{margin:0 0 8px;font-weight:600}
 .q label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
@@ -8487,10 +8491,4140 @@ _lanza(lambda: Estudiante("X", [6, 3, 3]), ValueError) ::: Rechaza notas fuera d
 - Completaste el curso de Python. Siguiente curso: Java.
 
 </script>
+<script type="text/plain" id="c-java">
+@@ 1.1 | Unidad 1 · Entorno y fundamentos | Java, la JVM y tu entorno de trabajo
+## objetivos
+- Explicar qué son el JDK, el compilador, el bytecode y la JVM.
+- Compilar y ejecutar un programa desde la terminal.
+- Preparar JUnit 5 para ejecutar las pruebas de este curso en tu computador.
+## teoria
+<p><b>Java</b> es un lenguaje <b>compilado</b>, de <b>tipado estático</b> y <b>orientado a objetos</b>. Es uno de los más usados en empresas, bancos, Android y sistemas backend (Spring Boot). Su lema: <em>escribe una vez, ejecuta en cualquier parte</em>.</p>
+<ul>
+<li><b>Código fuente</b>: lo que escribes, en archivos <code>.java</code>.</li>
+<li><b>Compilador</b> (<code>javac</code>): revisa el código completo <b>antes</b> de ejecutarlo (tipos, sintaxis) y lo traduce a <b>bytecode</b> (archivos <code>.class</code>). Muchos errores se detectan aquí, sin ejecutar nada.</li>
+<li><b>JVM</b> (Java Virtual Machine, comando <code>java</code>): ejecuta el bytecode. Hay una JVM para cada sistema operativo, por eso el mismo <code>.class</code> funciona en Windows, Linux o Mac.</li>
+<li><b>JDK</b> (Java Development Kit): el paquete que trae el compilador, la JVM y la biblioteca estándar. Instala el <b>JDK 21</b> (versión LTS) desde <a href="https://adoptium.net" target="_blank" rel="noopener">adoptium.net</a>.</li>
+</ul>
+<p><b>Estructura mínima:</b> todo el código vive dentro de una <b>clase</b>. La clase pública se llama igual que el archivo (<code>Main</code> → <code>Main.java</code>). El programa empieza en el método <code>main</code>. Cada instrucción termina en <code>;</code> y los bloques van entre <code>{ }</code>.</p>
+<p><b>Compilar y ejecutar en la terminal</b> (en la carpeta del archivo):</p>
+<pre class="ex"><code>javac Main.java     # compila: genera Main.class
+java Main           # ejecuta la clase Main</code></pre>
+<p><b>Cómo se evalúa este curso:</b></p>
+<ol>
+<li><b>En el navegador</b>: ✓ Comprobar revisa la estructura de tu código al instante (no hay JVM en el navegador). La salida esperada aparece junto al editor.</li>
+<li><b>En tu computador, con JUnit 5</b> (el estándar profesional de pruebas en Java): cada ejercicio trae un archivo de pruebas. Descarga una sola vez <a href="https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.3/junit-platform-console-standalone-1.11.3.jar" target="_blank" rel="noopener">junit-platform-console-standalone-1.11.3.jar</a>, renómbralo <code>junit.jar</code> y guárdalo en tu carpeta de trabajo. Luego, en cada ejercicio, descarga tu código y el archivo de pruebas a esa carpeta y ejecuta:</li>
+</ol>
+<pre class="ex"><code>javac -cp junit.jar -d out *.java
+java -jar junit.jar execute -cp out --scan-class-path</code></pre>
+<p>JUnit muestra cada prueba con ✔ o ✘ y un resumen final. Si algo falla, el mensaje dice qué se esperaba y qué obtuvo tu código.</p>
+<p><b>Editor recomendado:</b> IntelliJ IDEA Community o VS Code con el "Extension Pack for Java". Ambos compilan, ejecutan y corren JUnit con un clic.</p>
+## anatomia
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hola, Java");
+    }
+}
+>> public class Main ::: Declara la clase pública Main. El archivo debe llamarse Main.java.
+>> { } ::: Llaves: delimitan el contenido de la clase y del método.
+>> public static void main(String[] args) ::: Punto de entrada: la JVM ejecuta este método al iniciar. Su firma es siempre así.
+>> System.out ::: La salida estándar (la consola).
+>> println("Hola, Java") ::: Imprime el texto y un salto de línea.
+>> ; ::: Fin de la instrucción. Es obligatorio.
+## paso
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Inicio");
+        System.out.print("Sin salto ");
+        System.out.println("de línea");
+        System.out.printf("Total: %d%n", 42);
+    }
+}
+>> javac ::: El compilador revisa todo el archivo y genera Main.class. ::: Main.class
+>> java Main ::: La JVM busca main y ejecuta sus instrucciones en orden. ::: —
+>> 3 ::: println imprime y salta de línea. ::: Inicio
+>> 4-5 ::: print no salta de línea; el siguiente println continúa en la misma línea. ::: Sin salto de línea
+>> 6 ::: printf con formato: %d es un entero y %n un salto de línea. ::: Total: 42
+## errores
+!! Nombre del archivo distinto al de la clase pública
+// Archivo: programa.java
+public class Main { }
+:: error: class Main is public, should be declared in a file named Main.java
+=> La clase pública y el archivo deben llamarse igual, respetando mayúsculas.
+!! Olvidar el punto y coma
+System.out.println("Hola")
+:: error: ';' expected
+=> Cada instrucción termina en `;`. El compilador indica la línea.
+!! Ejecutar con la extensión
+java Main.class
+:: Error: Could not find or load main class Main.class
+=> Se ejecuta el nombre de la clase, sin extensión: `java Main`.
+## ejercicio
+### Tu primer programa en Java
+<p>Completa <code>main</code> para que imprima exactamente <code>Hola, Java</code> en una línea y, en la siguiente, <code>Curso 5</code> usando <code>printf</code> con <code>%d</code>.</p>
+--- file
+Main.java
+--- start
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("___");
+        System.out.printf("Curso %d%n", ___);
+    }
+}
+--- solution
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hola, Java");
+        System.out.printf("Curso %d%n", 5);
+    }
+}
+--- output
+Hola, Java
+Curso 5
+--- hint
+println("Hola, Java") y en printf el número 5.
+--- tests
+/public\s+class\s+Main\s*\{/ ::: Existe la clase pública Main
+/public\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s*\w+\s*\)/ ::: El método main tiene la firma correcta
+/System\.out\.println\(\s*"Hola, Java"\s*\)\s*;/ ::: Imprime "Hola, Java"
+/System\.out\.printf\(\s*"Curso %d%n"\s*,\s*5\s*\)\s*;/ ::: Usa printf con %d y el número 5
+--- junit
+import org.junit.jupiter.api.Test;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void imprimeLasDosLineas() {
+        ByteArrayOutputStream salida = new ByteArrayOutputStream();
+        PrintStream original = System.out;
+        System.setOut(new PrintStream(salida));
+        try {
+            Main.main(new String[0]);
+        } finally {
+            System.setOut(original);
+        }
+        String[] lineas = salida.toString().trim().split("\\R");
+        assertEquals("Hola, Java", lineas[0]);
+        assertEquals("Curso 5", lineas[1]);
+    }
+}
+## quiz
+? ¿Qué genera el comando javac?
+* Bytecode en archivos .class
+- Un archivo .exe
+- Código fuente .java
+= javac compila el código fuente a bytecode, que luego ejecuta la JVM.
+? ¿Por qué un .class funciona en Windows y en Linux?
+- Porque javac genera una versión para cada sistema
+* Porque cada sistema tiene su propia JVM que interpreta el mismo bytecode
+- Porque Java no usa el sistema operativo
+= La JVM es la capa que se adapta a cada sistema.
+? ¿Qué es JUnit?
+- Un compilador de Java
+* El framework estándar de pruebas automáticas en Java
+- Un editor de código
+= Las pruebas JUnit verifican que el código hace lo que debe.
+## resumen
+- Código `.java` → `javac` → bytecode `.class` → `java` (JVM).
+- JDK = compilador + JVM + biblioteca. Usa el JDK 21.
+- La clase pública se llama igual que su archivo; el programa empieza en `main`.
+- Pruebas: `javac -cp junit.jar -d out *.java` y `java -jar junit.jar execute -cp out --scan-class-path`.
+
+@@ 1.2 | Unidad 1 · Entorno y fundamentos | Tipos primitivos, variables y conversiones
+## objetivos
+- Declarar variables con el tipo adecuado.
+- Distinguir tipos primitivos y String.
+- Convertir entre tipos con casting y métodos de conversión.
+## teoria
+<p>Java es de <b>tipado estático</b>: cada variable tiene un tipo fijo que el compilador verifica. Si intentas guardar un texto en una variable <code>int</code>, el programa no compila.</p>
+<p><b>Tipos primitivos</b> (guardan el valor directamente):</p>
+<table class="tt"><thead><tr><th>Tipo</th><th>Uso</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>int</td><td>enteros (±2.100 millones)</td><td>int edad = 20;</td></tr>
+<tr><td>long</td><td>enteros grandes (sufijo L)</td><td>long poblacion = 52000000L;</td></tr>
+<tr><td>double</td><td>decimales</td><td>double precio = 19990.5;</td></tr>
+<tr><td>boolean</td><td>true / false</td><td>boolean activo = true;</td></tr>
+<tr><td>char</td><td>un carácter, comillas simples</td><td>char grupo = 'A';</td></tr>
+</tbody></table>
+<p><b>String</b> no es primitivo: es una <b>clase</b> (con S mayúscula) para textos, entre comillas dobles.</p>
+<ul>
+<li><b>Constantes</b>: <code>final double IVA = 0.19;</code>. Nombre en MAYÚSCULAS; no se puede reasignar.</li>
+<li><b>var</b> (Java 10+): infiere el tipo en variables locales: <code>var total = 0.0;</code> (sigue siendo double).</li>
+<li><b>Conversión automática</b> (de menor a mayor): <code>double d = 5;</code>.</li>
+<li><b>Casting</b> (de mayor a menor, explícito): <code>int n = (int) 9.99;</code> → 9 (trunca).</li>
+<li><b>Texto a número</b>: <code>Integer.parseInt("25")</code>, <code>Double.parseDouble("4.5")</code>. <b>Número a texto</b>: <code>String.valueOf(25)</code>.</li>
+<li><b>División entera</b>: <code>7 / 2</code> es 3 (ambos int). Para decimales: <code>7 / 2.0</code> o <code>(double) 7 / 2</code>.</li>
+</ul>
+## anatomia
+final double IVA = 0.19;
+>> final ::: Modificador: la variable no se puede reasignar (constante).
+>> double ::: Tipo: número decimal.
+>> IVA ::: Nombre en MAYÚSCULAS por ser constante.
+>> = 0.19 ::: Valor inicial (obligatorio en una constante local).
+>> ; ::: Fin de la declaración.
+## paso
+public class Main {
+    public static void main(String[] args) {
+        int a = 7, b = 2;
+        System.out.println(a / b);
+        System.out.println((double) a / b);
+        int truncado = (int) 9.99;
+        int desdeTexto = Integer.parseInt("25") + 1;
+        System.out.println(truncado + " " + desdeTexto);
+    }
+}
+>> 3 ::: Dos enteros. ::: a = 7, b = 2
+>> 4 ::: int / int = división entera. ::: 3
+>> 5 ::: El cast convierte a en double antes de dividir. ::: 3.5
+>> 6 ::: El cast a int descarta los decimales. ::: 9
+>> 7 ::: parseInt convierte el texto "25" en el número 25. ::: 26
+>> 8 ::: Concatenación de números con texto. ::: 9 26
+## errores
+!! Asignar un tipo incompatible
+int edad = "20";
+:: error: incompatible types: String cannot be converted to int
+=> Usa el tipo correcto o convierte: `int edad = Integer.parseInt("20");`.
+!! Perder decimales sin darse cuenta
+double promedio = 7 / 2;
+:: promedio vale 3.0, no 3.5
+=> La división ocurre entre enteros antes de guardarse. Usa `7 / 2.0`.
+!! Reasignar una constante
+final int MAX = 10;
+MAX = 20;
+:: error: cannot assign a value to final variable MAX
+=> Una variable final no cambia. Quita final si necesitas reasignarla.
+## ejercicio
+### Calcular un total
+<p>Completa el método <code>calcularTotal</code> para que devuelva el precio con IVA (<code>precio * (1 + IVA)</code>) convertido a <code>int</code> con un cast. <code>IVA</code> es una constante de clase. En <code>main</code> se imprime el resultado de <code>calcularTotal(19990.5)</code>.</p>
+--- file
+Main.java
+--- start
+public class Main {
+    static final double IVA = ___;
+
+    static int calcularTotal(double precio) {
+        return ___;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(calcularTotal(19990.5));
+    }
+}
+--- solution
+public class Main {
+    static final double IVA = 0.19;
+
+    static int calcularTotal(double precio) {
+        return (int) (precio * (1 + IVA));
+    }
+
+    public static void main(String[] args) {
+        System.out.println(calcularTotal(19990.5));
+    }
+}
+--- output
+23788
+--- hint
+IVA = 0.19 y return (int) (precio * (1 + IVA)); con paréntesis alrededor de la multiplicación.
+--- tests
+/static\s+final\s+double\s+IVA\s*=\s*0\.19\s*;/ ::: Constante IVA de tipo double con valor 0.19
+/return\s+\(\s*int\s*\)\s*\(/ ::: Se devuelve con un cast a int
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void ivaEs019() {
+        assertEquals(0.19, Main.IVA, 1e-9);
+    }
+
+    @Test
+    void calculaYTrunca() {
+        assertEquals(23788, Main.calcularTotal(19990.5));
+        assertEquals(119, Main.calcularTotal(100));
+    }
+}
+## ejercicio
+### Promedio sin perder decimales
+<p>Completa <code>promedio(int suma, int cantidad)</code> para que devuelva un <code>double</code> con decimales (por ejemplo, <code>promedio(7, 2)</code> debe dar <code>3.5</code>, no <code>3.0</code>). Usa un cast.</p>
+--- file
+Main.java
+--- start
+public class Main {
+    static double promedio(int suma, int cantidad) {
+        return ___;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(promedio(7, 2));
+    }
+}
+--- solution
+public class Main {
+    static double promedio(int suma, int cantidad) {
+        return (double) suma / cantidad;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(promedio(7, 2));
+    }
+}
+--- output
+3.5
+--- hint
+(double) suma / cantidad
+--- tests
+/return\s+\(\s*double\s*\)\s*suma\s*\/\s*cantidad\s*;/ ::: Se convierte a double antes de dividir
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void conservaDecimales() {
+        assertEquals(3.5, Main.promedio(7, 2), 1e-9);
+        assertEquals(2.0, Main.promedio(6, 3), 1e-9);
+    }
+}
+## quiz
+? ¿Cuánto vale `9 / 2` en Java?
+* 4
+- 4.5
+- 5
+= Entre dos int la división es entera.
+? ¿Qué es String?
+- Un tipo primitivo
+* Una clase para textos
+= Por eso se escribe con mayúscula y tiene métodos.
+? ¿Qué devuelve `(int) 7.8`?
+- 8
+* 7
+= El cast a int trunca, no redondea.
+## resumen
+- Tipado estático: el compilador verifica cada tipo.
+- Primitivos: `int`, `long`, `double`, `boolean`, `char`. `String` es una clase.
+- `final` para constantes; `var` infiere el tipo local.
+- Casting `(int)`, `(double)`; `Integer.parseInt`, `Double.parseDouble`, `String.valueOf`.
+
+@@ 1.3 | Unidad 1 · Entorno y fundamentos | Operadores, Math y formato de salida
+## objetivos
+- Aplicar operadores aritméticos, de asignación, relacionales y lógicos.
+- Usar la clase Math.
+- Formatear números con printf y String.format.
+## teoria
+<ul>
+<li><b>Aritméticos</b>: <code>+ - * /</code> y <code>%</code> (residuo). Recuerda la división entera entre int.</li>
+<li><b>Asignación compuesta</b>: <code>+= -= *= /=</code>. <b>Incremento</b>: <code>i++</code>, <code>i--</code>.</li>
+<li><b>Relacionales</b>: <code>== != &gt; &lt; &gt;= &lt;=</code> (devuelven boolean). Para comparar <b>textos</b> se usa <code>.equals()</code>, nunca <code>==</code> (tema 3.3).</li>
+<li><b>Lógicos</b>: <code>&amp;&amp;</code> (y), <code>||</code> (o), <code>!</code> (no). Son de <b>cortocircuito</b>: si el primer operando ya decide el resultado, el segundo no se evalúa.</li>
+</ul>
+<p><b>Math</b>: <code>Math.max(a, b)</code>, <code>Math.min</code>, <code>Math.abs</code>, <code>Math.pow(base, exp)</code>, <code>Math.sqrt</code>, <code>Math.round</code> (devuelve long), <code>Math.floor</code>, <code>Math.ceil</code>, <code>Math.random()</code> (entre 0 y 1).</p>
+<p><b>Formato:</b> <code>System.out.printf(formato, valores)</code> imprime y <code>String.format(...)</code> devuelve el texto. Especificadores: <code>%d</code> entero, <code>%.2f</code> decimal con 2 cifras, <code>%s</code> texto, <code>%,d</code> separador de miles, <code>%n</code> salto de línea. El separador decimal depende de la configuración regional; <code>String.format(Locale.US, ...)</code> fuerza el punto.</p>
+## anatomia
+String linea = String.format("%-10s %,8.2f", nombre, total);
+>> String.format ::: Construye un texto con formato y lo devuelve (no lo imprime).
+>> %-10s ::: Un texto alineado a la izquierda en 10 posiciones.
+>> %,8.2f ::: Un decimal con 2 cifras, separador de miles y ancho 8.
+>> nombre, total ::: Valores que reemplazan los especificadores, en orden.
+## paso
+public class Main {
+    public static void main(String[] args) {
+        int total = 47;
+        int cajas = total / 12;
+        int sobran = total % 12;
+        double raiz = Math.sqrt(81);
+        long redondeado = Math.round(4.6);
+        System.out.printf("%d cajas, %d sueltas, %.1f, %d%n", cajas, sobran, raiz, redondeado);
+    }
+}
+>> 4 ::: 47 / 12 entre enteros. ::: 3
+>> 5 ::: Residuo de 47 entre 12. ::: 11
+>> 6 ::: Raíz cuadrada (devuelve double). ::: 9.0
+>> 7 ::: Redondeo al entero más cercano (long). ::: 5
+>> 8 ::: printf reemplaza cada especificador en orden. ::: 3 cajas, 11 sueltas, 9.0, 5
+## errores
+!! Número de valores distinto al de especificadores
+System.out.printf("%d y %d%n", 5);
+:: MissingFormatArgumentException en ejecución
+=> Cada especificador necesita su valor.
+!! %d con un double
+System.out.printf("%d%n", 4.5);
+:: IllegalFormatConversionException
+=> Para decimales usa `%f` o `%.2f`.
+## ejercicio
+### Calculadora de cuotas
+<p>Completa <code>cuota(double total, int meses)</code> para que devuelva el valor de cada cuota redondeado hacia arriba al entero (<code>Math.ceil</code>) como <code>long</code>, y <code>resumen(double total, int meses)</code> para que devuelva el texto <code>"3 cuotas de 33334"</code> usando <code>String.format</code> con <code>%d</code>.</p>
+--- file
+Main.java
+--- start
+public class Main {
+    static long cuota(double total, int meses) {
+        return ___;
+    }
+
+    static String resumen(double total, int meses) {
+        return ___;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(resumen(100000, 3));
+    }
+}
+--- solution
+public class Main {
+    static long cuota(double total, int meses) {
+        return (long) Math.ceil(total / meses);
+    }
+
+    static String resumen(double total, int meses) {
+        return String.format("%d cuotas de %d", meses, cuota(total, meses));
+    }
+
+    public static void main(String[] args) {
+        System.out.println(resumen(100000, 3));
+    }
+}
+--- output
+3 cuotas de 33334
+--- hint
+(long) Math.ceil(total / meses) y String.format("%d cuotas de %d", meses, cuota(total, meses)).
+--- tests
+/Math\.ceil\s*\(/ ::: Usa Math.ceil
+/String\.format\s*\(\s*"%d cuotas de %d"/ ::: Usa String.format con %d
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void redondeaHaciaArriba() {
+        assertEquals(33334L, Main.cuota(100000, 3));
+        assertEquals(50000L, Main.cuota(100000, 2));
+    }
+
+    @Test
+    void textoDelResumen() {
+        assertEquals("3 cuotas de 33334", Main.resumen(100000, 3));
+    }
+}
+## quiz
+? ¿Qué devuelve `17 % 5`?
+* 2
+- 3
+- 3.4
+= Es el residuo de la división.
+? ¿Qué especificador muestra un decimal con dos cifras?
+- %d
+* %.2f
+- %s
+= f es para decimales y .2 indica las cifras.
+? En `a != 0 && b / a > 2`, si a es 0, ¿se evalúa la división?
+- Sí, y produce un error
+* No, por el cortocircuito de &&
+= Si el primer operando es false, && ya sabe que el resultado es false.
+## resumen
+- Operadores aritméticos, compuestos, `++`/`--`, relacionales y lógicos con cortocircuito.
+- `Math`: `max`, `min`, `abs`, `pow`, `sqrt`, `round`, `floor`, `ceil`.
+- `printf` imprime con formato; `String.format` devuelve el texto. `%d`, `%.2f`, `%s`, `%,d`, `%n`.
+
+@@ 2.1 | Unidad 2 · Control de flujo | Condicionales: if, else y switch moderno
+## objetivos
+- Escribir decisiones con if, else if y else.
+- Usar la expresión switch con flechas.
+- Aplicar el operador ternario.
+## teoria
+<pre class="ex"><code>if (condición) {
+    // si es true
+} else if (otraCondición) {
+    // si la anterior fue false y esta es true
+} else {
+    // si ninguna se cumplió
+}</code></pre>
+<ul>
+<li>La condición va entre paréntesis y debe ser <b>boolean</b> (Java no acepta números como condición).</li>
+<li>Se ejecuta solo el bloque de la primera condición verdadera.</li>
+<li>Usa siempre llaves, aunque el bloque tenga una sola línea: evita errores al agregar instrucciones.</li>
+</ul>
+<p><b>switch como expresión</b> (Java 14+): compara un valor con casos exactos y <b>produce un valor</b>. Las flechas <code>-&gt;</code> evitan el <code>break</code> y la caída accidental entre casos. Admite <code>int</code>, <code>char</code>, <code>String</code> y enums. Varios casos se agrupan con comas.</p>
+<pre class="ex"><code>String tipo = switch (dia) {
+    case "SABADO", "DOMINGO" -&gt; "Fin de semana";
+    default -&gt; "Hábil";
+};</code></pre>
+<p>Si el switch es una expresión, debe cubrir todos los casos (por eso lleva <code>default</code>) y termina en <code>;</code>.</p>
+<p><b>Ternario</b>: <code>condición ? valorSiTrue : valorSiFalse</code>, para elegir entre dos valores.</p>
+## anatomia
+String estado = nota >= 3.0 ? "Aprobado" : "Reprobado";
+>> String estado = ::: Variable que recibirá el resultado.
+>> nota >= 3.0 ::: Condición boolean.
+>> ? "Aprobado" ::: Valor si la condición es true.
+>> : "Reprobado" ::: Valor si es false.
+## paso
+public class Main {
+    static String clasificar(double nota) {
+        if (nota < 0 || nota > 5) {
+            return "Inválida";
+        } else if (nota >= 4.5) {
+            return "Excelente";
+        } else if (nota >= 3.0) {
+            return "Aprobado";
+        }
+        return "Reprobado";
+    }
+    public static void main(String[] args) {
+        System.out.println(clasificar(4.2));
+    }
+}
+>> 13 ::: Llama a clasificar con 4.2. ::: —
+>> 3 ::: 4.2 < 0 es false; 4.2 > 5 es false: no entra. ::: —
+>> 5 ::: 4.2 >= 4.5 es false. ::: —
+>> 7-8 ::: 4.2 >= 3.0 es true: devuelve "Aprobado" y termina el método. ::: Aprobado
+## errores
+!! Usar un número como condición
+if (cantidad) { }
+:: error: incompatible types: int cannot be converted to boolean
+=> Escribe la comparación completa: `if (cantidad > 0)`.
+!! switch expresión sin default
+String t = switch (n) { case 1 -> "uno"; };
+:: error: the switch expression does not cover all possible input values
+=> Agrega `default -> ...;`.
+!! Punto y coma después del if
+if (nota >= 3.0); {
+    System.out.println("Aprobó");
+}
+:: Siempre imprime "Aprobó"
+=> El `;` cierra un if vacío. No se pone `;` después de la condición.
+## ejercicio
+### Clasificar una nota
+<p>Completa <code>clasificar(double nota)</code>: <code>"Inválida"</code> si está fuera de 0 a 5, <code>"Excelente"</code> desde 4.5, <code>"Aprobado"</code> desde 3.0 y <code>"Reprobado"</code> en otro caso. Usa if / else if.</p>
+--- file
+Main.java
+--- start
+public class Main {
+    static String clasificar(double nota) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        System.out.println(clasificar(4.8));
+    }
+}
+--- solution
+public class Main {
+    static String clasificar(double nota) {
+        if (nota < 0 || nota > 5) {
+            return "Inválida";
+        } else if (nota >= 4.5) {
+            return "Excelente";
+        } else if (nota >= 3.0) {
+            return "Aprobado";
+        }
+        return "Reprobado";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(clasificar(4.8));
+    }
+}
+--- output
+Excelente
+--- hint
+Primero el caso inválido con ||; luego de la nota más alta a la más baja.
+--- tests
+/static\s+String\s+clasificar\s*\(\s*double\s+nota\s*\)/ ::: Existe clasificar(double nota)
+/else\s+if\s*\(/ ::: Usa else if
+/"Inválida"/.test(code) && /"Excelente"/.test(code) && /"Aprobado"/.test(code) && /"Reprobado"/.test(code) ::: Contempla los cuatro resultados
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void excelente() {
+        assertEquals("Excelente", Main.clasificar(4.5));
+        assertEquals("Excelente", Main.clasificar(5.0));
+    }
+
+    @Test
+    void aprobadoYReprobado() {
+        assertEquals("Aprobado", Main.clasificar(3.0));
+        assertEquals("Reprobado", Main.clasificar(2.99));
+    }
+
+    @Test
+    void invalida() {
+        assertEquals("Inválida", Main.clasificar(-0.1));
+        assertEquals("Inválida", Main.clasificar(5.1));
+    }
+}
+## ejercicio
+### Switch con flechas
+<p>Completa <code>tarifa(String tipo)</code> con una <b>expresión switch</b>: <code>"ESTUDIANTE"</code> → 1500, <code>"ADULTO_MAYOR"</code> y <code>"NIÑO"</code> → 1000, cualquier otro → 2950.</p>
+--- file
+Main.java
+--- start
+public class Main {
+    static int tarifa(String tipo) {
+        return switch (tipo) {
+            ___
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(tarifa("ESTUDIANTE"));
+    }
+}
+--- solution
+public class Main {
+    static int tarifa(String tipo) {
+        return switch (tipo) {
+            case "ESTUDIANTE" -> 1500;
+            case "ADULTO_MAYOR", "NIÑO" -> 1000;
+            default -> 2950;
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(tarifa("ESTUDIANTE"));
+    }
+}
+--- output
+1500
+--- hint
+case "ESTUDIANTE" -> 1500; case "ADULTO_MAYOR", "NIÑO" -> 1000; default -> 2950;
+--- tests
+/return\s+switch\s*\(\s*tipo\s*\)/ ::: Usa switch como expresión
+/case\s+"ADULTO_MAYOR"\s*,\s*"NIÑO"\s*->/ ::: Agrupa dos casos con coma
+/default\s*->\s*2950\s*;/ ::: El caso por defecto es 2950
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void tarifas() {
+        assertEquals(1500, Main.tarifa("ESTUDIANTE"));
+        assertEquals(1000, Main.tarifa("ADULTO_MAYOR"));
+        assertEquals(1000, Main.tarifa("NIÑO"));
+        assertEquals(2950, Main.tarifa("ADULTO"));
+    }
+}
+## quiz
+? ¿Qué tipo debe tener la condición de un if en Java?
+* boolean
+- int
+- Cualquier tipo
+= Java no convierte números en condiciones.
+? ¿Qué ventaja tiene `case ... ->` frente a `case ...:`?
+* No necesita break y no cae al siguiente caso
+- Es más rápido
+- Permite rangos
+= La flecha ejecuta solo ese caso.
+? ¿Qué produce `5 > 3 ? "sí" : "no"`?
+* "sí"
+- "no"
+- true
+= La condición es true.
+## resumen
+- `if` / `else if` / `else` con condiciones boolean y llaves siempre.
+- `switch` expresión con `->`, casos agrupados con coma, `default` y `;` final.
+- Ternario para elegir entre dos valores.
+
+@@ 2.2 | Unidad 2 · Control de flujo | Ciclos: for, while, do-while y for-each
+## objetivos
+- Elegir el ciclo adecuado para cada problema.
+- Aplicar contadores, acumuladores y máximos.
+- Controlar ciclos con break y continue.
+## teoria
+<ul>
+<li><b>for</b>: cuando se conoce el número de repeticiones. <code>for (int i = 0; i &lt; n; i++)</code>: inicialización, condición y actualización.</li>
+<li><b>while</b>: repite mientras la condición sea true; la evalúa <b>antes</b> de cada vuelta.</li>
+<li><b>do-while</b>: ejecuta el bloque <b>al menos una vez</b> y evalúa la condición al final. Útil para menús.</li>
+<li><b>for-each</b>: <code>for (int n : numeros)</code> recorre todos los elementos de un arreglo o colección sin índices.</li>
+<li><code>break</code> sale del ciclo; <code>continue</code> salta a la siguiente iteración.</li>
+</ul>
+<p><b>Patrones:</b> contador (<code>c++</code>), acumulador (<code>suma += x</code>, empieza en 0; producto en 1), máximo (empieza con el primer elemento o <code>Integer.MIN_VALUE</code>), bandera (boolean). Se declaran <b>antes</b> del ciclo.</p>
+<p>Las variables declaradas dentro de un bloque (como <code>i</code> en el for) solo existen dentro de él.</p>
+## anatomia
+for (int i = 1; i <= 10; i += 2) { }
+>> for ::: Ciclo con contador.
+>> int i = 1 ::: Inicialización: se ejecuta una sola vez.
+>> i <= 10 ::: Condición: se evalúa antes de cada iteración.
+>> i += 2 ::: Actualización al final de cada iteración: 1, 3, 5, 7, 9.
+## paso
+public class Main {
+    public static void main(String[] args) {
+        int suma = 0;
+        for (int i = 1; i <= 5; i++) {
+            if (i == 3) continue;
+            suma += i;
+        }
+        int n = 0;
+        do {
+            n++;
+        } while (n < 0);
+        System.out.println(suma + " " + n);
+    }
+}
+>> 3-7 ::: Suma 1, 2, 4 y 5; con i = 3 continue salta la suma. ::: suma = 12
+>> 8-11 ::: do-while ejecuta una vez aunque n < 0 sea false desde el inicio. ::: n = 1
+>> 12 ::: Imprime ambos. ::: 12 1
+## errores
+!! Condición equivocada en el for
+for (int i = 0; i <= arreglo.length; i++)
+:: ArrayIndexOutOfBoundsException
+=> Los índices van de 0 a length - 1: usa `i < arreglo.length`.
+!! Ciclo infinito
+int i = 0;
+while (i < 10) { System.out.println(i); }
+:: El programa nunca termina
+=> Actualiza la variable de control dentro del ciclo: `i++`.
+## ejercicio
+### Suma de múltiplos y factorial
+<p>Completa <code>sumaMultiplos(int limite, int de)</code> que devuelva la suma de los múltiplos de <code>de</code> entre 1 y <code>limite</code> (incluido) usando <code>for</code>, y <code>factorial(int n)</code> que devuelva n! como <code>long</code> usando <code>while</code>.</p>
+--- file
+Main.java
+--- start
+public class Main {
+    static int sumaMultiplos(int limite, int de) {
+        ___
+    }
+
+    static long factorial(int n) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumaMultiplos(30, 3) + " " + factorial(10));
+    }
+}
+--- solution
+public class Main {
+    static int sumaMultiplos(int limite, int de) {
+        int suma = 0;
+        for (int i = 1; i <= limite; i++) {
+            if (i % de == 0) {
+                suma += i;
+            }
+        }
+        return suma;
+    }
+
+    static long factorial(int n) {
+        long resultado = 1;
+        int i = 2;
+        while (i <= n) {
+            resultado *= i;
+            i++;
+        }
+        return resultado;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sumaMultiplos(30, 3) + " " + factorial(10));
+    }
+}
+--- output
+165 3628800
+--- hint
+Acumulador que empieza en 0 con if (i % de == 0); factorial con un acumulador long que empieza en 1.
+--- tests
+/for\s*\(\s*int\s+\w+\s*=/ ::: Usa un for
+/while\s*\(/ ::: Usa un while
+/long\s+\w+\s*=\s*1\s*;/ ::: El factorial acumula en un long que empieza en 1
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void multiplos() {
+        assertEquals(165, Main.sumaMultiplos(30, 3));
+        assertEquals(15, Main.sumaMultiplos(10, 5));
+        assertEquals(0, Main.sumaMultiplos(2, 3));
+    }
+
+    @Test
+    void factorial() {
+        assertEquals(1L, Main.factorial(0));
+        assertEquals(120L, Main.factorial(5));
+        assertEquals(2432902008176640000L, Main.factorial(20));
+    }
+}
+## quiz
+? ¿Qué ciclo ejecuta su bloque al menos una vez?
+* do-while
+- while
+- for
+= do-while evalúa la condición al final.
+? ¿Qué recorre `for (String s : nombres)`?
+* Cada elemento de nombres
+- Los índices de nombres
+= El for-each da los valores, sin índices.
+? ¿Por qué usar long en un factorial?
+* Porque los factoriales superan rápido el límite de int
+- Porque int no admite multiplicación
+= 13! ya no cabe en un int.
+## resumen
+- `for` (repeticiones conocidas), `while` (condición previa), `do-while` (al menos una vez), for-each (recorrer).
+- `break` y `continue`.
+- Contador, acumulador, máximo y bandera, declarados antes del ciclo.
+
+@@ 3.1 | Unidad 3 · Métodos, arreglos y cadenas | Métodos estáticos: parámetros, retorno y sobrecarga
+## objetivos
+- Declarar métodos con su firma completa.
+- Diferenciar void de métodos con retorno.
+- Sobrecargar métodos y entender el paso por valor.
+## teoria
+<p>Un <b>método</b> es un bloque de código con nombre que realiza una tarea. Su <b>firma</b> indica todo lo que necesita y entrega:</p>
+<pre class="ex"><code>static double calcularPromedio(double[] notas) { ... }
+//  │      │           │              └ parámetros (tipo y nombre)
+//  │      │           └ nombre en camelCase (verbo)
+//  │      └ tipo de retorno (void si no devuelve nada)
+//  └ static: pertenece a la clase, se llama sin crear objetos</code></pre>
+<ul>
+<li><code>return</code> devuelve un valor del tipo declarado y termina el método. Un método <code>void</code> no devuelve nada.</li>
+<li><b>Sobrecarga</b>: varios métodos con el mismo nombre y <b>distintos parámetros</b> (en tipo o en cantidad). El compilador elige según los argumentos.</li>
+<li><b>Paso por valor</b>: Java copia el valor de cada argumento. Modificar un parámetro primitivo dentro del método no cambia la variable original.</li>
+<li>Un buen método hace <b>una sola cosa</b>, tiene un nombre que lo explica y no depende de variables externas.</li>
+</ul>
+## anatomia
+static int sumar(int a, int b) { return a + b; }
+>> static ::: El método pertenece a la clase: se llama Main.sumar(...) o sumar(...) desde la misma clase.
+>> int ::: Tipo de retorno: devuelve un entero.
+>> sumar ::: Nombre del método.
+>> (int a, int b) ::: Parámetros con su tipo.
+>> return a + b; ::: Devuelve la suma y termina.
+## paso
+public class Main {
+    static int area(int lado) { return lado * lado; }
+    static int area(int base, int altura) { return base * altura; }
+    static void duplicar(int x) { x = x * 2; }
+
+    public static void main(String[] args) {
+        int n = 5;
+        duplicar(n);
+        System.out.println(area(4) + " " + area(3, 5) + " " + n);
+    }
+}
+>> 9 ::: area(4) usa la versión de un parámetro. ::: 16
+>> 9 ::: area(3, 5) usa la de dos parámetros (sobrecarga). ::: 15
+>> 8 ::: duplicar recibe una COPIA de n; cambiar x no afecta a n. ::: n sigue en 5
+>> 9 ::: Resultado impreso. ::: 16 15 5
+## errores
+!! Falta un return
+static int doble(int n) { int r = n * 2; }
+:: error: missing return statement
+=> Todo camino de un método con tipo de retorno debe terminar en `return`.
+!! Usar el resultado de un método void
+int x = imprimir();
+:: error: incompatible types: void cannot be converted to int
+=> Los métodos void no devuelven valor. Cambia el tipo de retorno.
+!! Sobrecarga solo por tipo de retorno
+static int f(int a) {} static double f(int a) {}
+:: error: method f(int) is already defined
+=> La sobrecarga exige parámetros distintos.
+## ejercicio
+### Sobrecarga de precio
+<p>Escribe dos métodos sobrecargados <code>precioFinal</code>: <code>precioFinal(double precio)</code> que aplique 19 % de IVA, y <code>precioFinal(double precio, double descuento)</code> que primero reste el porcentaje de descuento (por ejemplo, 10 = 10 %) y luego aplique el IVA reutilizando el primero. Ambos devuelven <code>double</code>.</p>
+--- file
+Main.java
+--- start
+public class Main {
+    ___
+
+    public static void main(String[] args) {
+        System.out.printf("%.0f %.0f%n", precioFinal(100000), precioFinal(100000, 10));
+    }
+}
+--- solution
+public class Main {
+    static double precioFinal(double precio) {
+        return precio * 1.19;
+    }
+
+    static double precioFinal(double precio, double descuento) {
+        return precioFinal(precio * (1 - descuento / 100));
+    }
+
+    public static void main(String[] args) {
+        System.out.printf("%.0f %.0f%n", precioFinal(100000), precioFinal(100000, 10));
+    }
+}
+--- output
+119000 107100
+--- hint
+El segundo método calcula el precio con descuento y llama a precioFinal(precioConDescuento).
+--- tests
+(code.match(/static\s+double\s+precioFinal\s*\(/g) || []).length === 2 ::: Hay dos métodos precioFinal
+/precioFinal\s*\(\s*double\s+\w+\s*,\s*double\s+\w+\s*\)/ ::: La versión con descuento recibe dos double
+/return\s+precioFinal\s*\(/ ::: La versión con descuento reutiliza la otra
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void conIva() {
+        assertEquals(119000.0, Main.precioFinal(100000), 1e-6);
+    }
+
+    @Test
+    void conDescuentoEIva() {
+        assertEquals(107100.0, Main.precioFinal(100000, 10), 1e-6);
+        assertEquals(119000.0, Main.precioFinal(100000, 0), 1e-6);
+    }
+}
+## quiz
+? ¿Qué indica void en la firma de un método?
+* Que no devuelve ningún valor
+- Que no recibe parámetros
+- Que es privado
+= void = sin valor de retorno.
+? ¿Qué distingue dos métodos sobrecargados?
+* Sus parámetros
+- Solo su tipo de retorno
+- Su nombre
+= Mismo nombre, parámetros distintos.
+? Si un método cambia un parámetro int, ¿cambia la variable original?
+- Sí
+* No, Java pasa una copia del valor
+= Paso por valor.
+## resumen
+- Firma: modificadores, tipo de retorno, nombre y parámetros.
+- `return` obligatorio en métodos con tipo; `void` no devuelve.
+- Sobrecarga: mismo nombre, parámetros distintos.
+- Paso por valor: los primitivos se copian.
+
+@@ 3.2 | Unidad 3 · Métodos, arreglos y cadenas | Arreglos y la clase Arrays
+## objetivos
+- Crear y recorrer arreglos de una y dos dimensiones.
+- Escribir métodos que reciben y devuelven arreglos.
+- Usar Arrays.sort, Arrays.toString y Arrays.copyOf.
+## teoria
+<p>Un <b>arreglo</b> almacena una cantidad <b>fija</b> de elementos del <b>mismo tipo</b>.</p>
+<ul>
+<li>Con valores: <code>int[] notas = {4, 3, 5};</code>. Con tamaño: <code>double[] precios = new double[10];</code> (se llena con 0).</li>
+<li><code>notas[0]</code> primer elemento; <code>notas.length</code> tamaño (propiedad, sin paréntesis); último: <code>notas[notas.length - 1]</code>.</li>
+<li>Un índice inválido lanza <code>ArrayIndexOutOfBoundsException</code>.</li>
+<li><b>Matrices</b>: <code>int[][] m = new int[3][4];</code> (3 filas, 4 columnas); <code>m[fila][columna]</code>.</li>
+</ul>
+<p><b>Clase java.util.Arrays:</b> <code>Arrays.toString(a)</code> para imprimir, <code>Arrays.sort(a)</code> ordena (modifica el arreglo), <code>Arrays.copyOf(a, n)</code> copia, <code>Arrays.fill(a, valor)</code>, <code>Arrays.equals(a, b)</code>.</p>
+<p><b>Referencias</b>: los arreglos son objetos. Pasarlos a un método pasa una copia de la <b>referencia</b>: si el método modifica los elementos, el cambio se ve afuera. Para no afectar el original, copia primero.</p>
+<p>Si necesitas que el tamaño cambie, usa <code>ArrayList</code> (unidad 6).</p>
+## anatomia
+int[] copia = Arrays.copyOf(original, original.length);
+>> int[] ::: Tipo: arreglo de enteros.
+>> copia ::: Nombre de la nueva variable.
+>> Arrays.copyOf ::: Método de utilidad que crea un arreglo nuevo con los mismos valores.
+>> original.length ::: Tamaño de la copia: igual al original.
+## paso
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] ventas = {300, 120, 450, 80};
+        int[] ordenadas = Arrays.copyOf(ventas, ventas.length);
+        Arrays.sort(ordenadas);
+        int max = ordenadas[ordenadas.length - 1];
+        System.out.println(Arrays.toString(ventas) + " " + Arrays.toString(ordenadas) + " " + max);
+    }
+}
+>> 5 ::: Arreglo de 4 enteros. ::: [300, 120, 450, 80]
+>> 6 ::: Copia independiente. ::: —
+>> 7 ::: Ordena la copia (el original no cambia). ::: [80, 120, 300, 450]
+>> 8 ::: El último de la copia ordenada es el máximo. ::: 450
+## errores
+!! Imprimir el arreglo directamente
+System.out.println(notas);
+:: Muestra algo como [I@1b6d3586
+=> Usa `Arrays.toString(notas)`.
+!! length con paréntesis
+for (int i = 0; i < notas.length(); i++)
+:: error: cannot find symbol
+=> En arreglos `length` es una propiedad: `notas.length`. En String sí es método: `texto.length()`.
+!! Comparar arreglos con ==
+if (a == b)
+:: Compara referencias, no contenidos
+=> Usa `Arrays.equals(a, b)`.
+## ejercicio
+### Estadísticas de un arreglo
+<p>Completa <code>promedio(int[] datos)</code> (con for-each) y <code>mayores(int[] datos, int limite)</code>, que devuelve un <b>nuevo</b> arreglo con los valores mayores que <code>limite</code>, en el mismo orden. Pista: cuenta primero cuántos hay para crear el arreglo del tamaño exacto.</p>
+--- file
+Main.java
+--- start
+import java.util.Arrays;
+
+public class Main {
+    static double promedio(int[] datos) {
+        ___
+    }
+
+    static int[] mayores(int[] datos, int limite) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        int[] ventas = {300, 120, 450, 80, 210};
+        System.out.println(promedio(ventas) + " " + Arrays.toString(mayores(ventas, 200)));
+    }
+}
+--- solution
+import java.util.Arrays;
+
+public class Main {
+    static double promedio(int[] datos) {
+        int suma = 0;
+        for (int d : datos) {
+            suma += d;
+        }
+        return (double) suma / datos.length;
+    }
+
+    static int[] mayores(int[] datos, int limite) {
+        int cantidad = 0;
+        for (int d : datos) {
+            if (d > limite) cantidad++;
+        }
+        int[] resultado = new int[cantidad];
+        int j = 0;
+        for (int d : datos) {
+            if (d > limite) resultado[j++] = d;
+        }
+        return resultado;
+    }
+
+    public static void main(String[] args) {
+        int[] ventas = {300, 120, 450, 80, 210};
+        System.out.println(promedio(ventas) + " " + Arrays.toString(mayores(ventas, 200)));
+    }
+}
+--- output
+232.0 [300, 450, 210]
+--- hint
+Para mayores: un primer recorrido cuenta, new int[cantidad] y un segundo recorrido llena el arreglo con un índice j.
+--- tests
+/for\s*\(\s*int\s+\w+\s*:\s*\w+\s*\)/ ::: Usa for-each
+/new\s+int\s*\[/ ::: Crea un arreglo nuevo con new int[...]
+/static\s+int\s*\[\s*\]\s+mayores\s*\(\s*int\s*\[\s*\]\s*\w+\s*,\s*int\s+\w+\s*\)/ ::: La firma de mayores es correcta
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void promedioConDecimales() {
+        assertEquals(232.0, Main.promedio(new int[]{300, 120, 450, 80, 210}), 1e-9);
+        assertEquals(2.5, Main.promedio(new int[]{2, 3}), 1e-9);
+    }
+
+    @Test
+    void filtraEnOrden() {
+        assertArrayEquals(new int[]{300, 450, 210}, Main.mayores(new int[]{300, 120, 450, 80, 210}, 200));
+        assertArrayEquals(new int[]{}, Main.mayores(new int[]{1, 2}, 5));
+    }
+
+    @Test
+    void noModificaElOriginal() {
+        int[] datos = {5, 1, 9};
+        Main.mayores(datos, 2);
+        assertArrayEquals(new int[]{5, 1, 9}, datos);
+    }
+}
+## quiz
+? ¿Cuál es el índice del último elemento de un arreglo a?
+- a.length
+* a.length - 1
+- a.length()
+= Los índices van de 0 a length - 1.
+? ¿Qué hace Arrays.sort(a)?
+* Ordena el mismo arreglo a
+- Devuelve una copia ordenada
+= Modifica el arreglo; copia antes si necesitas conservarlo.
+? ¿Se puede cambiar el tamaño de un arreglo ya creado?
+- Sí, con length
+* No, es fijo; para tamaños variables se usa ArrayList
+= Arrays.copyOf crea otro arreglo de distinto tamaño.
+## resumen
+- `tipo[] a = {...}` o `new tipo[n]`; índices de 0 a `length - 1`.
+- Matrices `tipo[][]`.
+- `Arrays.toString`, `sort`, `copyOf`, `fill`, `equals`.
+- Los arreglos se pasan por referencia: los cambios en los elementos se ven afuera.
+
+@@ 3.3 | Unidad 3 · Métodos, arreglos y cadenas | Strings en profundidad y StringBuilder
+## objetivos
+- Comparar textos correctamente con equals.
+- Usar los métodos principales de String.
+- Construir textos eficientemente con StringBuilder.
+## teoria
+<p><b>String es inmutable</b>: ningún método cambia el texto original; todos devuelven uno nuevo.</p>
+<p><b>Comparar:</b> <code>==</code> compara si dos variables apuntan al <b>mismo objeto</b>, no si el texto es igual. Para comparar contenido usa <code>a.equals(b)</code> o <code>a.equalsIgnoreCase(b)</code>. Para orden alfabético, <code>a.compareTo(b)</code> (negativo, cero o positivo).</p>
+<p><b>Métodos frecuentes:</b> <code>length()</code>, <code>charAt(i)</code>, <code>substring(inicio, fin)</code>, <code>indexOf("x")</code>, <code>contains</code>, <code>startsWith</code>, <code>endsWith</code>, <code>toUpperCase</code>, <code>toLowerCase</code>, <code>trim</code> / <code>strip</code>, <code>replace</code>, <code>split(",")</code>, <code>isBlank()</code>, <code>String.join(", ", lista)</code>, <code>repeat(n)</code>.</p>
+<p><b>StringBuilder</b>: un texto <b>modificable</b>. Si construyes un texto dentro de un ciclo, <code>texto += ...</code> crea un objeto nuevo en cada vuelta; <code>StringBuilder</code> reutiliza el mismo y es mucho más eficiente: <code>sb.append(x)</code>, <code>sb.insert(0, x)</code>, <code>sb.reverse()</code>, <code>sb.toString()</code>.</p>
+## anatomia
+if (usuario.trim().equalsIgnoreCase("admin")) { }
+>> usuario ::: Texto escrito por la persona.
+>> .trim() ::: Devuelve una copia sin espacios en los extremos.
+>> .equalsIgnoreCase("admin") ::: Compara el contenido sin importar mayúsculas: true para "Admin" o " ADMIN ".
+## paso
+public class Main {
+    public static void main(String[] args) {
+        String a = "hola";
+        String b = new String("hola");
+        System.out.println((a == b) + " " + a.equals(b));
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i <= 3; i++) {
+            sb.append(i).append("-");
+        }
+        sb.setLength(sb.length() - 1);
+        System.out.println(sb.reverse());
+    }
+}
+>> 5 ::: == compara objetos distintos (false); equals compara contenido (true). ::: false true
+>> 6-9 ::: append agrega al final sin crear objetos nuevos. ::: "1-2-3-"
+>> 10 ::: Quita el último guion. ::: "1-2-3"
+>> 11 ::: reverse invierte el contenido. ::: 3-2-1
+## errores
+!! Comparar con ==
+if (rol == "admin")
+:: Puede dar false aunque el texto sea igual
+=> Usa `"admin".equals(rol)` (escribirlo así también evita errores si rol es null).
+!! Creer que el método cambia el String
+nombre.toUpperCase();
+System.out.println(nombre);
+:: Sigue en minúsculas
+=> Guarda el resultado: `nombre = nombre.toUpperCase();`.
+!! substring fuera de rango
+"Java".substring(2, 10)
+:: StringIndexOutOfBoundsException
+=> El fin no puede superar `length()`.
+## ejercicio
+### Utilidades de texto
+<p>Completa: <code>esPalindromo(String t)</code> (ignora espacios y mayúsculas; usa <code>StringBuilder.reverse</code> y <code>equals</code>), <code>iniciales(String nombreCompleto)</code> (las iniciales en mayúscula: <code>"ana maría pérez"</code> → <code>"AMP"</code>, usando <code>split</code> y <code>StringBuilder</code>).</p>
+--- file
+Main.java
+--- start
+public class Main {
+    static boolean esPalindromo(String t) {
+        ___
+    }
+
+    static String iniciales(String nombreCompleto) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        System.out.println(esPalindromo("Anita lava la tina") + " " + iniciales("ana maría pérez"));
+    }
+}
+--- solution
+public class Main {
+    static boolean esPalindromo(String t) {
+        String limpio = t.replace(" ", "").toLowerCase();
+        String invertido = new StringBuilder(limpio).reverse().toString();
+        return limpio.equals(invertido);
+    }
+
+    static String iniciales(String nombreCompleto) {
+        StringBuilder sb = new StringBuilder();
+        for (String parte : nombreCompleto.trim().split("\\s+")) {
+            sb.append(Character.toUpperCase(parte.charAt(0)));
+        }
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(esPalindromo("Anita lava la tina") + " " + iniciales("ana maría pérez"));
+    }
+}
+--- output
+true AMP
+--- hint
+Palíndromo: limpia, invierte con new StringBuilder(limpio).reverse().toString() y compara con equals. Iniciales: split("\\s+") y append del primer carácter en mayúscula.
+--- tests
+/StringBuilder/ ::: Usa StringBuilder
+/\.reverse\s*\(\s*\)/ ::: Usa reverse()
+/\.equals\s*\(/ ::: Compara con equals
+/\.split\s*\(/ ::: Usa split
+!/==\s*"|"\s*==/ ::: No compara textos con ==
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void palindromos() {
+        assertTrue(Main.esPalindromo("Anita lava la tina"));
+        assertTrue(Main.esPalindromo("oso"));
+        assertFalse(Main.esPalindromo("Java"));
+    }
+
+    @Test
+    void iniciales() {
+        assertEquals("AMP", Main.iniciales("ana maría pérez"));
+        assertEquals("LG", Main.iniciales("  luis   gómez "));
+    }
+}
+## quiz
+? ¿Cómo se compara el contenido de dos String?
+* a.equals(b)
+- a == b
+- a.compareTo(b) == true
+= == compara referencias.
+? ¿Qué devuelve `"Programar".substring(0, 3)`?
+* "Pro"
+- "Prog"
+- "rog"
+= Desde 0 hasta antes de 3.
+? ¿Cuándo conviene StringBuilder?
+* Al construir un texto con muchas concatenaciones, por ejemplo en un ciclo
+- Siempre que haya un texto
+- Para comparar textos
+= Evita crear un objeto nuevo en cada concatenación.
+## resumen
+- String es inmutable: los métodos devuelven un texto nuevo.
+- Compara con `equals` / `equalsIgnoreCase`, nunca con `==`.
+- Métodos: `length`, `charAt`, `substring`, `indexOf`, `contains`, `split`, `trim`, `replace`, `isBlank`, `join`.
+- `StringBuilder` para construir textos de forma eficiente.
+
+@@ 4.1 | Unidad 4 · Clases y objetos | Clases, objetos y constructores
+## objetivos
+- Explicar la relación entre clase, objeto y referencia.
+- Definir atributos, constructores y métodos de instancia.
+- Usar this y sobrecargar constructores.
+## teoria
+<p>Una <b>clase</b> es un molde que define qué datos (<b>atributos</b>) y qué comportamiento (<b>métodos</b>) tendrán sus objetos. Un <b>objeto</b> (o instancia) es un ejemplar concreto creado con <code>new</code>.</p>
+<pre class="ex"><code>class Producto {
+    String nombre;        // atributos
+    double precio;
+
+    Producto(String nombre, double precio) {   // constructor
+        this.nombre = nombre;
+        this.precio = precio;
+    }
+
+    double conIva() {     // método de instancia
+        return precio * 1.19;
+    }
+}
+
+Producto p = new Producto("Teclado", 120000);</code></pre>
+<ul>
+<li><b>Constructor</b>: método especial con el nombre de la clase y <b>sin tipo de retorno</b>; inicializa el objeto. Si no escribes ninguno, Java crea uno vacío.</li>
+<li><code>this</code>: referencia al objeto actual. <code>this.nombre = nombre</code> distingue el atributo del parámetro.</li>
+<li><b>Sobrecarga de constructores</b>: varios constructores con distintos parámetros; uno puede llamar a otro con <code>this(...)</code>.</li>
+<li><b>Referencia</b>: la variable <code>p</code> no contiene el objeto, sino una referencia a él. <code>Producto q = p;</code> hace que ambas apunten al mismo objeto.</li>
+<li>Una variable de objeto sin asignar vale <code>null</code>; llamar un método sobre null lanza <code>NullPointerException</code>.</li>
+</ul>
+<p>Los métodos sin <code>static</code> son <b>de instancia</b>: se llaman sobre un objeto (<code>p.conIva()</code>) y trabajan con sus atributos.</p>
+## anatomia
+Producto p = new Producto("Teclado", 120000);
+>> Producto ::: Tipo de la variable: la clase.
+>> p ::: Variable que guarda la referencia al objeto.
+>> new ::: Reserva memoria y crea un objeto nuevo.
+>> Producto("Teclado", 120000) ::: Llama al constructor con los argumentos.
+## paso
+class Contador {
+    int valor;
+    Contador() { this(0); }
+    Contador(int inicial) { this.valor = inicial; }
+    void incrementar() { valor++; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Contador a = new Contador();
+        Contador b = new Contador(10);
+        Contador c = a;
+        a.incrementar();
+        c.incrementar();
+        System.out.println(a.valor + " " + b.valor);
+    }
+}
+>> 9 ::: El constructor vacío llama a this(0). ::: a.valor = 0
+>> 10 ::: Otro objeto, independiente. ::: b.valor = 10
+>> 11 ::: c apunta al MISMO objeto que a. ::: —
+>> 12-13 ::: Ambos incrementos afectan al mismo objeto. ::: a.valor = 2
+>> 14 ::: Imprime. ::: 2 10
+## errores
+!! Poner tipo de retorno al constructor
+void Producto(String nombre) { }
+:: Se vuelve un método normal y el objeto no se inicializa
+=> El constructor no lleva tipo de retorno, ni siquiera void.
+!! Olvidar this con nombres iguales
+Producto(String nombre) { nombre = nombre; }
+:: El atributo queda en null
+=> Escribe `this.nombre = nombre;`.
+!! Usar un objeto sin crearlo
+Producto p;
+p.conIva();
+:: error: variable p might not have been initialized (o NullPointerException si vale null)
+=> Crea el objeto con `new` antes de usarlo.
+## ejercicio
+### Clase Rectangulo
+<p>En el mismo archivo, crea la clase <code>Rectangulo</code> con atributos <code>double ancho</code> y <code>double alto</code>; un constructor con ambos y otro con un solo lado (cuadrado) que llame al primero con <code>this(...)</code>; y los métodos <code>area()</code> y <code>perimetro()</code>.</p>
+--- file
+Main.java
+--- start
+class Rectangulo {
+    ___
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Rectangulo r = new Rectangulo(3, 4);
+        Rectangulo c = new Rectangulo(5);
+        System.out.println(r.area() + " " + r.perimetro() + " " + c.area());
+    }
+}
+--- solution
+class Rectangulo {
+    double ancho;
+    double alto;
+
+    Rectangulo(double ancho, double alto) {
+        this.ancho = ancho;
+        this.alto = alto;
+    }
+
+    Rectangulo(double lado) {
+        this(lado, lado);
+    }
+
+    double area() {
+        return ancho * alto;
+    }
+
+    double perimetro() {
+        return 2 * (ancho + alto);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Rectangulo r = new Rectangulo(3, 4);
+        Rectangulo c = new Rectangulo(5);
+        System.out.println(r.area() + " " + r.perimetro() + " " + c.area());
+    }
+}
+--- output
+12.0 14.0 25.0
+--- hint
+Dos constructores: Rectangulo(double ancho, double alto) con this.ancho = ancho...; Rectangulo(double lado) { this(lado, lado); }
+--- tests
+/class\s+Rectangulo\s*\{/ ::: Existe la clase Rectangulo
+/Rectangulo\s*\(\s*double\s+\w+\s*,\s*double\s+\w+\s*\)\s*\{/ ::: Constructor con ancho y alto
+/this\s*\(\s*\w+\s*,\s*\w+\s*\)\s*;/ ::: El constructor de un lado llama a this(...)
+/this\.ancho\s*=/ ::: Usa this para asignar atributos
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void rectangulo() {
+        Rectangulo r = new Rectangulo(3, 4);
+        assertEquals(12.0, r.area(), 1e-9);
+        assertEquals(14.0, r.perimetro(), 1e-9);
+    }
+
+    @Test
+    void cuadrado() {
+        Rectangulo c = new Rectangulo(5);
+        assertEquals(5.0, c.ancho, 1e-9);
+        assertEquals(5.0, c.alto, 1e-9);
+        assertEquals(25.0, c.area(), 1e-9);
+    }
+}
+## quiz
+? ¿Qué es un objeto?
+* Una instancia concreta creada a partir de una clase
+- Un archivo .java
+- Un método
+= La clase es el molde; el objeto, el ejemplar.
+? ¿Qué hace `this(lado, lado)` dentro de un constructor?
+* Llama a otro constructor de la misma clase
+- Crea dos objetos
+- Devuelve el objeto
+= Evita repetir la lógica de inicialización.
+? Tras `Producto q = p;`, ¿cuántos objetos hay?
+* Uno, con dos referencias
+- Dos objetos iguales
+= Asignar copia la referencia, no el objeto.
+## resumen
+- Clase = atributos + constructores + métodos. Objeto = `new Clase(...)`.
+- Constructor sin tipo de retorno; `this` para el objeto actual; `this(...)` para encadenar constructores.
+- Las variables de objeto guardan referencias; `null` si no apuntan a nada.
+
+@@ 4.2 | Unidad 4 · Clases y objetos | Encapsulamiento, validación, toString y equals
+## objetivos
+- Proteger el estado de un objeto con private.
+- Exponer solo las operaciones necesarias con getters y métodos de negocio.
+- Sobrescribir toString y equals.
+## teoria
+<p><b>Encapsulamiento</b>: ocultar los datos internos y permitir modificarlos solo a través de métodos que validan las reglas. Así un objeto <b>nunca</b> queda en un estado inválido (por ejemplo, saldo negativo).</p>
+<ul>
+<li><b>Modificadores de acceso</b>: <code>private</code> (solo dentro de la clase), sin modificador (mismo paquete), <code>protected</code> (paquete y subclases), <code>public</code> (todos). Regla: <b>atributos private</b>.</li>
+<li><b>Getters</b> (<code>getSaldo()</code>) para leer. No generes setters automáticamente: expón operaciones con significado (<code>depositar</code>, <code>retirar</code>) que validen.</li>
+<li><b>Validación</b>: lanza <code>IllegalArgumentException</code> ante datos inválidos y <code>IllegalStateException</code> cuando la operación no es posible en el estado actual.</li>
+<li><code>final</code> en un atributo: se asigna una vez (en el constructor) y no cambia.</li>
+<li><code>@Override public String toString()</code>: cómo se muestra el objeto en print.</li>
+<li><code>equals(Object o)</code> y <code>hashCode()</code>: cuándo dos objetos se consideran iguales (por ejemplo, misma cédula). Se sobrescriben juntos; <code>Objects.equals</code> y <code>Objects.hash</code> ayudan.</li>
+</ul>
+## anatomia
+private double saldo;
+>> private ::: Solo el código de esta clase puede leer o modificar el atributo.
+>> double ::: Tipo del atributo.
+>> saldo ::: Nombre. Desde afuera se lee con getSaldo() y se modifica con depositar/retirar, que validan.
+## paso
+class Cuenta {
+    private final String titular;
+    private double saldo;
+    Cuenta(String titular) { this.titular = titular; }
+    void depositar(double monto) {
+        if (monto <= 0) throw new IllegalArgumentException("Monto inválido");
+        saldo += monto;
+    }
+    double getSaldo() { return saldo; }
+    @Override public String toString() { return titular + ": $" + saldo; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Cuenta c = new Cuenta("Ana");
+        c.depositar(50000);
+        System.out.println(c);
+    }
+}
+>> 14 ::: Crea la cuenta; saldo inicia en 0.0 por defecto. ::: —
+>> 15 ::: depositar valida y suma. ::: saldo = 50000.0
+>> 16 ::: println llama automáticamente a toString(). ::: Ana: $50000.0
+>> — ::: Desde Main no se puede escribir c.saldo = -1: el compilador lo impide. ::: —
+## errores
+!! Acceder a un atributo private desde otra clase
+c.saldo = 1000;
+:: error: saldo has private access in Cuenta
+=> Usa los métodos públicos de la clase.
+!! Setter sin validación
+void setSaldo(double s) { saldo = s; }
+:: Permite saldos negativos o arbitrarios
+=> Expón operaciones de negocio que validen (`depositar`, `retirar`).
+!! toString sin @Override y con firma equivocada
+String tostring() { }
+:: No se usa al imprimir
+=> La firma exacta es `public String toString()`; `@Override` hace que el compilador lo verifique.
+## ejercicio
+### Cuenta bancaria encapsulada
+<p>Crea la clase <code>Cuenta</code> con atributos <code>private final String titular</code> y <code>private double saldo</code>. Métodos: <code>depositar(double)</code> y <code>retirar(double)</code>, que lanzan <code>IllegalArgumentException</code> si el monto es ≤ 0; <code>retirar</code> lanza <code>IllegalStateException</code> si no hay saldo suficiente. Agrega <code>getSaldo()</code>, <code>getTitular()</code> y <code>toString()</code> que devuelva <code>"Ana: $50000.0"</code>.</p>
+--- file
+Main.java
+--- start
+class Cuenta {
+    ___
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Cuenta c = new Cuenta("Ana");
+        c.depositar(80000);
+        c.retirar(30000);
+        System.out.println(c);
+    }
+}
+--- solution
+class Cuenta {
+    private final String titular;
+    private double saldo;
+
+    Cuenta(String titular) {
+        this.titular = titular;
+    }
+
+    void depositar(double monto) {
+        validar(monto);
+        saldo += monto;
+    }
+
+    void retirar(double monto) {
+        validar(monto);
+        if (monto > saldo) {
+            throw new IllegalStateException("Saldo insuficiente");
+        }
+        saldo -= monto;
+    }
+
+    private void validar(double monto) {
+        if (monto <= 0) {
+            throw new IllegalArgumentException("El monto debe ser positivo");
+        }
+    }
+
+    double getSaldo() {
+        return saldo;
+    }
+
+    String getTitular() {
+        return titular;
+    }
+
+    @Override
+    public String toString() {
+        return titular + ": $" + saldo;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Cuenta c = new Cuenta("Ana");
+        c.depositar(80000);
+        c.retirar(30000);
+        System.out.println(c);
+    }
+}
+--- output
+Ana: $50000.0
+--- hint
+Atributos private; un método private validar(monto) evita repetir la validación; @Override public String toString().
+--- tests
+/private\s+final\s+String\s+titular\s*;/ ::: titular es private final
+/private\s+double\s+saldo\s*;/ ::: saldo es private
+/throw\s+new\s+IllegalArgumentException/ ::: Valida montos con IllegalArgumentException
+/throw\s+new\s+IllegalStateException/ ::: Valida el saldo con IllegalStateException
+/@Override\s*public\s+String\s+toString\s*\(\s*\)/ ::: Sobrescribe toString
+!/void\s+setSaldo/ ::: No expone un setter de saldo
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void depositarYRetirar() {
+        Cuenta c = new Cuenta("Ana");
+        c.depositar(80000);
+        c.retirar(30000);
+        assertEquals(50000.0, c.getSaldo(), 1e-9);
+        assertEquals("Ana", c.getTitular());
+        assertEquals("Ana: $50000.0", c.toString());
+    }
+
+    @Test
+    void rechazaMontosNoPositivos() {
+        Cuenta c = new Cuenta("Luis");
+        assertThrows(IllegalArgumentException.class, () -> c.depositar(0));
+        assertThrows(IllegalArgumentException.class, () -> c.retirar(-5));
+    }
+
+    @Test
+    void noPermiteSaldoNegativo() {
+        Cuenta c = new Cuenta("Sara");
+        c.depositar(100);
+        assertThrows(IllegalStateException.class, () -> c.retirar(500));
+        assertEquals(100.0, c.getSaldo(), 1e-9);
+    }
+}
+## quiz
+? ¿Qué visibilidad deben tener normalmente los atributos?
+* private
+- public
+- protected
+= Se exponen operaciones, no datos.
+? ¿Qué excepción indica un argumento inválido?
+* IllegalArgumentException
+- NullPointerException
+- ArithmeticException
+= IllegalStateException indica que la operación no es posible en el estado actual.
+? ¿Qué método se llama al imprimir un objeto?
+* toString()
+- print()
+- getClass()
+= println usa toString() del objeto.
+## resumen
+- Atributos `private` (y `final` si no cambian); operaciones públicas que validan.
+- `IllegalArgumentException` (dato inválido), `IllegalStateException` (estado inválido).
+- `@Override toString()` para mostrar; `equals` + `hashCode` para igualdad.
+
+@@ 4.3 | Unidad 4 · Clases y objetos | Miembros static, constantes y clases de utilidad
+## objetivos
+- Diferenciar miembros de instancia y de clase.
+- Usar atributos static para datos compartidos.
+- Crear constantes y clases de utilidad.
+## teoria
+<p>Un miembro <b>static</b> pertenece a la <b>clase</b>, no a cada objeto: existe una sola copia compartida por todas las instancias.</p>
+<ul>
+<li><b>Atributo static</b>: un contador de objetos creados, una configuración global. Se usa como <code>Clase.atributo</code>.</li>
+<li><b>Método static</b>: no necesita un objeto (<code>Math.max</code>, <code>Integer.parseInt</code>). No puede usar <code>this</code> ni atributos de instancia.</li>
+<li><b>Constante</b>: <code>public static final double IVA = 0.19;</code> (MAYÚSCULAS_CON_GUION_BAJO).</li>
+<li><b>Clase de utilidad</b>: solo métodos static y un constructor <code>private</code> para que no se pueda instanciar (como <code>Math</code>).</li>
+</ul>
+<p>Regla: si un método no usa el estado de un objeto, puede ser static. Si usa atributos de instancia, no.</p>
+## anatomia
+private static int creados = 0;
+>> private ::: Solo accesible dentro de la clase.
+>> static ::: Una sola variable para toda la clase, compartida por todos los objetos.
+>> int creados ::: Contador de instancias creadas.
+>> = 0 ::: Se inicializa una sola vez, al cargar la clase.
+## paso
+class Ticket {
+    private static int siguiente = 1;
+    private final int numero;
+    Ticket() { numero = siguiente++; }
+    int getNumero() { return numero; }
+    static int emitidos() { return siguiente - 1; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Ticket a = new Ticket();
+        Ticket b = new Ticket();
+        System.out.println(a.getNumero() + " " + b.getNumero() + " " + Ticket.emitidos());
+    }
+}
+>> 10 ::: a recibe el número 1; siguiente pasa a 2. ::: a = 1
+>> 11 ::: b recibe 2; siguiente pasa a 3 (la variable es compartida). ::: b = 2
+>> 12 ::: emitidos() es static: se llama sobre la clase. ::: 1 2 2
+## errores
+!! Usar un atributo de instancia en un método static
+static void mostrar() { System.out.println(numero); }
+:: error: non-static variable numero cannot be referenced from a static context
+=> Un método static no tiene objeto: recibe el dato como parámetro o quita static.
+!! Contador de instancias sin static
+private int creados;
+:: Cada objeto tiene su propio contador y siempre vale 1
+=> El dato compartido debe ser `static`.
+## ejercicio
+### Generador de códigos
+<p>Crea la clase <code>Pedido</code> con un contador <code>private static int consecutivo</code> que empieza en 0, y un atributo <code>private final String codigo</code> que el constructor asigna como <code>"PED-001"</code>, <code>"PED-002"</code>… (usa <code>String.format("PED-%03d", ...)</code>). Agrega <code>getCodigo()</code> y el método static <code>totalCreados()</code>. Crea también la clase de utilidad <code>Precios</code> con constructor private, la constante <code>IVA = 0.19</code> y el método static <code>conIva(double)</code>.</p>
+--- file
+Main.java
+--- start
+class Pedido {
+    ___
+}
+
+class Precios {
+    ___
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Pedido a = new Pedido();
+        Pedido b = new Pedido();
+        System.out.println(a.getCodigo() + " " + b.getCodigo() + " " + Pedido.totalCreados() + " " + Precios.conIva(1000));
+    }
+}
+--- solution
+class Pedido {
+    private static int consecutivo = 0;
+    private final String codigo;
+
+    Pedido() {
+        consecutivo++;
+        codigo = String.format("PED-%03d", consecutivo);
+    }
+
+    String getCodigo() {
+        return codigo;
+    }
+
+    static int totalCreados() {
+        return consecutivo;
+    }
+}
+
+class Precios {
+    static final double IVA = 0.19;
+
+    private Precios() {
+    }
+
+    static double conIva(double precio) {
+        return precio * (1 + IVA);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Pedido a = new Pedido();
+        Pedido b = new Pedido();
+        System.out.println(a.getCodigo() + " " + b.getCodigo() + " " + Pedido.totalCreados() + " " + Precios.conIva(1000));
+    }
+}
+--- output
+PED-001 PED-002 2 1190.0
+--- hint
+consecutivo++ en el constructor y String.format("PED-%03d", consecutivo). En Precios: private Precios() {} y static final double IVA = 0.19.
+--- tests
+/private\s+static\s+int\s+consecutivo/ ::: El contador es private static
+/private\s+final\s+String\s+codigo\s*;/ ::: codigo es private final
+/String\.format\s*\(\s*"PED-%03d"/ ::: Usa el formato PED-%03d
+/static\s+int\s+totalCreados\s*\(\s*\)/ ::: totalCreados es static
+/private\s+Precios\s*\(\s*\)/ ::: Precios tiene constructor private
+/static\s+final\s+double\s+IVA\s*=\s*0\.19/ ::: Constante IVA static final
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void codigosConsecutivos() {
+        int antes = Pedido.totalCreados();
+        Pedido a = new Pedido();
+        Pedido b = new Pedido();
+        assertEquals(String.format("PED-%03d", antes + 1), a.getCodigo());
+        assertEquals(String.format("PED-%03d", antes + 2), b.getCodigo());
+        assertEquals(antes + 2, Pedido.totalCreados());
+    }
+
+    @Test
+    void utilidadDePrecios() {
+        assertEquals(0.19, Precios.IVA, 1e-9);
+        assertEquals(1190.0, Precios.conIva(1000), 1e-9);
+    }
+}
+## quiz
+? ¿Cuántas copias existen de un atributo static?
+* Una, compartida por todos los objetos
+- Una por objeto
+= Pertenece a la clase.
+? ¿Puede un método static usar this?
+- Sí
+* No, porque no se ejecuta sobre un objeto
+= No hay instancia en un contexto static.
+? ¿Para qué sirve un constructor private en una clase de utilidad?
+* Para impedir que se creen objetos de ella
+- Para hacerla más rápida
+= Solo se usan sus métodos static.
+## resumen
+- `static`: pertenece a la clase; una copia compartida.
+- Métodos static sin `this` ni atributos de instancia.
+- Constantes: `static final` en MAYÚSCULAS.
+- Clases de utilidad: métodos static + constructor `private`.
+
+@@ 5.1 | Unidad 5 · Herencia y polimorfismo | Herencia: extends, super y sobrescritura
+## objetivos
+- Reutilizar código con herencia.
+- Llamar al constructor y a los métodos del padre con super.
+- Sobrescribir métodos con @Override y usar protected.
+## teoria
+<p>La <b>herencia</b> permite crear una clase (hija o subclase) a partir de otra (padre o superclase): la hija <b>hereda</b> atributos y métodos y puede agregar o modificar comportamiento. Expresa una relación <b>"es un"</b>: un Estudiante <em>es una</em> Persona.</p>
+<pre class="ex"><code>class Persona { ... }
+class Estudiante extends Persona { ... }</code></pre>
+<ul>
+<li><code>extends</code>: indica la clase padre. Java permite heredar de <b>una sola</b> clase.</li>
+<li><code>super(...)</code>: llama al constructor del padre; debe ser la <b>primera</b> instrucción del constructor hijo.</li>
+<li><b>Sobrescribir</b> (override): redefinir en la hija un método del padre con la misma firma. <code>@Override</code> pide al compilador que verifique que realmente sobrescribe.</li>
+<li><code>super.metodo()</code>: llama a la versión del padre desde la hija.</li>
+<li><code>protected</code>: visible para las subclases (y el paquete).</li>
+<li>Todas las clases heredan de <code>Object</code> (de ahí vienen <code>toString</code> y <code>equals</code>).</li>
+<li><code>final class</code> no se puede heredar; <code>final</code> en un método impide sobrescribirlo.</li>
+</ul>
+<p><b>Usa herencia solo si existe una relación "es un" real.</b> Si solo quieres reutilizar código, suele ser mejor la composición (un objeto que contiene otro).</p>
+## anatomia
+class Estudiante extends Persona {
+    Estudiante(String nombre, String carrera) {
+        super(nombre);
+        this.carrera = carrera;
+    }
+}
+>> extends Persona ::: Estudiante hereda los miembros de Persona.
+>> Estudiante(String nombre, String carrera) ::: Constructor de la clase hija.
+>> super(nombre); ::: Primera instrucción: inicializa la parte de Persona.
+>> this.carrera = carrera; ::: Luego inicializa lo propio de Estudiante.
+## paso
+class Empleado {
+    protected String nombre;
+    protected double salario;
+    Empleado(String nombre, double salario) { this.nombre = nombre; this.salario = salario; }
+    double pago() { return salario; }
+}
+class Gerente extends Empleado {
+    private double bono;
+    Gerente(String nombre, double salario, double bono) { super(nombre, salario); this.bono = bono; }
+    @Override double pago() { return super.pago() + bono; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Empleado e = new Empleado("Luis", 3000000);
+        Gerente g = new Gerente("Ana", 5000000, 1500000);
+        System.out.println(e.pago() + " " + g.pago());
+    }
+}
+>> 14 ::: Empleado normal. ::: pago = 3000000.0
+>> 15 ::: super(nombre, salario) inicializa la parte heredada; luego el bono. ::: —
+>> 16 ::: Gerente.pago() reutiliza super.pago() y suma el bono. ::: 3000000.0 6500000.0
+## errores
+!! super no es la primera instrucción
+Gerente(...) { this.bono = bono; super(nombre, salario); }
+:: error: call to super must be first statement in constructor
+=> Llama a `super(...)` al inicio.
+!! Firma distinta al sobrescribir
+@Override double pago(int extra) { }
+:: error: method does not override or implement a method from a supertype
+=> @Override detectó que no es la misma firma. Corrige los parámetros.
+!! Acceder a un atributo private del padre
+salario * 2  // en la clase hija, si salario es private
+:: error: salario has private access in Empleado
+=> Usa `protected` o un getter del padre.
+## ejercicio
+### Jerarquía de empleados
+<p>Crea <code>Empleado</code> (atributos <code>protected String nombre</code> y <code>protected double salarioBase</code>, método <code>double salario()</code> que devuelve el salario base, y <code>toString()</code> que devuelve <code>"Luis: 3000000.0"</code> usando <code>salario()</code>) y <code>Vendedor extends Empleado</code> con <code>private double ventas</code>; su <code>salario()</code> sobrescrito suma el 5 % de las ventas a <code>super.salario()</code>.</p>
+--- file
+Main.java
+--- start
+class Empleado {
+    ___
+}
+
+class Vendedor extends Empleado {
+    ___
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Empleado("Luis", 3000000));
+        System.out.println(new Vendedor("Sara", 2000000, 10000000));
+    }
+}
+--- solution
+class Empleado {
+    protected String nombre;
+    protected double salarioBase;
+
+    Empleado(String nombre, double salarioBase) {
+        this.nombre = nombre;
+        this.salarioBase = salarioBase;
+    }
+
+    double salario() {
+        return salarioBase;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + ": " + salario();
+    }
+}
+
+class Vendedor extends Empleado {
+    private double ventas;
+
+    Vendedor(String nombre, double salarioBase, double ventas) {
+        super(nombre, salarioBase);
+        this.ventas = ventas;
+    }
+
+    @Override
+    double salario() {
+        return super.salario() + ventas * 0.05;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Empleado("Luis", 3000000));
+        System.out.println(new Vendedor("Sara", 2000000, 10000000));
+    }
+}
+--- output
+Luis: 3000000.0
+Sara: 2500000.0
+--- hint
+Vendedor llama super(nombre, salarioBase) y en salario() devuelve super.salario() + ventas * 0.05. Como toString usa salario(), el Vendedor se muestra con su salario sobrescrito.
+--- tests
+/class\s+Vendedor\s+extends\s+Empleado/ ::: Vendedor hereda de Empleado
+/protected\s+double\s+salarioBase/ ::: salarioBase es protected
+/super\s*\(\s*\w+\s*,\s*\w+\s*\)\s*;/ ::: El constructor de Vendedor llama a super(...)
+/@Override\s*double\s+salario\s*\(\s*\)/ ::: Vendedor sobrescribe salario() con @Override
+/super\.salario\s*\(\s*\)/ ::: Reutiliza super.salario()
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void empleado() {
+        Empleado e = new Empleado("Luis", 3000000);
+        assertEquals(3000000.0, e.salario(), 1e-6);
+        assertEquals("Luis: 3000000.0", e.toString());
+    }
+
+    @Test
+    void vendedorConComision() {
+        Vendedor v = new Vendedor("Sara", 2000000, 10000000);
+        assertEquals(2500000.0, v.salario(), 1e-6);
+        assertEquals("Sara: 2500000.0", v.toString());
+    }
+
+    @Test
+    void esUnEmpleado() {
+        Empleado e = new Vendedor("X", 1000, 0);
+        assertTrue(e instanceof Vendedor);
+    }
+}
+## quiz
+? ¿De cuántas clases puede heredar una clase en Java?
+* De una sola
+- De varias
+- De ninguna
+= Para combinar comportamientos se usan interfaces.
+? ¿Qué hace @Override?
+* Pide al compilador verificar que el método sobrescribe uno del padre
+- Hace el método más rápido
+- Lo vuelve static
+= Si la firma no coincide, no compila.
+? ¿Dónde debe ir super(...) en un constructor?
+* En la primera línea
+- En la última línea
+- En cualquier lugar
+= La parte del padre se inicializa primero.
+## resumen
+- `extends` hereda de una clase; relación "es un".
+- `super(...)` primero en el constructor; `super.metodo()` reutiliza al padre.
+- `@Override` al sobrescribir; `protected` para las subclases.
+- Todas las clases heredan de `Object`.
+
+@@ 5.2 | Unidad 5 · Herencia y polimorfismo | Clases abstractas y polimorfismo
+## objetivos
+- Definir clases y métodos abstractos.
+- Aplicar polimorfismo con referencias del tipo padre.
+- Usar instanceof con pattern matching.
+## teoria
+<p>Una <b>clase abstracta</b> (<code>abstract class</code>) representa un concepto general que <b>no se instancia directamente</b> (no existe una "Figura" genérica; existen círculos y rectángulos). Puede tener atributos, constructores y métodos normales, y además <b>métodos abstractos</b>: declarados sin cuerpo, que cada subclase concreta <b>debe</b> implementar.</p>
+<pre class="ex"><code>abstract class Figura {
+    abstract double area();          // sin cuerpo
+    String describir() { return "Área: " + area(); }
+}</code></pre>
+<p><b>Polimorfismo</b> ("muchas formas"): una variable del tipo padre puede referirse a cualquier objeto de sus subclases, y al llamar un método se ejecuta la versión del <b>objeto real</b>. Permite escribir código general:</p>
+<pre class="ex"><code>Figura[] figuras = { new Circulo(1), new Cuadrado(2) };
+for (Figura f : figuras) total += f.area();   // cada una calcula a su manera</code></pre>
+<p>Agregar una figura nueva no obliga a cambiar este ciclo: es el principio <b>abierto/cerrado</b> (SOLID).</p>
+<p><b>instanceof</b> con pattern matching (Java 16+): <code>if (f instanceof Circulo c) { c.getRadio(); }</code> comprueba el tipo y crea la variable ya convertida. Úsalo poco: si necesitas muchos instanceof, el comportamiento probablemente debería estar en un método sobrescrito.</p>
+## anatomia
+abstract double area();
+>> abstract ::: El método no tiene implementación aquí.
+>> double ::: Tipo de retorno que deberán respetar las subclases.
+>> area() ::: Firma que cada subclase concreta debe implementar.
+>> ; ::: Termina sin cuerpo (no hay llaves).
+## paso
+abstract class Figura {
+    abstract double area();
+}
+class Circulo extends Figura {
+    private final double r;
+    Circulo(double r) { this.r = r; }
+    @Override double area() { return Math.PI * r * r; }
+}
+class Cuadrado extends Figura {
+    private final double lado;
+    Cuadrado(double lado) { this.lado = lado; }
+    @Override double area() { return lado * lado; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Figura[] figuras = { new Circulo(1), new Cuadrado(2) };
+        double total = 0;
+        for (Figura f : figuras) total += f.area();
+        System.out.printf("%.2f%n", total);
+    }
+}
+>> 17 ::: Un arreglo de Figura contiene un Circulo y un Cuadrado. ::: —
+>> 19 ::: En cada vuelta f es de tipo Figura, pero se ejecuta el area() del objeto real. ::: π + 4
+>> 20 ::: Imprime con 2 decimales. ::: 7.14
+## errores
+!! Instanciar una clase abstracta
+Figura f = new Figura();
+:: error: Figura is abstract; cannot be instantiated
+=> Crea objetos de las subclases concretas.
+!! No implementar un método abstracto
+class Triangulo extends Figura { }
+:: error: Triangulo is not abstract and does not override abstract method area()
+=> Implementa todos los métodos abstractos (o declara la subclase abstract).
+## ejercicio
+### Nómina polimórfica
+<p>Crea <code>abstract class Empleado</code> con <code>protected String nombre</code>, el método abstracto <code>double pago()</code> y el método concreto <code>String recibo()</code> que devuelve <code>"Ana: 4000000"</code> (pago sin decimales con <code>String.format("%s: %.0f", ...)</code>). Subclases: <code>Planta</code> (salario mensual fijo) y <code>PorHoras</code> (horas × valorHora). Completa en <code>Main</code> el método static <code>totalNomina(Empleado[] empleados)</code> que sume los pagos de forma polimórfica.</p>
+--- file
+Main.java
+--- start
+abstract class Empleado {
+    ___
+}
+
+class Planta extends Empleado {
+    ___
+}
+
+class PorHoras extends Empleado {
+    ___
+}
+
+public class Main {
+    static double totalNomina(Empleado[] empleados) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        Empleado[] e = { new Planta("Ana", 4000000), new PorHoras("Luis", 80, 25000) };
+        for (Empleado x : e) System.out.println(x.recibo());
+        System.out.printf("Total: %.0f%n", totalNomina(e));
+    }
+}
+--- solution
+abstract class Empleado {
+    protected String nombre;
+
+    Empleado(String nombre) {
+        this.nombre = nombre;
+    }
+
+    abstract double pago();
+
+    String recibo() {
+        return String.format("%s: %.0f", nombre, pago());
+    }
+}
+
+class Planta extends Empleado {
+    private final double salario;
+
+    Planta(String nombre, double salario) {
+        super(nombre);
+        this.salario = salario;
+    }
+
+    @Override
+    double pago() {
+        return salario;
+    }
+}
+
+class PorHoras extends Empleado {
+    private final int horas;
+    private final double valorHora;
+
+    PorHoras(String nombre, int horas, double valorHora) {
+        super(nombre);
+        this.horas = horas;
+        this.valorHora = valorHora;
+    }
+
+    @Override
+    double pago() {
+        return horas * valorHora;
+    }
+}
+
+public class Main {
+    static double totalNomina(Empleado[] empleados) {
+        double total = 0;
+        for (Empleado e : empleados) {
+            total += e.pago();
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        Empleado[] e = { new Planta("Ana", 4000000), new PorHoras("Luis", 80, 25000) };
+        for (Empleado x : e) System.out.println(x.recibo());
+        System.out.printf("Total: %.0f%n", totalNomina(e));
+    }
+}
+--- output
+Ana: 4000000
+Luis: 2000000
+Total: 6000000
+--- hint
+abstract double pago(); en la clase abstracta; cada subclase implementa pago() con @Override; totalNomina recorre con for-each y suma e.pago().
+--- tests
+/abstract\s+class\s+Empleado/ ::: Empleado es abstracta
+/abstract\s+double\s+pago\s*\(\s*\)\s*;/ ::: pago() es abstracto
+/class\s+Planta\s+extends\s+Empleado/.test(code) && /class\s+PorHoras\s+extends\s+Empleado/.test(code) ::: Planta y PorHoras heredan de Empleado
+(code.match(/@Override\s*double\s+pago\s*\(\s*\)/g) || []).length >= 2 ::: Ambas implementan pago() con @Override
+!/instanceof/ ::: totalNomina no usa instanceof (polimorfismo)
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void pagos() {
+        assertEquals(4000000.0, new Planta("Ana", 4000000).pago(), 1e-6);
+        assertEquals(2000000.0, new PorHoras("Luis", 80, 25000).pago(), 1e-6);
+    }
+
+    @Test
+    void reciboUsaElPagoReal() {
+        Empleado e = new PorHoras("Luis", 80, 25000);
+        assertEquals("Luis: 2000000", e.recibo());
+    }
+
+    @Test
+    void totalPolimorfico() {
+        Empleado[] e = { new Planta("Ana", 4000000), new PorHoras("Luis", 80, 25000), new Planta("Sara", 1000000) };
+        assertEquals(7000000.0, Main.totalNomina(e), 1e-6);
+    }
+}
+## quiz
+? ¿Se puede crear un objeto de una clase abstracta?
+- Sí
+* No, solo de sus subclases concretas
+= Una clase abstracta es un concepto general.
+? En `Figura f = new Circulo(1); f.area();`, ¿qué area() se ejecuta?
+* La de Circulo
+- La de Figura
+- Ninguna
+= Polimorfismo: se ejecuta la versión del objeto real.
+? ¿Qué obliga a una subclase concreta a implementar un método?
+* Que el padre lo declare abstract
+- Que el padre lo declare static
+- Que tenga @Override
+= Si no lo implementa, no compila.
+## resumen
+- `abstract class`: no se instancia; puede tener métodos abstractos (sin cuerpo) y concretos.
+- Las subclases concretas implementan todos los métodos abstractos.
+- Polimorfismo: referencia del tipo padre, comportamiento del objeto real.
+- `instanceof` con pattern matching, con moderación.
+
+@@ 5.3 | Unidad 5 · Herencia y polimorfismo | Interfaces y Comparable
+## objetivos
+- Definir contratos con interfaces.
+- Implementar varias interfaces en una clase.
+- Ordenar objetos implementando Comparable.
+## teoria
+<p>Una <b>interfaz</b> define un <b>contrato</b>: qué métodos debe tener una clase, sin decir cómo. Una clase la <b>implementa</b> con <code>implements</code> y debe dar cuerpo a todos sus métodos.</p>
+<pre class="ex"><code>interface Pagable {
+    double totalAPagar();
+}
+class Factura implements Pagable { ... }</code></pre>
+<ul>
+<li>Una clase puede implementar <b>varias</b> interfaces (aunque solo herede de una clase).</li>
+<li>Los métodos de una interfaz son públicos y abstractos por defecto. Pueden tener métodos <code>default</code> (con cuerpo) y <code>static</code>.</li>
+<li>Las interfaces se usan como <b>tipo</b>: <code>List&lt;Pagable&gt; pendientes</code> acepta facturas, matrículas o cualquier cosa pagable.</li>
+<li><b>Abstracta o interfaz</b>: clase abstracta cuando las subclases comparten estado y código ("es un"); interfaz para una capacidad ("puede hacer") que tienen clases no relacionadas.</li>
+</ul>
+<p><b>Comparable&lt;T&gt;</b>: interfaz de la biblioteca estándar que define el <b>orden natural</b> de los objetos con <code>int compareTo(T otro)</code>: negativo si este va antes, 0 si son equivalentes y positivo si va después. Con ella, <code>Collections.sort</code> y <code>Arrays.sort</code> saben ordenar tus objetos. Para comparar números usa <code>Double.compare(a, b)</code> o <code>Integer.compare(a, b)</code>.</p>
+## anatomia
+class Producto implements Comparable<Producto> {
+    public int compareTo(Producto otro) { return Double.compare(precio, otro.precio); }
+}
+>> implements Comparable<Producto> ::: Producto se compromete a definir su orden natural frente a otros Producto.
+>> public int compareTo(Producto otro) ::: Método obligatorio del contrato; debe ser public.
+>> Double.compare(precio, otro.precio) ::: Negativo, 0 o positivo según el precio: orden de menor a mayor.
+## paso
+interface Descontable {
+    double aplicarDescuento(double porcentaje);
+    default boolean esCaro() { return aplicarDescuento(0) > 100000; }
+}
+class Curso implements Descontable {
+    private final double precio;
+    Curso(double precio) { this.precio = precio; }
+    public double aplicarDescuento(double p) { return precio * (1 - p / 100); }
+}
+public class Main {
+    public static void main(String[] args) {
+        Descontable d = new Curso(200000);
+        System.out.println(d.aplicarDescuento(25) + " " + d.esCaro());
+    }
+}
+>> 12 ::: La variable es del tipo de la interfaz. ::: —
+>> 13 ::: aplicarDescuento(25) usa la implementación de Curso. ::: 150000.0
+>> 13 ::: esCaro() es un método default de la interfaz. ::: true
+## errores
+!! No implementar todos los métodos
+class Factura implements Pagable { }
+:: error: Factura is not abstract and does not override abstract method totalAPagar()
+=> Implementa cada método del contrato.
+!! Implementar sin public
+double totalAPagar() { ... }
+:: error: attempting to assign weaker access privileges; was public
+=> Los métodos de una interfaz son públicos: la implementación también.
+!! compareTo con resta de doubles
+return (int) (precio - otro.precio);
+:: Diferencias menores a 1 dan 0 y el orden es incorrecto
+=> Usa `Double.compare(precio, otro.precio)`.
+## ejercicio
+### Productos ordenables
+<p>Define la interfaz <code>Gravable</code> con <code>double impuesto()</code>. Crea <code>Producto</code> que implemente <code>Gravable</code> (impuesto = 19 % del precio) y <code>Comparable&lt;Producto&gt;</code> (orden natural por precio ascendente). Atributos privados <code>nombre</code> y <code>precio</code>, getters y <code>toString()</code> que devuelve el nombre. En <code>Main</code>, completa <code>ordenar(List&lt;Producto&gt;)</code> que devuelva una <b>copia</b> ordenada con <code>Collections.sort</code>.</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+
+interface Gravable {
+    ___
+}
+
+class Producto implements ___ {
+    ___
+}
+
+public class Main {
+    static List<Producto> ordenar(List<Producto> productos) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        List<Producto> lista = List.of(new Producto("Monitor", 800000), new Producto("Mouse", 45000), new Producto("Teclado", 120000));
+        System.out.println(ordenar(lista) + " " + lista.get(1).impuesto());
+    }
+}
+--- solution
+import java.util.*;
+
+interface Gravable {
+    double impuesto();
+}
+
+class Producto implements Gravable, Comparable<Producto> {
+    private final String nombre;
+    private final double precio;
+
+    Producto(String nombre, double precio) {
+        this.nombre = nombre;
+        this.precio = precio;
+    }
+
+    String getNombre() {
+        return nombre;
+    }
+
+    double getPrecio() {
+        return precio;
+    }
+
+    @Override
+    public double impuesto() {
+        return precio * 0.19;
+    }
+
+    @Override
+    public int compareTo(Producto otro) {
+        return Double.compare(precio, otro.precio);
+    }
+
+    @Override
+    public String toString() {
+        return nombre;
+    }
+}
+
+public class Main {
+    static List<Producto> ordenar(List<Producto> productos) {
+        List<Producto> copia = new ArrayList<>(productos);
+        Collections.sort(copia);
+        return copia;
+    }
+
+    public static void main(String[] args) {
+        List<Producto> lista = List.of(new Producto("Monitor", 800000), new Producto("Mouse", 45000), new Producto("Teclado", 120000));
+        System.out.println(ordenar(lista) + " " + lista.get(1).impuesto());
+    }
+}
+--- output
+[Mouse, Teclado, Monitor] 8550.0
+--- hint
+class Producto implements Gravable, Comparable<Producto>; compareTo con Double.compare; en ordenar: new ArrayList<>(productos), Collections.sort(copia) y return copia.
+--- tests
+/interface\s+Gravable\s*\{[\s\S]*double\s+impuesto\s*\(\s*\)\s*;/ ::: La interfaz Gravable declara impuesto()
+/implements\s+Gravable\s*,\s*Comparable\s*<\s*Producto\s*>|implements\s+Comparable\s*<\s*Producto\s*>\s*,\s*Gravable/ ::: Producto implementa las dos interfaces
+/public\s+int\s+compareTo\s*\(\s*Producto\s+\w+\s*\)/ ::: Implementa compareTo(Producto)
+/Double\.compare\s*\(/ ::: Compara con Double.compare
+/Collections\.sort\s*\(/ ::: Ordena con Collections.sort
+--- junit
+import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void impuesto() {
+        Gravable g = new Producto("Mouse", 45000);
+        assertEquals(8550.0, g.impuesto(), 1e-6);
+    }
+
+    @Test
+    void ordenNatural() {
+        assertTrue(new Producto("A", 10).compareTo(new Producto("B", 20)) < 0);
+        assertTrue(new Producto("A", 20).compareTo(new Producto("B", 10)) > 0);
+        assertEquals(0, new Producto("A", 10).compareTo(new Producto("B", 10)));
+    }
+
+    @Test
+    void ordenarDevuelveCopia() {
+        List<Producto> lista = List.of(new Producto("Monitor", 800000), new Producto("Mouse", 45000), new Producto("Teclado", 120000));
+        assertEquals("[Mouse, Teclado, Monitor]", Main.ordenar(lista).toString());
+        assertEquals("Monitor", lista.get(0).getNombre());
+    }
+}
+## quiz
+? ¿Cuántas interfaces puede implementar una clase?
+* Varias
+- Solo una
+- Ninguna si ya hereda de otra clase
+= Herencia simple de clases, implementación múltiple de interfaces.
+? ¿Qué debe devolver compareTo si este objeto va antes que el otro?
+* Un número negativo
+- 0
+- Un número positivo
+= Negativo, cero o positivo según el orden.
+? ¿Cuándo preferir una interfaz sobre una clase abstracta?
+* Para una capacidad compartida por clases no relacionadas
+- Siempre que haya atributos compartidos
+= Las clases abstractas comparten estado; las interfaces definen capacidades.
+## resumen
+- `interface`: contrato de métodos públicos; `implements` en la clase; varias interfaces por clase.
+- Métodos `default` y `static` en interfaces.
+- `Comparable<T>` y `compareTo` definen el orden natural; usa `Double.compare` / `Integer.compare`.
+- Usa interfaces como tipos para escribir código general.
+
+@@ 6.1 | Unidad 6 · Colecciones y genéricos | List y ArrayList
+## objetivos
+- Usar listas de tamaño variable con ArrayList.
+- Entender los genéricos y los tipos envoltorio.
+- Recorrer, buscar, eliminar y ordenar elementos de una lista.
+## teoria
+<p>El <b>Java Collections Framework</b> ofrece estructuras de datos listas para usar en <code>java.util</code>. La más usada es <b>List</b>: una colección ordenada, con índices y de <b>tamaño variable</b>.</p>
+<pre class="ex"><code>List&lt;String&gt; nombres = new ArrayList&lt;&gt;();</code></pre>
+<ul>
+<li><b>Genéricos</b> <code>&lt;String&gt;</code>: indican el tipo de los elementos. El compilador impide agregar otro tipo y no hace falta convertir al leer.</li>
+<li>Declara con la <b>interfaz</b> (<code>List</code>) y crea con la <b>implementación</b> (<code>ArrayList</code>): puedes cambiar de implementación sin tocar el resto del código.</li>
+<li>Las colecciones guardan objetos: para números se usan los <b>tipos envoltorio</b> (<code>Integer</code>, <code>Double</code>, <code>Boolean</code>). Java convierte automáticamente (autoboxing): <code>List&lt;Integer&gt; n = new ArrayList&lt;&gt;(); n.add(5);</code></li>
+<li>Métodos: <code>add(x)</code>, <code>add(i, x)</code>, <code>get(i)</code>, <code>set(i, x)</code>, <code>remove(i)</code> o <code>remove(objeto)</code>, <code>size()</code>, <code>isEmpty()</code>, <code>contains(x)</code>, <code>indexOf(x)</code>, <code>clear()</code>.</li>
+<li><code>List.of(a, b, c)</code> crea una lista <b>inmutable</b> (no se puede modificar).</li>
+<li>Ordenar: <code>Collections.sort(lista)</code> o <code>lista.sort(Comparator.comparing(...))</code>.</li>
+<li>Eliminar mientras se recorre con for-each lanza <code>ConcurrentModificationException</code>: usa <code>lista.removeIf(condición)</code>.</li>
+</ul>
+## anatomia
+List<Integer> notas = new ArrayList<>();
+>> List<Integer> ::: Tipo de la variable: una lista de Integer (interfaz).
+>> notas ::: Nombre de la lista.
+>> new ArrayList<>() ::: Implementación concreta; el <> (diamante) deduce el tipo Integer.
+## paso
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> tareas = new ArrayList<>();
+        tareas.add("Estudiar");
+        tareas.add("Lavar");
+        tareas.add(0, "Desayunar");
+        tareas.remove("Lavar");
+        tareas.set(1, "Estudiar Java");
+        System.out.println(tareas + " " + tareas.size() + " " + tareas.contains("Lavar"));
+    }
+}
+>> 5 ::: Lista vacía de textos. ::: []
+>> 6-7 ::: add agrega al final. ::: [Estudiar, Lavar]
+>> 8 ::: add con índice inserta en esa posición. ::: [Desayunar, Estudiar, Lavar]
+>> 9 ::: remove por objeto. ::: [Desayunar, Estudiar]
+>> 10 ::: set reemplaza el elemento de la posición 1. ::: [Desayunar, Estudiar Java]
+>> 11 ::: Imprime lista, tamaño y búsqueda. ::: [Desayunar, Estudiar Java] 2 false
+## errores
+!! Genérico con tipo primitivo
+List<int> numeros = new ArrayList<>();
+:: error: unexpected type; required: reference, found: int
+=> Usa el tipo envoltorio: `List<Integer>`.
+!! Modificar una lista creada con List.of
+List<String> l = List.of("a"); l.add("b");
+:: UnsupportedOperationException
+=> `List.of` es inmutable. Usa `new ArrayList<>(List.of("a"))`.
+!! Eliminar dentro de un for-each
+for (String t : tareas) if (t.isBlank()) tareas.remove(t);
+:: ConcurrentModificationException
+=> `tareas.removeIf(String::isBlank);`
+## ejercicio
+### Gestor de calificaciones
+<p>Completa la clase <code>Calificaciones</code>, que guarda internamente una <code>private final List&lt;Double&gt; notas = new ArrayList&lt;&gt;()</code>: <code>agregar(double nota)</code> (lanza <code>IllegalArgumentException</code> si está fuera de 0 a 5), <code>promedio()</code> (0 si está vacía), <code>aprobadas()</code> (cuántas son ≥ 3), <code>eliminarMenoresA(double limite)</code> con <code>removeIf</code>, y <code>getNotas()</code> que devuelva una copia inmutable con <code>List.copyOf</code>.</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+
+class Calificaciones {
+    private final List<Double> notas = new ArrayList<>();
+
+    ___
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Calificaciones c = new Calificaciones();
+        c.agregar(4.5);
+        c.agregar(2.0);
+        c.agregar(3.5);
+        System.out.println(c.promedio() + " " + c.aprobadas());
+        c.eliminarMenoresA(3.0);
+        System.out.println(c.getNotas());
+    }
+}
+--- solution
+import java.util.*;
+
+class Calificaciones {
+    private final List<Double> notas = new ArrayList<>();
+
+    void agregar(double nota) {
+        if (nota < 0 || nota > 5) {
+            throw new IllegalArgumentException("Nota fuera de rango: " + nota);
+        }
+        notas.add(nota);
+    }
+
+    double promedio() {
+        if (notas.isEmpty()) return 0;
+        double suma = 0;
+        for (double n : notas) {
+            suma += n;
+        }
+        return suma / notas.size();
+    }
+
+    int aprobadas() {
+        int cantidad = 0;
+        for (double n : notas) {
+            if (n >= 3) cantidad++;
+        }
+        return cantidad;
+    }
+
+    void eliminarMenoresA(double limite) {
+        notas.removeIf(n -> n < limite);
+    }
+
+    List<Double> getNotas() {
+        return List.copyOf(notas);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Calificaciones c = new Calificaciones();
+        c.agregar(4.5);
+        c.agregar(2.0);
+        c.agregar(3.5);
+        System.out.println(c.promedio() + " " + c.aprobadas());
+        c.eliminarMenoresA(3.0);
+        System.out.println(c.getNotas());
+    }
+}
+--- output
+3.3333333333333335 2
+[4.5, 3.5]
+--- hint
+removeIf(n -> n < limite) y return List.copyOf(notas). Para el promedio, si isEmpty() devuelve 0.
+--- tests
+/private\s+final\s+List\s*<\s*Double\s*>\s+notas\s*=\s*new\s+ArrayList\s*<\s*>\s*\(\s*\)/ ::: La lista se declara con List y se crea con ArrayList
+/\.removeIf\s*\(/ ::: Usa removeIf
+/List\.copyOf\s*\(/ ::: getNotas devuelve List.copyOf
+/throw\s+new\s+IllegalArgumentException/ ::: Valida el rango de la nota
+--- junit
+import org.junit.jupiter.api.Test;
+import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void promedioYAprobadas() {
+        Calificaciones c = new Calificaciones();
+        assertEquals(0.0, c.promedio(), 1e-9);
+        c.agregar(4.5);
+        c.agregar(2.0);
+        c.agregar(3.5);
+        assertEquals(10.0 / 3, c.promedio(), 1e-9);
+        assertEquals(2, c.aprobadas());
+    }
+
+    @Test
+    void validaRango() {
+        Calificaciones c = new Calificaciones();
+        assertThrows(IllegalArgumentException.class, () -> c.agregar(5.5));
+        assertThrows(IllegalArgumentException.class, () -> c.agregar(-1));
+    }
+
+    @Test
+    void eliminarYCopiaInmutable() {
+        Calificaciones c = new Calificaciones();
+        c.agregar(4.5);
+        c.agregar(2.0);
+        c.eliminarMenoresA(3.0);
+        List<Double> notas = c.getNotas();
+        assertEquals(List.of(4.5), notas);
+        assertThrows(UnsupportedOperationException.class, () -> notas.add(1.0));
+    }
+}
+## quiz
+? ¿Qué ventaja tiene ArrayList sobre un arreglo?
+* Su tamaño cambia automáticamente
+- Es de tipo primitivo
+- No necesita genéricos
+= Los arreglos tienen tamaño fijo.
+? ¿Cuál declaración es correcta?
+- List<int> l = new ArrayList<>();
+* List<Integer> l = new ArrayList<>();
+= Los genéricos solo aceptan tipos de referencia.
+? ¿Qué pasa al hacer add sobre una lista creada con List.of?
+* Lanza UnsupportedOperationException
+- Agrega el elemento
+= List.of crea listas inmutables.
+## resumen
+- `List<T> l = new ArrayList<>();`: ordenada, con índices y tamaño variable.
+- Genéricos con tipos envoltorio (`Integer`, `Double`).
+- `add`, `get`, `set`, `remove`, `size`, `contains`, `removeIf`, `Collections.sort`.
+- `List.of` / `List.copyOf` crean listas inmutables.
+
+@@ 6.2 | Unidad 6 · Colecciones y genéricos | Map y Set
+## objetivos
+- Asociar claves y valores con Map y HashMap.
+- Eliminar duplicados y comprobar pertenencia con Set.
+- Contar y agrupar datos con merge, getOrDefault y computeIfAbsent.
+## teoria
+<p><b>Map&lt;K, V&gt;</b> asocia <b>claves únicas</b> con valores (como un diccionario de Python). Búsqueda muy rápida por clave.</p>
+<ul>
+<li><code>put(k, v)</code> agrega o reemplaza; <code>get(k)</code> devuelve el valor o <code>null</code>; <code>getOrDefault(k, defecto)</code>; <code>containsKey(k)</code>; <code>remove(k)</code>; <code>size()</code>.</li>
+<li><b>Contar</b>: <code>conteo.merge(palabra, 1, Integer::sum)</code> (pone 1 o suma 1).</li>
+<li><b>Agrupar</b>: <code>grupos.computeIfAbsent(clave, k -&gt; new ArrayList&lt;&gt;()).add(valor)</code>.</li>
+<li>Recorrer: <code>for (Map.Entry&lt;K, V&gt; e : mapa.entrySet())</code> con <code>e.getKey()</code> y <code>e.getValue()</code>; también <code>keySet()</code> y <code>values()</code>.</li>
+<li><b>Implementaciones</b>: <code>HashMap</code> (sin orden, la más rápida), <code>LinkedHashMap</code> (orden de inserción), <code>TreeMap</code> (claves ordenadas).</li>
+</ul>
+<p><b>Set&lt;T&gt;</b>: colección <b>sin duplicados</b>. <code>add</code> devuelve false si el elemento ya estaba. <code>HashSet</code> (sin orden), <code>LinkedHashSet</code> (orden de inserción), <code>TreeSet</code> (ordenado). Útil para eliminar repetidos: <code>new HashSet&lt;&gt;(lista)</code>. Operaciones: <code>addAll</code> (unión), <code>retainAll</code> (intersección), <code>removeAll</code> (diferencia).</p>
+<p>Para que un objeto propio funcione como clave de un Map o elemento de un Set, debe sobrescribir <code>equals</code> y <code>hashCode</code>.</p>
+## anatomia
+conteo.merge(palabra, 1, Integer::sum);
+>> conteo ::: Un Map<String, Integer>.
+>> merge(palabra, ::: Opera sobre la clave palabra.
+>> 1, ::: Si la clave no existe, guarda 1.
+>> Integer::sum ::: Si existe, combina el valor actual con 1 sumándolos.
+## paso
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> stock = new TreeMap<>();
+        stock.put("mouse", 10);
+        stock.put("teclado", 5);
+        stock.merge("mouse", 3, Integer::sum);
+        Set<String> etiquetas = new TreeSet<>(List.of("oferta", "nuevo", "oferta"));
+        System.out.println(stock + " " + stock.getOrDefault("monitor", 0) + " " + etiquetas);
+    }
+}
+>> 5-7 ::: TreeMap guarda las claves ordenadas. ::: {mouse=10, teclado=5}
+>> 8 ::: merge suma 3 al valor existente. ::: mouse=13
+>> 9 ::: El Set descarta el "oferta" repetido; TreeSet los ordena. ::: [nuevo, oferta]
+>> 10 ::: getOrDefault evita el null de una clave inexistente. ::: {mouse=13, teclado=5} 0 [nuevo, oferta]
+## errores
+!! Usar get de una clave inexistente en una operación
+int total = stock.get("monitor") + 1;
+:: NullPointerException (get devuelve null)
+=> Usa `getOrDefault("monitor", 0)` o verifica con `containsKey`.
+!! Esperar orden en un HashMap
+Map<String, Integer> m = new HashMap<>();
+:: El recorrido puede salir en cualquier orden
+=> Usa `LinkedHashMap` (inserción) o `TreeMap` (ordenado) si el orden importa.
+## ejercicio
+### Análisis de ventas
+<p>Completa los métodos static: <code>contarPalabras(String texto)</code> devuelve un <code>Map&lt;String, Integer&gt;</code> (palabras en minúscula, usa <code>merge</code>); <code>agruparPorCiudad(List&lt;String[]&gt; clientes)</code> recibe pares {nombre, ciudad} y devuelve un <code>Map&lt;String, List&lt;String&gt;&gt;</code> ciudad → nombres (usa <code>computeIfAbsent</code> y un <code>TreeMap</code> para que las ciudades salgan ordenadas); <code>sinRepetidos(List&lt;String&gt;)</code> devuelve un <code>Set</code> que conserve el orden de aparición (<code>LinkedHashSet</code>).</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+
+public class Main {
+    static Map<String, Integer> contarPalabras(String texto) {
+        ___
+    }
+
+    static Map<String, List<String>> agruparPorCiudad(List<String[]> clientes) {
+        ___
+    }
+
+    static Set<String> sinRepetidos(List<String> correos) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        System.out.println(contarPalabras("el sol y el mar").get("el"));
+        System.out.println(agruparPorCiudad(List.of(new String[]{"Ana", "Cali"}, new String[]{"Luis", "Bogotá"}, new String[]{"Sara", "Cali"})));
+        System.out.println(sinRepetidos(List.of("b@x.co", "a@x.co", "b@x.co")));
+    }
+}
+--- solution
+import java.util.*;
+
+public class Main {
+    static Map<String, Integer> contarPalabras(String texto) {
+        Map<String, Integer> conteo = new HashMap<>();
+        for (String p : texto.toLowerCase().split("\\s+")) {
+            conteo.merge(p, 1, Integer::sum);
+        }
+        return conteo;
+    }
+
+    static Map<String, List<String>> agruparPorCiudad(List<String[]> clientes) {
+        Map<String, List<String>> grupos = new TreeMap<>();
+        for (String[] c : clientes) {
+            grupos.computeIfAbsent(c[1], k -> new ArrayList<>()).add(c[0]);
+        }
+        return grupos;
+    }
+
+    static Set<String> sinRepetidos(List<String> correos) {
+        return new LinkedHashSet<>(correos);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(contarPalabras("el sol y el mar").get("el"));
+        System.out.println(agruparPorCiudad(List.of(new String[]{"Ana", "Cali"}, new String[]{"Luis", "Bogotá"}, new String[]{"Sara", "Cali"})));
+        System.out.println(sinRepetidos(List.of("b@x.co", "a@x.co", "b@x.co")));
+    }
+}
+--- output
+2
+{Bogotá=[Luis], Cali=[Ana, Sara]}
+[b@x.co, a@x.co]
+--- hint
+merge(p, 1, Integer::sum); new TreeMap<>() con computeIfAbsent(c[1], k -> new ArrayList<>()).add(c[0]); new LinkedHashSet<>(correos).
+--- tests
+/\.merge\s*\(/ ::: Cuenta con merge
+/\.computeIfAbsent\s*\(/ ::: Agrupa con computeIfAbsent
+/new\s+TreeMap\s*<\s*>/ ::: Usa TreeMap para ordenar las ciudades
+/new\s+LinkedHashSet\s*<\s*>/ ::: Usa LinkedHashSet
+--- junit
+import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void conteo() {
+        Map<String, Integer> c = Main.contarPalabras("El sol y el mar y EL cielo");
+        assertEquals(Integer.valueOf(3), c.get("el"));
+        assertEquals(Integer.valueOf(2), c.get("y"));
+        assertEquals(5, c.size());
+    }
+
+    @Test
+    void agrupacionOrdenada() {
+        Map<String, List<String>> g = Main.agruparPorCiudad(List.of(new String[]{"Ana", "Cali"}, new String[]{"Luis", "Bogotá"}, new String[]{"Sara", "Cali"}));
+        assertEquals(List.of("Bogotá", "Cali"), new ArrayList<>(g.keySet()));
+        assertEquals(List.of("Ana", "Sara"), g.get("Cali"));
+    }
+
+    @Test
+    void conservaOrdenSinDuplicados() {
+        assertEquals(List.of("b", "a", "c"), new ArrayList<>(Main.sinRepetidos(List.of("b", "a", "b", "c", "a"))));
+    }
+}
+## quiz
+? ¿Qué devuelve get con una clave que no existe en un HashMap?
+* null
+- 0
+- Una excepción
+= Por eso existe getOrDefault.
+? ¿Qué Map mantiene las claves ordenadas?
+- HashMap
+- LinkedHashMap
+* TreeMap
+= LinkedHashMap conserva el orden de inserción; TreeMap ordena.
+? ¿Qué devuelve set.add(x) si x ya estaba?
+* false
+- true
+- Lanza una excepción
+= Los Set no admiten duplicados.
+## resumen
+- `Map<K, V>`: `put`, `get`, `getOrDefault`, `containsKey`, `merge`, `computeIfAbsent`, `entrySet`.
+- `HashMap` (rápido), `LinkedHashMap` (inserción), `TreeMap` (ordenado).
+- `Set<T>` sin duplicados: `HashSet`, `LinkedHashSet`, `TreeSet`.
+- Objetos propios como claves: sobrescribe `equals` y `hashCode`.
+
+@@ 6.3 | Unidad 6 · Colecciones y genéricos | Genéricos propios
+## objetivos
+- Escribir clases genéricas con parámetros de tipo.
+- Escribir métodos genéricos.
+- Restringir tipos con bounded types (extends).
+## teoria
+<p>Los <b>genéricos</b> permiten escribir código que funciona con <b>cualquier tipo</b> manteniendo la verificación del compilador. Así funcionan <code>List&lt;T&gt;</code> o <code>Map&lt;K, V&gt;</code>.</p>
+<pre class="ex"><code>class Caja&lt;T&gt; {
+    private T contenido;
+    void guardar(T valor) { contenido = valor; }
+    T sacar() { return contenido; }
+}
+Caja&lt;String&gt; c = new Caja&lt;&gt;();</code></pre>
+<ul>
+<li><code>T</code> es un <b>parámetro de tipo</b>: se reemplaza por el tipo concreto al usar la clase. Convención: <code>T</code> (tipo), <code>E</code> (elemento), <code>K</code>/<code>V</code> (clave/valor).</li>
+<li><b>Método genérico</b>: el parámetro se declara antes del tipo de retorno: <code>static &lt;T&gt; T primero(List&lt;T&gt; lista)</code>.</li>
+<li><b>Tipos acotados</b>: <code>&lt;T extends Comparable&lt;T&gt;&gt;</code> exige que T sea comparable, lo que permite llamar <code>compareTo</code> dentro del método.</li>
+<li>Los genéricos solo existen en compilación (borrado de tipos): no se puede hacer <code>new T()</code>.</li>
+</ul>
+## anatomia
+static <T extends Comparable<T>> T mayor(List<T> lista)
+>> static ::: Método de clase.
+>> <T extends Comparable<T>> ::: Declara el parámetro de tipo T y exige que sea comparable consigo mismo.
+>> T ::: Tipo de retorno: el mismo tipo de los elementos.
+>> mayor(List<T> lista) ::: Recibe una lista de T.
+## paso
+import java.util.*;
+
+class Par<A, B> {
+    private final A primero;
+    private final B segundo;
+    Par(A primero, B segundo) { this.primero = primero; this.segundo = segundo; }
+    A getPrimero() { return primero; }
+    B getSegundo() { return segundo; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Par<String, Integer> p = new Par<>("Ana", 20);
+        String nombre = p.getPrimero();
+        int edad = p.getSegundo();
+        System.out.println(nombre + " " + edad);
+    }
+}
+>> 12 ::: A se reemplaza por String y B por Integer. ::: Par<String, Integer>
+>> 13 ::: getPrimero devuelve String: no hace falta convertir. ::: "Ana"
+>> 14 ::: getSegundo devuelve Integer; se desempaqueta a int automáticamente. ::: 20
+>> 15 ::: Imprime. ::: Ana 20
+## errores
+!! Usar un tipo distinto al declarado
+Caja<String> c = new Caja<>();
+c.guardar(5);
+:: error: incompatible types: int cannot be converted to String
+=> Esa es la ventaja de los genéricos: el error se detecta al compilar.
+!! Llamar compareTo sin acotar el tipo
+static <T> T mayor(List<T> l) { ... a.compareTo(b) ... }
+:: error: cannot find symbol: method compareTo
+=> Declara `<T extends Comparable<T>>`.
+## ejercicio
+### Caja y utilidades genéricas
+<p>Crea la clase genérica <code>Caja&lt;T&gt;</code> con <code>guardar(T)</code>, <code>sacar()</code> (devuelve el contenido y deja la caja vacía) y <code>estaVacia()</code>. En <code>Main</code>, escribe el método genérico <code>static &lt;T extends Comparable&lt;T&gt;&gt; T mayor(List&lt;T&gt; lista)</code> que devuelva el elemento mayor (lanza <code>IllegalArgumentException</code> si la lista está vacía).</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+
+class Caja<T> {
+    ___
+}
+
+public class Main {
+    ___
+
+    public static void main(String[] args) {
+        Caja<String> c = new Caja<>();
+        c.guardar("regalo");
+        System.out.println(c.sacar() + " " + c.estaVacia());
+        System.out.println(mayor(List.of(4, 9, 2)) + " " + mayor(List.of("pera", "uva", "kiwi")));
+    }
+}
+--- solution
+import java.util.*;
+
+class Caja<T> {
+    private T contenido;
+
+    void guardar(T valor) {
+        contenido = valor;
+    }
+
+    T sacar() {
+        T valor = contenido;
+        contenido = null;
+        return valor;
+    }
+
+    boolean estaVacia() {
+        return contenido == null;
+    }
+}
+
+public class Main {
+    static <T extends Comparable<T>> T mayor(List<T> lista) {
+        if (lista.isEmpty()) {
+            throw new IllegalArgumentException("Lista vacía");
+        }
+        T max = lista.get(0);
+        for (T x : lista) {
+            if (x.compareTo(max) > 0) max = x;
+        }
+        return max;
+    }
+
+    public static void main(String[] args) {
+        Caja<String> c = new Caja<>();
+        c.guardar("regalo");
+        System.out.println(c.sacar() + " " + c.estaVacia());
+        System.out.println(mayor(List.of(4, 9, 2)) + " " + mayor(List.of("pera", "uva", "kiwi")));
+    }
+}
+--- output
+regalo true
+9 uva
+--- hint
+En sacar() guarda el valor en una variable, pon contenido = null y devuélvelo. En mayor usa x.compareTo(max) > 0.
+--- tests
+/class\s+Caja\s*<\s*T\s*>/ ::: Caja es genérica en T
+/private\s+T\s+\w+\s*;/ ::: El contenido es de tipo T
+/static\s+<\s*T\s+extends\s+Comparable\s*<\s*T\s*>\s*>\s+T\s+mayor\s*\(\s*List\s*<\s*T\s*>\s+\w+\s*\)/ ::: mayor es un método genérico acotado
+/\.compareTo\s*\(/ ::: Compara con compareTo
+--- junit
+import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void caja() {
+        Caja<Integer> c = new Caja<>();
+        assertTrue(c.estaVacia());
+        c.guardar(7);
+        assertFalse(c.estaVacia());
+        assertEquals(Integer.valueOf(7), c.sacar());
+        assertTrue(c.estaVacia());
+    }
+
+    @Test
+    void mayorGenerico() {
+        assertEquals(Integer.valueOf(9), Main.mayor(List.of(4, 9, 2)));
+        assertEquals("uva", Main.mayor(List.of("pera", "uva", "kiwi")));
+        assertThrows(IllegalArgumentException.class, () -> Main.mayor(new ArrayList<Integer>()));
+    }
+}
+## quiz
+? ¿Qué representa T en `class Caja<T>`?
+* Un parámetro de tipo que se reemplaza al usar la clase
+- Un tipo llamado T
+- Un valor numérico
+= Caja<String> reemplaza T por String.
+? ¿Dónde se declara el parámetro de un método genérico?
+* Antes del tipo de retorno: static <T> T metodo(...)
+- Después del nombre del método
+= La declaración <T> va antes del tipo de retorno.
+? ¿Para qué sirve `<T extends Comparable<T>>`?
+* Para exigir que T se pueda comparar y así usar compareTo
+- Para heredar de T
+= Es un tipo acotado.
+## resumen
+- Clases genéricas `class Caja<T>` y métodos genéricos `static <T> T f(...)`.
+- Convenciones: `T`, `E`, `K`, `V`.
+- Tipos acotados: `<T extends Comparable<T>>`.
+- Los errores de tipo se detectan al compilar.
+
+@@ 7.1 | Unidad 7 · Excepciones | Excepciones: checked, unchecked y excepciones propias
+## objetivos
+- Distinguir excepciones verificadas y no verificadas.
+- Manejar errores con try, catch, finally y try-with-resources.
+- Diseñar excepciones propias y declararlas con throws.
+## teoria
+<p>Una <b>excepción</b> es un objeto que representa un error en tiempo de ejecución. Todas heredan de <code>Throwable</code>:</p>
+<ul>
+<li><b>Checked</b> (verificadas, heredan de <code>Exception</code>): errores <b>esperables</b> que no dependen del programador (archivo inexistente, red caída, saldo insuficiente). El compilador <b>obliga</b> a manejarlas con try/catch o a declararlas con <code>throws</code>.</li>
+<li><b>Unchecked</b> (heredan de <code>RuntimeException</code>): normalmente errores de programación (<code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code>, <code>IllegalArgumentException</code>). No es obligatorio capturarlas.</li>
+</ul>
+<pre class="ex"><code>try {
+    // código que puede fallar
+} catch (TipoA e) {
+    // manejo de TipoA
+} catch (TipoB | TipoC e) {
+    // multi-catch
+} finally {
+    // siempre se ejecuta
+}</code></pre>
+<ul>
+<li><code>throw new X("mensaje")</code> lanza una excepción; <code>throws X</code> en la firma la declara.</li>
+<li><b>try-with-resources</b>: <code>try (var lector = new BufferedReader(...)) { }</code> cierra el recurso automáticamente.</li>
+<li><b>Excepción propia</b>: <code>class SaldoInsuficienteException extends Exception</code> con un constructor que llama a <code>super(mensaje)</code>. Puede tener atributos con información del error.</li>
+<li>Nunca dejes un <code>catch</code> vacío; captura el tipo más específico posible.</li>
+</ul>
+## anatomia
+void retirar(double monto) throws SaldoInsuficienteException
+>> void retirar(double monto) ::: Firma del método.
+>> throws ::: Declara que el método puede lanzar la excepción indicada.
+>> SaldoInsuficienteException ::: Excepción checked: quien llame retirar debe manejarla o declararla.
+## paso
+class SaldoInsuficienteException extends Exception {
+    SaldoInsuficienteException(String m) { super(m); }
+}
+public class Main {
+    static double retirar(double saldo, double monto) throws SaldoInsuficienteException {
+        if (monto > saldo) throw new SaldoInsuficienteException("Faltan " + (monto - saldo));
+        return saldo - monto;
+    }
+    public static void main(String[] args) {
+        try {
+            System.out.println(retirar(100, 30));
+            System.out.println(retirar(100, 250));
+        } catch (SaldoInsuficienteException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Fin");
+        }
+    }
+}
+>> 11 ::: Retiro válido. ::: 70.0
+>> 12 ::: 250 > 100: se lanza la excepción y se salta al catch. ::: —
+>> 13-14 ::: El catch muestra el mensaje. ::: Error: Faltan 150.0
+>> 15-16 ::: finally se ejecuta siempre. ::: Fin
+## errores
+!! No manejar una checked
+retirar(100, 250);   // fuera de try y sin throws
+:: error: unreported exception SaldoInsuficienteException; must be caught or declared to be thrown
+=> Envuelve la llamada en try/catch o agrega `throws` al método que llama.
+!! Capturar Exception para todo
+catch (Exception e) { }
+:: Oculta errores de programación y no informa nada
+=> Captura tipos concretos y registra o comunica el error.
+!! catch del padre antes que el del hijo
+catch (Exception e) {} catch (IOException e) {}
+:: error: exception IOException has already been caught
+=> Ordena los catch del más específico al más general.
+## ejercicio
+### Excepción de inventario
+<p>Crea la excepción checked <code>StockInsuficienteException</code> con un atributo <code>private final int faltante</code> y su getter. Completa <code>Inventario.retirar(String producto, int cantidad)</code>: lanza <code>IllegalArgumentException</code> si la cantidad es ≤ 0 o el producto no existe, y <code>StockInsuficienteException</code> (con el faltante) si no hay suficiente; si todo está bien, descuenta. En <code>Main</code>, <code>intentarRetiro</code> devuelve <code>"OK"</code> o <code>"Faltan N"</code> capturando la excepción.</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+
+class StockInsuficienteException extends Exception {
+    ___
+}
+
+class Inventario {
+    private final Map<String, Integer> stock = new HashMap<>();
+
+    void agregar(String producto, int cantidad) {
+        stock.merge(producto, cantidad, Integer::sum);
+    }
+
+    int stockDe(String producto) {
+        return stock.getOrDefault(producto, 0);
+    }
+
+    void retirar(String producto, int cantidad) throws StockInsuficienteException {
+        ___
+    }
+}
+
+public class Main {
+    static String intentarRetiro(Inventario inv, String producto, int cantidad) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        Inventario inv = new Inventario();
+        inv.agregar("mouse", 5);
+        System.out.println(intentarRetiro(inv, "mouse", 3));
+        System.out.println(intentarRetiro(inv, "mouse", 10));
+    }
+}
+--- solution
+import java.util.*;
+
+class StockInsuficienteException extends Exception {
+    private final int faltante;
+
+    StockInsuficienteException(int faltante) {
+        super("Faltan " + faltante + " unidades");
+        this.faltante = faltante;
+    }
+
+    int getFaltante() {
+        return faltante;
+    }
+}
+
+class Inventario {
+    private final Map<String, Integer> stock = new HashMap<>();
+
+    void agregar(String producto, int cantidad) {
+        stock.merge(producto, cantidad, Integer::sum);
+    }
+
+    int stockDe(String producto) {
+        return stock.getOrDefault(producto, 0);
+    }
+
+    void retirar(String producto, int cantidad) throws StockInsuficienteException {
+        if (cantidad <= 0 || !stock.containsKey(producto)) {
+            throw new IllegalArgumentException("Solicitud inválida");
+        }
+        int disponible = stock.get(producto);
+        if (cantidad > disponible) {
+            throw new StockInsuficienteException(cantidad - disponible);
+        }
+        stock.put(producto, disponible - cantidad);
+    }
+}
+
+public class Main {
+    static String intentarRetiro(Inventario inv, String producto, int cantidad) {
+        try {
+            inv.retirar(producto, cantidad);
+            return "OK";
+        } catch (StockInsuficienteException e) {
+            return "Faltan " + e.getFaltante();
+        }
+    }
+
+    public static void main(String[] args) {
+        Inventario inv = new Inventario();
+        inv.agregar("mouse", 5);
+        System.out.println(intentarRetiro(inv, "mouse", 3));
+        System.out.println(intentarRetiro(inv, "mouse", 10));
+    }
+}
+--- output
+OK
+Faltan 8
+--- hint
+La excepción extiende Exception, llama a super(mensaje) y guarda el faltante. En retirar valida, compara con el disponible y lanza o descuenta. intentarRetiro usa try/catch.
+--- tests
+/class\s+StockInsuficienteException\s+extends\s+Exception/ ::: La excepción es checked (extends Exception)
+/super\s*\(/ ::: Su constructor llama a super(...)
+/throws\s+StockInsuficienteException/ ::: retirar declara throws
+/throw\s+new\s+StockInsuficienteException\s*\(/ ::: retirar lanza la excepción propia
+/catch\s*\(\s*StockInsuficienteException\s+\w+\s*\)/ ::: intentarRetiro la captura
+--- junit
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void retiroValido() throws Exception {
+        Inventario inv = new Inventario();
+        inv.agregar("mouse", 5);
+        inv.retirar("mouse", 3);
+        assertEquals(2, inv.stockDe("mouse"));
+    }
+
+    @Test
+    void stockInsuficienteConFaltante() {
+        Inventario inv = new Inventario();
+        inv.agregar("mouse", 5);
+        StockInsuficienteException e = assertThrows(StockInsuficienteException.class, () -> inv.retirar("mouse", 9));
+        assertEquals(4, e.getFaltante());
+        assertEquals(5, inv.stockDe("mouse"));
+    }
+
+    @Test
+    void solicitudesInvalidas() {
+        Inventario inv = new Inventario();
+        inv.agregar("mouse", 5);
+        assertThrows(IllegalArgumentException.class, () -> inv.retirar("mouse", 0));
+        assertThrows(IllegalArgumentException.class, () -> inv.retirar("teclado", 1));
+    }
+
+    @Test
+    void intentarRetiro() {
+        Inventario inv = new Inventario();
+        inv.agregar("mouse", 5);
+        assertEquals("OK", Main.intentarRetiro(inv, "mouse", 3));
+        assertEquals("Faltan 8", Main.intentarRetiro(inv, "mouse", 10));
+    }
+}
+## quiz
+? ¿Qué obliga el compilador con una excepción checked?
+* A capturarla con try/catch o declararla con throws
+- A ignorarla
+- A heredarla de RuntimeException
+= Las checked representan errores esperables.
+? ¿De qué clase heredan las excepciones unchecked?
+- Exception directamente
+* RuntimeException
+- Error
+= IllegalArgumentException y NullPointerException son unchecked.
+? ¿Qué ventaja tiene try-with-resources?
+* Cierra los recursos automáticamente
+- Evita escribir catch
+- Hace el código más rápido
+= Garantiza el cierre incluso si ocurre un error.
+## resumen
+- Checked (`Exception`): manejar o declarar con `throws`. Unchecked (`RuntimeException`): errores de programación.
+- `try` / `catch` (del más específico al más general) / `finally`; multi-catch con `|`.
+- `throw new X(...)`; excepciones propias con atributos y `super(mensaje)`.
+- try-with-resources para cerrar recursos.
+
+@@ 8.1 | Unidad 8 · Programación funcional | Lambdas, interfaces funcionales y Comparator
+## objetivos
+- Escribir expresiones lambda y referencias a métodos.
+- Usar las interfaces funcionales de java.util.function.
+- Ordenar con Comparator.comparing y thenComparing.
+## teoria
+<p>Una <b>lambda</b> es una función anónima que se puede pasar como valor: <code>(a, b) -&gt; a + b</code>. Se usa donde se espera una <b>interfaz funcional</b>: una interfaz con un solo método abstracto.</p>
+<ul>
+<li>Sintaxis: <code>x -&gt; x * 2</code> (un parámetro), <code>(x, y) -&gt; x + y</code>, <code>() -&gt; "hola"</code>, o con bloque: <code>x -&gt; { int r = x * 2; return r; }</code>.</li>
+<li><b>Referencia a método</b>: forma corta cuando la lambda solo llama a un método: <code>String::toUpperCase</code>, <code>System.out::println</code>, <code>Producto::getPrecio</code>.</li>
+</ul>
+<p><b>Interfaces funcionales estándar</b> (<code>java.util.function</code>):</p>
+<table class="tt"><thead><tr><th>Interfaz</th><th>Recibe → devuelve</th><th>Método</th></tr></thead><tbody>
+<tr><td>Predicate&lt;T&gt;</td><td>T → boolean</td><td>test</td></tr>
+<tr><td>Function&lt;T, R&gt;</td><td>T → R</td><td>apply</td></tr>
+<tr><td>Consumer&lt;T&gt;</td><td>T → nada</td><td>accept</td></tr>
+<tr><td>Supplier&lt;T&gt;</td><td>nada → T</td><td>get</td></tr>
+<tr><td>BinaryOperator&lt;T&gt;</td><td>T, T → T</td><td>apply</td></tr>
+</tbody></table>
+<p><b>Comparator</b>: define un orden distinto al natural. <code>Comparator.comparing(Producto::getPrecio)</code>, <code>.reversed()</code> para invertir y <code>.thenComparing(Producto::getNombre)</code> para desempatar. Se usa con <code>lista.sort(...)</code>.</p>
+<p>Dentro de una lambda solo se pueden usar variables locales que no cambian (<b>efectivamente final</b>).</p>
+## anatomia
+productos.sort(Comparator.comparing(Producto::getPrecio).reversed());
+>> productos.sort( ::: Ordena la lista con el criterio dado.
+>> Comparator.comparing( ::: Construye un comparador a partir de una función que extrae la clave.
+>> Producto::getPrecio ::: Referencia a método: la clave es el precio de cada producto.
+>> .reversed() ::: Invierte el orden: de mayor a menor.
+## paso
+import java.util.*;
+import java.util.function.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Predicate<Integer> esPar = n -> n % 2 == 0;
+        Function<String, Integer> largo = String::length;
+        BinaryOperator<Integer> suma = (a, b) -> a + b;
+        List<String> nombres = new ArrayList<>(List.of("Sara", "Ana", "Luis"));
+        nombres.sort(Comparator.comparing(String::length).thenComparing(Comparator.naturalOrder()));
+        System.out.println(esPar.test(4) + " " + largo.apply("Java") + " " + suma.apply(2, 3) + " " + nombres);
+    }
+}
+>> 6 ::: Predicate: recibe un Integer y devuelve boolean. ::: esPar.test(4) = true
+>> 7 ::: Function: referencia al método length. ::: largo.apply("Java") = 4
+>> 8 ::: BinaryOperator: dos Integer → Integer. ::: suma.apply(2, 3) = 5
+>> 10 ::: Ordena por longitud y, si empatan, alfabéticamente. ::: [Ana, Luis, Sara]
+## errores
+!! Modificar una variable local dentro de una lambda
+int total = 0;
+lista.forEach(x -> total += x);
+:: error: local variables referenced from a lambda expression must be final or effectively final
+=> Usa un stream con sum (tema 8.2) o un ciclo normal.
+!! Comparator con resta de doubles
+(a, b) -> (int) (a.getPrecio() - b.getPrecio())
+:: Orden incorrecto con diferencias decimales
+=> `Comparator.comparingDouble(Producto::getPrecio)`.
+## ejercicio
+### Filtros y ordenamientos configurables
+<p>Usando la clase <code>Producto</code> dada, completa: <code>filtrar(List&lt;Producto&gt;, Predicate&lt;Producto&gt;)</code> que devuelve una lista nueva con los que cumplen; <code>BARATOS</code>, un <code>Predicate</code> para precio menor a 100000; y <code>ordenarPorPrecioDesc(List&lt;Producto&gt;)</code> que ordena la lista recibida de mayor a menor precio y, si empatan, por nombre (usa <code>Comparator.comparing</code>, <code>reversed</code> y <code>thenComparing</code>).</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+import java.util.function.*;
+
+class Producto {
+    private final String nombre;
+    private final double precio;
+    Producto(String nombre, double precio) { this.nombre = nombre; this.precio = precio; }
+    String getNombre() { return nombre; }
+    double getPrecio() { return precio; }
+    @Override public String toString() { return nombre; }
+}
+
+public class Main {
+    static final Predicate<Producto> BARATOS = ___;
+
+    static List<Producto> filtrar(List<Producto> productos, Predicate<Producto> condicion) {
+        ___
+    }
+
+    static void ordenarPorPrecioDesc(List<Producto> productos) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        List<Producto> lista = new ArrayList<>(List.of(new Producto("Mouse", 45000), new Producto("Monitor", 800000), new Producto("Cable", 45000)));
+        System.out.println(filtrar(lista, BARATOS));
+        ordenarPorPrecioDesc(lista);
+        System.out.println(lista);
+    }
+}
+--- solution
+import java.util.*;
+import java.util.function.*;
+
+class Producto {
+    private final String nombre;
+    private final double precio;
+    Producto(String nombre, double precio) { this.nombre = nombre; this.precio = precio; }
+    String getNombre() { return nombre; }
+    double getPrecio() { return precio; }
+    @Override public String toString() { return nombre; }
+}
+
+public class Main {
+    static final Predicate<Producto> BARATOS = p -> p.getPrecio() < 100000;
+
+    static List<Producto> filtrar(List<Producto> productos, Predicate<Producto> condicion) {
+        List<Producto> resultado = new ArrayList<>();
+        for (Producto p : productos) {
+            if (condicion.test(p)) resultado.add(p);
+        }
+        return resultado;
+    }
+
+    static void ordenarPorPrecioDesc(List<Producto> productos) {
+        productos.sort(Comparator.comparing(Producto::getPrecio).reversed().thenComparing(Producto::getNombre));
+    }
+
+    public static void main(String[] args) {
+        List<Producto> lista = new ArrayList<>(List.of(new Producto("Mouse", 45000), new Producto("Monitor", 800000), new Producto("Cable", 45000)));
+        System.out.println(filtrar(lista, BARATOS));
+        ordenarPorPrecioDesc(lista);
+        System.out.println(lista);
+    }
+}
+--- output
+[Mouse, Cable]
+[Monitor, Cable, Mouse]
+--- hint
+BARATOS = p -> p.getPrecio() < 100000; en filtrar usa condicion.test(p); para ordenar: Comparator.comparing(Producto::getPrecio).reversed().thenComparing(Producto::getNombre).
+--- tests
+/Predicate\s*<\s*Producto\s*>\s+BARATOS\s*=\s*\w+\s*->/ ::: BARATOS es una lambda
+/\.test\s*\(/ ::: filtrar usa test()
+/Comparator\.comparing\s*\(\s*Producto::getPrecio\s*\)/ ::: Ordena con Comparator.comparing y una referencia a método
+/\.reversed\s*\(\s*\)/.test(code) && /\.thenComparing\s*\(/.test(code) ::: Usa reversed() y thenComparing()
+--- junit
+import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    private List<Producto> datos() {
+        return new ArrayList<>(List.of(new Producto("Mouse", 45000), new Producto("Monitor", 800000), new Producto("Cable", 45000)));
+    }
+
+    @Test
+    void filtraConPredicate() {
+        assertEquals("[Mouse, Cable]", Main.filtrar(datos(), Main.BARATOS).toString());
+        assertEquals("[Monitor]", Main.filtrar(datos(), p -> p.getNombre().startsWith("Mo") && p.getPrecio() > 100000).toString());
+    }
+
+    @Test
+    void ordenaDescYDesempataPorNombre() {
+        List<Producto> l = datos();
+        Main.ordenarPorPrecioDesc(l);
+        assertEquals("[Monitor, Cable, Mouse]", l.toString());
+    }
+}
+## quiz
+? ¿Qué es una interfaz funcional?
+* Una interfaz con un solo método abstracto
+- Una interfaz sin métodos
+- Una clase con lambdas
+= Las lambdas implementan ese único método.
+? ¿Qué interfaz representa una condición sobre un objeto?
+* Predicate<T>
+- Supplier<T>
+- Consumer<T>
+= Predicate recibe T y devuelve boolean.
+? ¿Qué equivale a `s -> s.toUpperCase()`?
+* String::toUpperCase
+- String.toUpperCase()
+- toUpperCase::String
+= Es una referencia a método de instancia.
+## resumen
+- Lambdas `(params) -> expresión` y referencias a métodos `Clase::metodo`.
+- `Predicate`, `Function`, `Consumer`, `Supplier`, `BinaryOperator`.
+- `Comparator.comparing(...)`, `.reversed()`, `.thenComparing(...)`.
+- Las variables locales usadas en lambdas deben ser efectivamente finales.
+
+@@ 8.2 | Unidad 8 · Programación funcional | Streams
+## objetivos
+- Procesar colecciones con la API de Streams.
+- Encadenar operaciones intermedias y terminales.
+- Agrupar y resumir datos con Collectors.
+## teoria
+<p>Un <b>stream</b> es una secuencia de elementos que se procesa con una <b>tubería</b> de operaciones, de forma declarativa (dices <em>qué</em> quieres, no <em>cómo</em> recorrer).</p>
+<pre class="ex"><code>List&lt;String&gt; caros = productos.stream()       // 1. fuente
+    .filter(p -&gt; p.getPrecio() &gt; 100000)       // 2. operaciones intermedias
+    .map(Producto::getNombre)
+    .sorted()
+    .toList();                                 // 3. operación terminal</code></pre>
+<ul>
+<li><b>Intermedias</b> (devuelven otro stream, son perezosas): <code>filter</code>, <code>map</code>, <code>sorted</code>, <code>distinct</code>, <code>limit</code>, <code>skip</code>.</li>
+<li><b>Terminales</b> (producen el resultado y cierran el stream): <code>toList()</code>, <code>collect(...)</code>, <code>count()</code>, <code>forEach</code>, <code>anyMatch</code>, <code>allMatch</code>, <code>findFirst</code>, <code>reduce</code>.</li>
+<li><b>Streams numéricos</b>: <code>mapToDouble(Producto::getPrecio).sum()</code>, <code>.average()</code> (devuelve OptionalDouble), <code>.max()</code>.</li>
+<li><b>Collectors</b>: <code>Collectors.groupingBy(clave)</code> agrupa en un Map; <code>groupingBy(clave, Collectors.counting())</code> cuenta por grupo; <code>Collectors.joining(", ")</code> une textos; <code>Collectors.toMap(k, v)</code>.</li>
+<li>Un stream no modifica la colección original y se usa una sola vez.</li>
+</ul>
+<p>Los streams brillan en transformaciones de datos; para lógica con muchos efectos (imprimir, modificar estado) un ciclo suele ser más claro.</p>
+## anatomia
+double total = ventas.stream().mapToDouble(Venta::total).sum();
+>> ventas.stream() ::: Crea el stream a partir de la lista.
+>> .mapToDouble(Venta::total) ::: Convierte cada venta en su total (stream de double).
+>> .sum() ::: Operación terminal: suma todos los valores.
+>> double total ::: Resultado final.
+## paso
+import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> ciudades = List.of("Cali", "Bogotá", "Cali", "Medellín", "Bogotá", "Cali");
+        long distintas = ciudades.stream().distinct().count();
+        Map<String, Long> conteo = ciudades.stream()
+            .collect(Collectors.groupingBy(c -> c, TreeMap::new, Collectors.counting()));
+        String largas = ciudades.stream().filter(c -> c.length() > 4).distinct().sorted().collect(Collectors.joining(", "));
+        System.out.println(distintas + " " + conteo + " " + largas);
+    }
+}
+>> 7 ::: distinct elimina repetidos y count cuenta. ::: 3
+>> 8-9 ::: groupingBy agrupa por ciudad y counting cuenta cada grupo (TreeMap: ordenado). ::: {Bogotá=2, Cali=3, Medellín=1}
+>> 10 ::: Filtra, quita duplicados, ordena y une con comas. ::: Bogotá, Medellín
+## errores
+!! Reutilizar un stream
+Stream<String> s = lista.stream(); s.count(); s.count();
+:: IllegalStateException: stream has already been operated upon or closed
+=> Crea un stream nuevo para cada tubería.
+!! Olvidar la operación terminal
+lista.stream().filter(x -> x > 0);
+:: No hace nada (las intermedias son perezosas)
+=> Termina con `toList()`, `count()`, `collect(...)`, etc.
+!! Esperar que el stream cambie la lista
+lista.stream().map(String::toUpperCase);
+:: La lista sigue igual
+=> Guarda el resultado: `var mayus = lista.stream().map(...).toList();`.
+## ejercicio
+### Reporte de ventas con streams
+<p>Con el record <code>Venta(String vendedor, String producto, int cantidad, double precio)</code> dado (un record es una clase de datos; se ve en el tema 9.1), completa usando <b>solo streams</b>: <code>totalVendido</code> (suma de cantidad × precio), <code>productosVendidos</code> (nombres sin repetir y ordenados), <code>totalPorVendedor</code> (<code>Map&lt;String, Double&gt;</code> con <code>groupingBy</code> y <code>summingDouble</code>) y <code>hayVentaGrande</code> (si alguna venta supera un monto, con <code>anyMatch</code>).</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+import java.util.stream.*;
+
+record Venta(String vendedor, String producto, int cantidad, double precio) {
+    double total() { return cantidad * precio; }
+}
+
+public class Main {
+    static double totalVendido(List<Venta> ventas) {
+        return ___;
+    }
+
+    static List<String> productosVendidos(List<Venta> ventas) {
+        return ___;
+    }
+
+    static Map<String, Double> totalPorVendedor(List<Venta> ventas) {
+        return ___;
+    }
+
+    static boolean hayVentaGrande(List<Venta> ventas, double monto) {
+        return ___;
+    }
+
+    public static void main(String[] args) {
+        List<Venta> v = List.of(
+            new Venta("Ana", "Teclado", 2, 120000),
+            new Venta("Luis", "Mouse", 5, 45000),
+            new Venta("Ana", "Monitor", 1, 800000),
+            new Venta("Luis", "Teclado", 1, 120000));
+        System.out.println(totalVendido(v) + " " + productosVendidos(v) + " " + new TreeMap<>(totalPorVendedor(v)) + " " + hayVentaGrande(v, 500000));
+    }
+}
+--- solution
+import java.util.*;
+import java.util.stream.*;
+
+record Venta(String vendedor, String producto, int cantidad, double precio) {
+    double total() { return cantidad * precio; }
+}
+
+public class Main {
+    static double totalVendido(List<Venta> ventas) {
+        return ventas.stream().mapToDouble(Venta::total).sum();
+    }
+
+    static List<String> productosVendidos(List<Venta> ventas) {
+        return ventas.stream().map(Venta::producto).distinct().sorted().toList();
+    }
+
+    static Map<String, Double> totalPorVendedor(List<Venta> ventas) {
+        return ventas.stream().collect(Collectors.groupingBy(Venta::vendedor, Collectors.summingDouble(Venta::total)));
+    }
+
+    static boolean hayVentaGrande(List<Venta> ventas, double monto) {
+        return ventas.stream().anyMatch(x -> x.total() > monto);
+    }
+
+    public static void main(String[] args) {
+        List<Venta> v = List.of(
+            new Venta("Ana", "Teclado", 2, 120000),
+            new Venta("Luis", "Mouse", 5, 45000),
+            new Venta("Ana", "Monitor", 1, 800000),
+            new Venta("Luis", "Teclado", 1, 120000));
+        System.out.println(totalVendido(v) + " " + productosVendidos(v) + " " + new TreeMap<>(totalPorVendedor(v)) + " " + hayVentaGrande(v, 500000));
+    }
+}
+--- output
+1385000.0 [Monitor, Mouse, Teclado] {Ana=1040000.0, Luis=345000.0} true
+--- hint
+mapToDouble(Venta::total).sum(); map(Venta::producto).distinct().sorted().toList(); collect(Collectors.groupingBy(Venta::vendedor, Collectors.summingDouble(Venta::total))); anyMatch(x -> x.total() > monto).
+--- tests
+/\.stream\(\)\s*\.mapToDouble\s*\(/ ::: totalVendido usa mapToDouble
+/\.distinct\(\)\s*\.sorted\(\)/ ::: productosVendidos usa distinct y sorted
+/Collectors\.groupingBy\s*\(/.test(code) && /Collectors\.summingDouble\s*\(/.test(code) ::: totalPorVendedor usa groupingBy y summingDouble
+/\.anyMatch\s*\(/ ::: hayVentaGrande usa anyMatch
+!/for\s*\(/ ::: No se usan ciclos for
+--- junit
+import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    private final List<Venta> v = List.of(
+        new Venta("Ana", "Teclado", 2, 120000),
+        new Venta("Luis", "Mouse", 5, 45000),
+        new Venta("Ana", "Monitor", 1, 800000),
+        new Venta("Luis", "Teclado", 1, 120000));
+
+    @Test
+    void total() {
+        assertEquals(1385000.0, Main.totalVendido(v), 1e-6);
+        assertEquals(0.0, Main.totalVendido(List.of()), 1e-9);
+    }
+
+    @Test
+    void productosSinRepetirOrdenados() {
+        assertEquals(List.of("Monitor", "Mouse", "Teclado"), Main.productosVendidos(v));
+    }
+
+    @Test
+    void agrupaPorVendedor() {
+        Map<String, Double> m = Main.totalPorVendedor(v);
+        assertEquals(1040000.0, m.get("Ana"), 1e-6);
+        assertEquals(345000.0, m.get("Luis"), 1e-6);
+        assertEquals(2, m.size());
+    }
+
+    @Test
+    void ventaGrande() {
+        assertTrue(Main.hayVentaGrande(v, 500000));
+        assertFalse(Main.hayVentaGrande(v, 900000));
+    }
+}
+## quiz
+? ¿Qué tipo de operación es filter?
+* Intermedia
+- Terminal
+= Devuelve otro stream y no se ejecuta hasta la operación terminal.
+? ¿Qué hace `Collectors.groupingBy(Venta::vendedor)`?
+* Crea un Map con el vendedor como clave y la lista de sus ventas como valor
+- Ordena por vendedor
+- Cuenta los vendedores
+= Con un segundo collector se puede contar o sumar por grupo.
+? ¿Modifica un stream la lista original?
+- Sí
+* No
+= Produce resultados nuevos.
+## resumen
+- Fuente → intermedias (`filter`, `map`, `sorted`, `distinct`, `limit`) → terminal (`toList`, `collect`, `count`, `sum`, `anyMatch`).
+- Streams numéricos: `mapToDouble`, `sum`, `average`, `max`.
+- `Collectors.groupingBy`, `counting`, `summingDouble`, `joining`, `toMap`.
+- No modifican la fuente y se usan una sola vez.
+
+@@ 9.1 | Unidad 9 · Java moderno | Records, enums y Optional
+## objetivos
+- Modelar datos inmutables con records.
+- Representar conjuntos fijos de valores con enums.
+- Evitar null con Optional.
+## teoria
+<p><b>record</b> (Java 16+): clase de datos <b>inmutable</b> en una línea. El compilador genera el constructor, los métodos de acceso (<code>nombre()</code>, sin "get"), <code>equals</code>, <code>hashCode</code> y <code>toString</code>.</p>
+<pre class="ex"><code>record Producto(String sku, String nombre, double precio) { }</code></pre>
+<p>Se pueden agregar métodos y un <b>constructor compacto</b> para validar: <code>record Producto(...) { Producto { if (precio &lt; 0) throw new IllegalArgumentException(); } }</code>.</p>
+<p><b>enum</b>: tipo con un conjunto <b>fijo</b> de constantes (estados de un pedido, días, niveles). Evita errores de texto como "Pendiente" frente a "pendiente". Los enums pueden tener atributos, constructor y métodos, y funcionan muy bien con <code>switch</code>. <code>Estado.values()</code> lista todos; <code>Estado.valueOf("PAGADO")</code> convierte desde texto.</p>
+<p><b>Optional&lt;T&gt;</b>: contenedor que puede tener un valor o estar vacío. Un método que "puede no encontrar" algo devuelve <code>Optional</code> en lugar de <code>null</code>, obligando a quien llama a decidir qué hacer:</p>
+<ul>
+<li>Crear: <code>Optional.of(x)</code>, <code>Optional.empty()</code>, <code>Optional.ofNullable(x)</code>.</li>
+<li>Usar: <code>orElse(valor)</code>, <code>orElseThrow()</code>, <code>ifPresent(accion)</code>, <code>map(funcion)</code>, <code>isPresent()</code>.</li>
+<li>Evita <code>get()</code> sin comprobar: falla si está vacío.</li>
+</ul>
+## anatomia
+enum Estado { PENDIENTE, PAGADO, ENVIADO, ENTREGADO }
+>> enum ::: Declara un tipo con valores fijos.
+>> Estado ::: Nombre del tipo (PascalCase).
+>> PENDIENTE, PAGADO, ... ::: Las únicas constantes posibles, en MAYÚSCULAS. Una variable Estado solo puede valer una de ellas.
+## paso
+import java.util.*;
+
+enum Nivel {
+    BASICO(0.0), PLATA(0.05), ORO(0.10);
+    private final double descuento;
+    Nivel(double descuento) { this.descuento = descuento; }
+    double aplicar(double precio) { return precio * (1 - descuento); }
+}
+record Cliente(String nombre, Nivel nivel) { }
+
+public class Main {
+    static Optional<Cliente> buscar(List<Cliente> clientes, String nombre) {
+        return clientes.stream().filter(c -> c.nombre().equals(nombre)).findFirst();
+    }
+    public static void main(String[] args) {
+        List<Cliente> clientes = List.of(new Cliente("Ana", Nivel.ORO));
+        double precio = buscar(clientes, "Ana").map(c -> c.nivel().aplicar(100000)).orElse(100000.0);
+        String otro = buscar(clientes, "Luis").map(Cliente::nombre).orElse("No existe");
+        System.out.println(precio + " " + otro + " " + clientes.get(0));
+    }
+}
+>> 3-8 ::: Cada nivel guarda su porcentaje de descuento. ::: ORO = 10 %
+>> 9 ::: Record con nombre y nivel; genera nombre(), nivel() y toString(). ::: —
+>> 17 ::: Encuentra a Ana; map aplica el descuento ORO. ::: 90000.0
+>> 18 ::: Luis no existe: Optional vacío → orElse. ::: No existe
+>> 19 ::: toString generado por el record. ::: 90000.0 No existe Cliente[nombre=Ana, nivel=ORO]
+## errores
+!! Intentar modificar un record
+producto.precio = 5000;
+:: error: cannot assign a value to final variable precio
+=> Los records son inmutables. Crea uno nuevo con los valores cambiados.
+!! Comparar estados con textos
+if (pedido.estado().equals("pagado"))
+:: Error de tipos o comparación siempre falsa
+=> Usa el enum: `pedido.estado() == Estado.PAGADO`.
+!! Llamar get() en un Optional vacío
+buscar(lista, "X").get()
+:: NoSuchElementException: No value present
+=> Usa `orElse`, `orElseThrow` con un mensaje claro o `ifPresent`.
+## ejercicio
+### Pedidos con estados
+<p>Crea el enum <code>Estado</code> (<code>PENDIENTE</code>, <code>PAGADO</code>, <code>ENVIADO</code>, <code>ENTREGADO</code>) con el método <code>siguiente()</code> que devuelve el estado que sigue (ENTREGADO lanza <code>IllegalStateException</code>). Crea el record <code>Pedido(String codigo, double total, Estado estado)</code> con un constructor compacto que rechace totales negativos (<code>IllegalArgumentException</code>) y el método <code>avanzar()</code> que devuelve un <b>nuevo</b> Pedido con el siguiente estado. En <code>Main</code>, completa <code>buscar(List&lt;Pedido&gt;, String codigo)</code> que devuelva <code>Optional&lt;Pedido&gt;</code>.</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+
+enum Estado {
+    ___
+}
+
+record Pedido(String codigo, double total, Estado estado) {
+    ___
+}
+
+public class Main {
+    static Optional<Pedido> buscar(List<Pedido> pedidos, String codigo) {
+        ___
+    }
+
+    public static void main(String[] args) {
+        Pedido p = new Pedido("P-1", 50000, Estado.PENDIENTE);
+        Pedido q = p.avanzar().avanzar();
+        System.out.println(p.estado() + " " + q.estado());
+        System.out.println(buscar(List.of(p), "P-9").map(Pedido::codigo).orElse("No encontrado"));
+    }
+}
+--- solution
+import java.util.*;
+
+enum Estado {
+    PENDIENTE, PAGADO, ENVIADO, ENTREGADO;
+
+    Estado siguiente() {
+        if (this == ENTREGADO) {
+            throw new IllegalStateException("El pedido ya fue entregado");
+        }
+        return values()[ordinal() + 1];
+    }
+}
+
+record Pedido(String codigo, double total, Estado estado) {
+    Pedido {
+        if (total < 0) {
+            throw new IllegalArgumentException("Total negativo");
+        }
+    }
+
+    Pedido avanzar() {
+        return new Pedido(codigo, total, estado.siguiente());
+    }
+}
+
+public class Main {
+    static Optional<Pedido> buscar(List<Pedido> pedidos, String codigo) {
+        return pedidos.stream().filter(p -> p.codigo().equals(codigo)).findFirst();
+    }
+
+    public static void main(String[] args) {
+        Pedido p = new Pedido("P-1", 50000, Estado.PENDIENTE);
+        Pedido q = p.avanzar().avanzar();
+        System.out.println(p.estado() + " " + q.estado());
+        System.out.println(buscar(List.of(p), "P-9").map(Pedido::codigo).orElse("No encontrado"));
+    }
+}
+--- output
+PENDIENTE ENVIADO
+No encontrado
+--- hint
+En el enum: values()[ordinal() + 1]. En el record: constructor compacto Pedido { if (total < 0) throw ...; } y avanzar() con new Pedido(codigo, total, estado.siguiente()). buscar: stream().filter(...).findFirst().
+--- tests
+/enum\s+Estado\s*\{\s*PENDIENTE\s*,\s*PAGADO\s*,\s*ENVIADO\s*,\s*ENTREGADO/ ::: El enum tiene los cuatro estados en orden
+/record\s+Pedido\s*\(\s*String\s+codigo\s*,\s*double\s+total\s*,\s*Estado\s+estado\s*\)/ ::: Pedido es un record con los tres componentes
+/Pedido\s*\{\s*if\s*\(/ ::: El record tiene un constructor compacto con validación
+/Optional\s*<\s*Pedido\s*>\s+buscar/ ::: buscar devuelve Optional<Pedido>
+/\.findFirst\s*\(\s*\)/ ::: Usa findFirst
+--- junit
+import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class MainTest {
+    @Test
+    void secuenciaDeEstados() {
+        assertEquals(Estado.PAGADO, Estado.PENDIENTE.siguiente());
+        assertEquals(Estado.ENTREGADO, Estado.ENVIADO.siguiente());
+        assertThrows(IllegalStateException.class, () -> Estado.ENTREGADO.siguiente());
+    }
+
+    @Test
+    void avanzarDevuelveOtroPedido() {
+        Pedido p = new Pedido("P-1", 50000, Estado.PENDIENTE);
+        Pedido q = p.avanzar();
+        assertEquals(Estado.PENDIENTE, p.estado());
+        assertEquals(Estado.PAGADO, q.estado());
+        assertEquals("P-1", q.codigo());
+    }
+
+    @Test
+    void validaElTotal() {
+        assertThrows(IllegalArgumentException.class, () -> new Pedido("X", -1, Estado.PENDIENTE));
+    }
+
+    @Test
+    void buscarConOptional() {
+        List<Pedido> l = List.of(new Pedido("A", 1, Estado.PAGADO), new Pedido("B", 2, Estado.ENVIADO));
+        assertEquals(Estado.ENVIADO, Main.buscar(l, "B").orElseThrow().estado());
+        assertTrue(Main.buscar(l, "Z").isEmpty());
+    }
+
+    @Test
+    void recordsComparanPorValor() {
+        assertEquals(new Pedido("A", 1, Estado.PAGADO), new Pedido("A", 1, Estado.PAGADO));
+    }
+}
+## quiz
+? ¿Qué genera automáticamente un record?
+* Constructor, métodos de acceso, equals, hashCode y toString
+- Solo getters y setters
+- Nada; es igual a una clase
+= Y sus campos son finales.
+? ¿Cuándo conviene un enum?
+* Cuando hay un conjunto fijo de valores posibles
+- Para guardar textos libres
+- Para listas de tamaño variable
+= Por ejemplo, estados o niveles.
+? ¿Qué devuelve `Optional.empty().orElse("x")`?
+* "x"
+- null
+- Una excepción
+= orElse da el valor alternativo si el Optional está vacío.
+## resumen
+- `record`: datos inmutables; constructor compacto para validar; accesos `campo()`.
+- `enum`: valores fijos con atributos y métodos; `values()`, `valueOf`, `ordinal()`.
+- `Optional`: `of`, `empty`, `orElse`, `orElseThrow`, `map`, `ifPresent`. Evita `get()` sin comprobar.
+
+@@ 10.1 | Unidad 10 · Calidad y proyecto final | Pruebas unitarias con JUnit 5 y desarrollo guiado por pruebas
+## objetivos
+- Leer y escribir pruebas unitarias con JUnit 5.
+- Aplicar el patrón Preparar-Actuar-Verificar (AAA).
+- Desarrollar código a partir de sus pruebas (TDD).
+## teoria
+<p>Una <b>prueba unitaria</b> verifica automáticamente que una unidad de código (un método, una clase) hace lo que debe. Los equipos profesionales escriben pruebas para detectar errores antes de publicar y para cambiar el código sin miedo a romper algo. En todo este curso has usado pruebas JUnit; aquí aprendes a leerlas y escribirlas.</p>
+<pre class="ex"><code>import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculadoraTest {
+    private Calculadora calc;
+
+    @BeforeEach
+    void preparar() { calc = new Calculadora(); }   // antes de cada prueba
+
+    @Test
+    @DisplayName("Dividir entre cero lanza ArithmeticException")
+    void dividirEntreCero() {
+        assertThrows(ArithmeticException.class, () -&gt; calc.dividir(5, 0));
+    }
+
+    @Test
+    void sumaDosNumeros() {
+        int resultado = calc.sumar(2, 3);   // Actuar
+        assertEquals(5, resultado);         // Verificar
+    }
+}</code></pre>
+<ul>
+<li><code>@Test</code>: marca un método como prueba. Cada prueba es independiente.</li>
+<li><code>@BeforeEach</code>: se ejecuta antes de cada prueba (preparar datos limpios).</li>
+<li><code>@DisplayName</code>: nombre legible en el reporte.</li>
+<li><b>Aserciones</b>: <code>assertEquals(esperado, real)</code> (con delta para double), <code>assertTrue</code>, <code>assertFalse</code>, <code>assertNull</code>, <code>assertNotNull</code>, <code>assertThrows(Tipo.class, () -&gt; ...)</code>, <code>assertArrayEquals</code>.</li>
+<li><b>Patrón AAA</b>: <b>Arrange</b> (preparar), <b>Act</b> (ejecutar) y <b>Assert</b> (verificar).</li>
+<li>Prueba los casos normales, los <b>límites</b> (0, vacío, el valor exacto del corte) y los <b>errores</b>.</li>
+</ul>
+<p><b>TDD</b> (Test-Driven Development): 1) escribe una prueba que falla; 2) escribe el código mínimo para que pase; 3) mejora el código manteniendo las pruebas en verde. Repite.</p>
+<p><b>En proyectos reales</b> las pruebas van en <code>src/test/java</code> y se ejecutan con Maven (<code>mvn test</code>) o Gradle, que descargan JUnit automáticamente.</p>
+## anatomia
+assertThrows(IllegalArgumentException.class, () -> v.validarClave("123"));
+>> assertThrows ::: Verifica que el código lance una excepción.
+>> IllegalArgumentException.class ::: Tipo de excepción esperado.
+>> () -> v.validarClave("123") ::: Lambda con el código que debe fallar.
+>> Resultado ::: La prueba pasa si se lanza esa excepción; falla si no se lanza nada o se lanza otra.
+## paso
+// Prueba (CalculadoraTest)          // Código (Calculadora)
+// 1. assertEquals(5, c.sumar(2, 3)) -> falla: sumar no existe
+// 2. int sumar(int a, int b) { return a + b; }  -> pasa
+// 3. assertThrows(...dividir(5, 0)) -> falla: no lanza
+// 4. if (b == 0) throw new ArithmeticException(); -> pasa
+// 5. Refactorizar con las pruebas en verde
+>> 1 ::: Rojo: la prueba define el comportamiento esperado y falla. ::: ✘
+>> 2 ::: Verde: el código mínimo la hace pasar. ::: ✔
+>> 3-4 ::: Nuevo ciclo para el caso de error. ::: ✘ → ✔
+>> 5 ::: Se mejora el código; si algo se rompe, una prueba lo indica. ::: ✔
+## errores
+!! assertEquals con los argumentos invertidos
+assertEquals(resultado, 5);
+:: Si falla, el mensaje dice "esperado <resultado real>", lo que confunde
+=> El orden es `assertEquals(esperado, real)`.
+!! Comparar double sin tolerancia
+assertEquals(0.3, 0.1 + 0.2);
+:: Falla por la representación binaria de los decimales
+=> `assertEquals(0.3, 0.1 + 0.2, 1e-9);`
+!! Pruebas que dependen entre sí
+:: Una prueba pasa solo si otra se ejecutó antes
+=> Cada prueba prepara sus propios datos (usa @BeforeEach).
+## ejercicio
+### Validador guiado por pruebas
+<p>Lee las pruebas JUnit de este ejercicio (botón <b>Ver pruebas JUnit</b>, debajo del editor) y escribe la clase <code>Validador</code> que las cumpla:</p>
+<ul>
+<li><code>boolean esCorreoValido(String correo)</code>: no nulo, contiene una sola <code>@</code>, texto antes de ella y un punto después.</li>
+<li><code>void validarClave(String clave)</code>: lanza <code>IllegalArgumentException</code> si tiene menos de 8 caracteres, si no tiene al menos un dígito o si no tiene al menos una mayúscula.</li>
+<li><code>String normalizarNombre(String nombre)</code>: quita espacios sobrantes y deja cada palabra con mayúscula inicial (<code>"  aNA   péREZ "</code> → <code>"Ana Pérez"</code>).</li>
+</ul>
+--- file
+Main.java
+--- start
+class Validador {
+    ___
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Validador v = new Validador();
+        System.out.println(v.esCorreoValido("ana@correo.com") + " " + v.normalizarNombre("  aNA   péREZ "));
+    }
+}
+--- solution
+class Validador {
+    boolean esCorreoValido(String correo) {
+        if (correo == null) return false;
+        int arroba = correo.indexOf('@');
+        if (arroba <= 0 || arroba != correo.lastIndexOf('@')) return false;
+        String dominio = correo.substring(arroba + 1);
+        int punto = dominio.indexOf('.');
+        return punto > 0 && punto < dominio.length() - 1;
+    }
+
+    void validarClave(String clave) {
+        if (clave == null || clave.length() < 8) {
+            throw new IllegalArgumentException("La clave debe tener mínimo 8 caracteres");
+        }
+        boolean digito = false;
+        boolean mayuscula = false;
+        for (char c : clave.toCharArray()) {
+            if (Character.isDigit(c)) digito = true;
+            if (Character.isUpperCase(c)) mayuscula = true;
+        }
+        if (!digito || !mayuscula) {
+            throw new IllegalArgumentException("La clave necesita un dígito y una mayúscula");
+        }
+    }
+
+    String normalizarNombre(String nombre) {
+        StringBuilder sb = new StringBuilder();
+        for (String parte : nombre.trim().split("\\s+")) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(Character.toUpperCase(parte.charAt(0))).append(parte.substring(1).toLowerCase());
+        }
+        return sb.toString();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Validador v = new Validador();
+        System.out.println(v.esCorreoValido("ana@correo.com") + " " + v.normalizarNombre("  aNA   péREZ "));
+    }
+}
+--- output
+true Ana Pérez
+--- hint
+Correo: indexOf('@') > 0, igual a lastIndexOf('@') y un punto en el dominio que no sea el primero ni el último carácter. Clave: recorre con toCharArray usando Character.isDigit e isUpperCase como banderas.
+--- tests
+/class\s+Validador/ ::: Existe la clase Validador
+/boolean\s+esCorreoValido\s*\(\s*String\s+\w+\s*\)/ ::: esCorreoValido(String) devuelve boolean
+/void\s+validarClave\s*\(\s*String\s+\w+\s*\)/ ::: validarClave(String) es void
+/throw\s+new\s+IllegalArgumentException/ ::: validarClave lanza IllegalArgumentException
+/String\s+normalizarNombre\s*\(\s*String\s+\w+\s*\)/ ::: normalizarNombre(String) devuelve String
+--- junit
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class ValidadorTest {
+    private Validador v;
+
+    @BeforeEach
+    void preparar() {
+        v = new Validador();
+    }
+
+    @Test
+    @DisplayName("Correos válidos")
+    void correosValidos() {
+        assertTrue(v.esCorreoValido("ana@correo.com"));
+        assertTrue(v.esCorreoValido("a.b@sena.edu.co"));
+    }
+
+    @Test
+    @DisplayName("Correos inválidos")
+    void correosInvalidos() {
+        assertFalse(v.esCorreoValido(null));
+        assertFalse(v.esCorreoValido("anacorreo.com"));
+        assertFalse(v.esCorreoValido("@correo.com"));
+        assertFalse(v.esCorreoValido("ana@@correo.com"));
+        assertFalse(v.esCorreoValido("ana@correo"));
+        assertFalse(v.esCorreoValido("ana@correo."));
+    }
+
+    @Test
+    @DisplayName("Clave segura")
+    void claveSegura() {
+        assertDoesNotThrow(() -> v.validarClave("Segura123"));
+    }
+
+    @Test
+    @DisplayName("Claves débiles lanzan IllegalArgumentException")
+    void clavesDebiles() {
+        assertThrows(IllegalArgumentException.class, () -> v.validarClave("Ab1"));
+        assertThrows(IllegalArgumentException.class, () -> v.validarClave("sinmayuscula1"));
+        assertThrows(IllegalArgumentException.class, () -> v.validarClave("SinDigitos"));
+    }
+
+    @Test
+    @DisplayName("Normaliza nombres")
+    void normalizaNombres() {
+        assertEquals("Ana Pérez", v.normalizarNombre("  aNA   péREZ "));
+        assertEquals("Luis", v.normalizarNombre("luis"));
+    }
+}
+## quiz
+? ¿Cuál es el orden correcto de assertEquals?
+* assertEquals(esperado, real)
+- assertEquals(real, esperado)
+= Así el mensaje de error es claro.
+? ¿Para qué sirve @BeforeEach?
+* Para preparar datos limpios antes de cada prueba
+- Para ejecutar las pruebas en orden
+- Para saltar pruebas
+= Mantiene las pruebas independientes.
+? ¿Cuál es el primer paso de TDD?
+* Escribir una prueba que falla
+- Escribir todo el código
+- Publicar el programa
+= Rojo, verde, refactorizar.
+## resumen
+- `@Test`, `@BeforeEach`, `@DisplayName`; aserciones `assertEquals`, `assertTrue`, `assertThrows`…
+- Patrón AAA: preparar, actuar, verificar.
+- Prueba casos normales, límites y errores.
+- TDD: rojo → verde → refactorizar. En proyectos reales: `src/test/java` y `mvn test`.
+
+@@ 10.2 | Unidad 10 · Calidad y proyecto final | Proyecto integrador: sistema de inventario por capas
+## objetivos
+- Integrar records, interfaces, colecciones, Optional, excepciones, streams y JUnit.
+- Organizar el código en capas: modelo, repositorio y servicio.
+- Aplicar inyección de dependencias por constructor.
+## teoria
+<p><b>Enunciado:</b> construye el núcleo de un sistema de inventario para una tienda. Es la misma arquitectura que usan los proyectos con Spring Boot: cada capa tiene una sola responsabilidad.</p>
+<ol>
+<li><b>Modelo</b> — <code>record Producto(String sku, String nombre, double precio, int stock)</code> con constructor compacto que valide: sku y nombre no vacíos, precio ≥ 0, stock ≥ 0 (<code>IllegalArgumentException</code>). Método <code>conStock(int nuevo)</code> que devuelva una copia con otro stock.</li>
+<li><b>Repositorio</b> (acceso a datos) — <code>interface ProductoRepositorio</code> con <code>void guardar(Producto p)</code>, <code>Optional&lt;Producto&gt; buscar(String sku)</code> y <code>List&lt;Producto&gt; todos()</code>. Implementación <code>RepositorioEnMemoria</code> con un <code>LinkedHashMap</code> (conserva el orden de registro).</li>
+<li><b>Servicio</b> (reglas de negocio) — <code>class InventarioServicio</code> que recibe el repositorio <b>por constructor</b> (<code>private final ProductoRepositorio repo</code>):
+<ul>
+<li><code>registrar(Producto p)</code>: lanza <code>IllegalArgumentException</code> si el SKU ya existe.</li>
+<li><code>vender(String sku, int cantidad)</code>: <code>NoSuchElementException</code> si no existe; <code>IllegalArgumentException</code> si la cantidad es ≤ 0; <code>IllegalStateException</code> si no hay stock. Si todo está bien, guarda el producto con el stock descontado y devuelve el valor de la venta.</li>
+<li><code>valorInventario()</code>: suma de precio × stock (streams).</li>
+<li><code>bajoStock(int limite)</code>: nombres de los productos con stock menor al límite, en orden alfabético.</li>
+</ul></li>
+</ol>
+<p><b>Por qué capas:</b> el servicio depende de la <b>interfaz</b> del repositorio, no de la clase concreta. Mañana puedes reemplazar <code>RepositorioEnMemoria</code> por uno que use MySQL sin tocar el servicio (principio de <b>inversión de dependencias</b>, la "D" de SOLID). En las pruebas, se inyecta un repositorio en memoria.</p>
+## anatomia
+class InventarioServicio {
+    private final ProductoRepositorio repo;
+    InventarioServicio(ProductoRepositorio repo) { this.repo = repo; }
+}
+>> private final ProductoRepositorio repo ::: Dependencia del tipo de la INTERFAZ; final porque no cambia.
+>> InventarioServicio(ProductoRepositorio repo) ::: Inyección por constructor: quien crea el servicio decide qué repositorio usar.
+>> this.repo = repo ::: Guarda la dependencia recibida.
+## paso
+ProductoRepositorio repo = new RepositorioEnMemoria();
+InventarioServicio servicio = new InventarioServicio(repo);
+servicio.registrar(new Producto("T-01", "Teclado", 120000, 10));
+double venta = servicio.vender("T-01", 3);
+double valor = servicio.valorInventario();
+>> 1 ::: Se crea la implementación concreta del repositorio. ::: —
+>> 2 ::: Se inyecta en el servicio a través de la interfaz. ::: —
+>> 3 ::: El servicio valida que el SKU no exista y lo guarda. ::: 1 producto
+>> 4 ::: Valida y guarda una copia con stock 7; devuelve 3 × 120000. ::: 360000.0
+>> 5 ::: 7 × 120000 con streams. ::: 840000.0
+## errores
+!! El servicio crea su propio repositorio
+private final ProductoRepositorio repo = new RepositorioEnMemoria();
+:: Acopla el servicio a una implementación y dificulta las pruebas
+=> Recíbelo por constructor.
+!! Modificar el record en lugar de reemplazarlo
+p.stock = p.stock - 3;
+:: error: cannot assign a value to final variable stock
+=> Crea una copia (`p.conStock(p.stock() - 3)`) y guárdala en el repositorio.
+## ejercicio
+### Inventario por capas
+<p>Implementa las cuatro piezas descritas en el enunciado. El botón <b>Ver pruebas JUnit</b> muestra 9 pruebas que cubren todas las reglas.</p>
+--- file
+Main.java
+--- start
+import java.util.*;
+
+record Producto(String sku, String nombre, double precio, int stock) {
+    ___
+}
+
+interface ProductoRepositorio {
+    ___
+}
+
+class RepositorioEnMemoria implements ProductoRepositorio {
+    ___
+}
+
+class InventarioServicio {
+    ___
+}
+
+public class Main {
+    public static void main(String[] args) {
+        InventarioServicio s = new InventarioServicio(new RepositorioEnMemoria());
+        s.registrar(new Producto("T-01", "Teclado", 120000, 10));
+        s.registrar(new Producto("M-02", "Mouse", 45000, 2));
+        System.out.println(s.vender("T-01", 3) + " " + s.valorInventario() + " " + s.bajoStock(5));
+    }
+}
+--- solution
+import java.util.*;
+
+record Producto(String sku, String nombre, double precio, int stock) {
+    Producto {
+        if (sku == null || sku.isBlank() || nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("SKU y nombre son obligatorios");
+        }
+        if (precio < 0 || stock < 0) {
+            throw new IllegalArgumentException("Precio y stock no pueden ser negativos");
+        }
+    }
+
+    Producto conStock(int nuevo) {
+        return new Producto(sku, nombre, precio, nuevo);
+    }
+}
+
+interface ProductoRepositorio {
+    void guardar(Producto p);
+    Optional<Producto> buscar(String sku);
+    List<Producto> todos();
+}
+
+class RepositorioEnMemoria implements ProductoRepositorio {
+    private final Map<String, Producto> datos = new LinkedHashMap<>();
+
+    @Override
+    public void guardar(Producto p) {
+        datos.put(p.sku(), p);
+    }
+
+    @Override
+    public Optional<Producto> buscar(String sku) {
+        return Optional.ofNullable(datos.get(sku));
+    }
+
+    @Override
+    public List<Producto> todos() {
+        return List.copyOf(datos.values());
+    }
+}
+
+class InventarioServicio {
+    private final ProductoRepositorio repo;
+
+    InventarioServicio(ProductoRepositorio repo) {
+        this.repo = repo;
+    }
+
+    void registrar(Producto p) {
+        if (repo.buscar(p.sku()).isPresent()) {
+            throw new IllegalArgumentException("SKU duplicado: " + p.sku());
+        }
+        repo.guardar(p);
+    }
+
+    double vender(String sku, int cantidad) {
+        Producto p = repo.buscar(sku).orElseThrow(() -> new NoSuchElementException("No existe " + sku));
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("Cantidad inválida");
+        }
+        if (cantidad > p.stock()) {
+            throw new IllegalStateException("Stock insuficiente");
+        }
+        repo.guardar(p.conStock(p.stock() - cantidad));
+        return cantidad * p.precio();
+    }
+
+    double valorInventario() {
+        return repo.todos().stream().mapToDouble(p -> p.precio() * p.stock()).sum();
+    }
+
+    List<String> bajoStock(int limite) {
+        return repo.todos().stream().filter(p -> p.stock() < limite).map(Producto::nombre).sorted().toList();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        InventarioServicio s = new InventarioServicio(new RepositorioEnMemoria());
+        s.registrar(new Producto("T-01", "Teclado", 120000, 10));
+        s.registrar(new Producto("M-02", "Mouse", 45000, 2));
+        System.out.println(s.vender("T-01", 3) + " " + s.valorInventario() + " " + s.bajoStock(5));
+    }
+}
+--- output
+360000.0 930000.0 [Mouse]
+--- hint
+Trabaja por capas y ejecuta las pruebas en cada paso: primero el record (constructor compacto y conStock), luego la interfaz y su implementación con LinkedHashMap y Optional.ofNullable, y por último el servicio con las validaciones en el orden del enunciado.
+--- tests
+/record\s+Producto\s*\(\s*String\s+sku\s*,\s*String\s+nombre\s*,\s*double\s+precio\s*,\s*int\s+stock\s*\)/ ::: Modelo: record Producto con los cuatro componentes
+/Producto\s*\{\s*if\s*\(/ ::: Modelo: constructor compacto con validaciones
+/Producto\s+conStock\s*\(\s*int\s+\w+\s*\)/ ::: Modelo: método conStock
+/interface\s+ProductoRepositorio/.test(code) && /Optional\s*<\s*Producto\s*>\s+buscar\s*\(\s*String\s+\w+\s*\)\s*;/.test(code) ::: Repositorio: interfaz con buscar que devuelve Optional
+/class\s+RepositorioEnMemoria\s+implements\s+ProductoRepositorio/ ::: Repositorio: implementación en memoria
+/new\s+LinkedHashMap\s*<\s*>/ ::: Repositorio: usa LinkedHashMap
+/private\s+final\s+ProductoRepositorio\s+\w+\s*;/ ::: Servicio: depende de la interfaz (private final)
+/InventarioServicio\s*\(\s*ProductoRepositorio\s+\w+\s*\)/ ::: Servicio: inyección por constructor
+/\.orElseThrow\s*\(/ ::: Servicio: maneja el Optional con orElseThrow
+/\.stream\(\)/ ::: Servicio: usa streams
+--- junit
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class InventarioServicioTest {
+    private ProductoRepositorio repo;
+    private InventarioServicio servicio;
+
+    @BeforeEach
+    void preparar() {
+        repo = new RepositorioEnMemoria();
+        servicio = new InventarioServicio(repo);
+        servicio.registrar(new Producto("T-01", "Teclado", 120000, 10));
+        servicio.registrar(new Producto("M-02", "Mouse", 45000, 2));
+    }
+
+    @Test
+    @DisplayName("El modelo valida sus datos")
+    void modeloValida() {
+        assertThrows(IllegalArgumentException.class, () -> new Producto("", "X", 1, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Producto("A", "X", -1, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Producto("A", "X", 1, -1));
+    }
+
+    @Test
+    @DisplayName("conStock devuelve una copia")
+    void conStockEsInmutable() {
+        Producto p = new Producto("A", "X", 10, 5);
+        Producto q = p.conStock(1);
+        assertEquals(5, p.stock());
+        assertEquals(1, q.stock());
+        assertEquals("A", q.sku());
+    }
+
+    @Test
+    @DisplayName("El repositorio busca con Optional y conserva el orden")
+    void repositorio() {
+        assertTrue(repo.buscar("T-01").isPresent());
+        assertTrue(repo.buscar("X-99").isEmpty());
+        assertEquals("Teclado", repo.todos().get(0).nombre());
+    }
+
+    @Test
+    @DisplayName("No se registran SKU duplicados")
+    void skuDuplicado() {
+        assertThrows(IllegalArgumentException.class, () -> servicio.registrar(new Producto("T-01", "Otro", 1, 1)));
+    }
+
+    @Test
+    @DisplayName("Vender descuenta el stock y devuelve el valor")
+    void venta() {
+        assertEquals(360000.0, servicio.vender("T-01", 3), 1e-6);
+        assertEquals(7, repo.buscar("T-01").orElseThrow().stock());
+    }
+
+    @Test
+    @DisplayName("Errores de venta")
+    void erroresDeVenta() {
+        assertThrows(NoSuchElementException.class, () -> servicio.vender("X-99", 1));
+        assertThrows(IllegalArgumentException.class, () -> servicio.vender("T-01", 0));
+        assertThrows(IllegalStateException.class, () -> servicio.vender("M-02", 5));
+        assertEquals(2, repo.buscar("M-02").orElseThrow().stock());
+    }
+
+    @Test
+    @DisplayName("Valor del inventario")
+    void valorInventario() {
+        assertEquals(1290000.0, servicio.valorInventario(), 1e-6);
+    }
+
+    @Test
+    @DisplayName("Productos con bajo stock en orden alfabético")
+    void bajoStock() {
+        servicio.registrar(new Producto("C-03", "Cable", 15000, 1));
+        assertEquals(List.of("Cable", "Mouse"), servicio.bajoStock(5));
+        assertEquals(List.of(), servicio.bajoStock(1));
+    }
+
+    @Test
+    @DisplayName("El servicio funciona con cualquier implementación del repositorio")
+    void inyeccion() {
+        ProductoRepositorio vacio = new RepositorioEnMemoria();
+        InventarioServicio otro = new InventarioServicio(vacio);
+        assertEquals(0.0, otro.valorInventario(), 1e-9);
+    }
+}
+## quiz
+? ¿Por qué el servicio depende de ProductoRepositorio y no de RepositorioEnMemoria?
+* Para poder cambiar la implementación sin modificar el servicio
+- Porque las interfaces son más rápidas
+- Porque Java no permite usar clases concretas
+= Inversión de dependencias (SOLID).
+? ¿Qué capa contiene las reglas de negocio, como impedir vender sin stock?
+- El modelo
+- El repositorio
+* El servicio
+= El repositorio guarda y busca; el servicio decide.
+? ¿Qué devuelve buscar cuando el SKU no existe?
+* Un Optional vacío
+- null
+- Una excepción
+= Quien llama decide qué hacer (orElseThrow, orElse…).
+## resumen
+- Capas: modelo (record), repositorio (interfaz + implementación) y servicio (reglas).
+- Inyección de dependencias por constructor y dependencia de interfaces.
+- Optional para búsquedas, excepciones con significado y streams para cálculos.
+- Pruebas JUnit para cada regla. Completaste el programa de formación.
+
+</script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
@@ -8512,7 +12646,8 @@ const COURSES = [
     intro: "Aprende a diseñar páginas profesionales: selectores, cascada, color, tipografía, modelo de caja, posicionamiento, Flexbox, Grid, diseño responsivo, variables y estados. Cada ejercicio trae su HTML listo: tú escribes el CSS y ves el resultado en vivo. Al final diseñas el portafolio del curso de HTML." },
   { k: "py", n: "Programación con Python", lang: "Python", on: true, mode: "python", d: "Fundamentos aplicados a datos, archivos y automatización.",
     intro: "Aprende Python de forma completa: tipos, cadenas, decisiones, ciclos, funciones, listas, tuplas, conjuntos, diccionarios, comprensiones, excepciones, módulos, archivos CSV y programación orientada a objetos. El código se ejecuta en el navegador (la primera vez tarda unos segundos en cargar). Al final construyes un sistema de notas con clases y archivos." },
-  { k: "java", n: "Programación orientada a objetos", lang: "Java", on: false, d: "Tipos, clases, herencia, colecciones y arquitectura por capas." },
+  { k: "java", n: "Programación orientada a objetos", lang: "Java", on: true, mode: "text/x-java", d: "Tipos, clases, herencia, colecciones y arquitectura por capas.",
+    intro: "Aprende Java y programación orientada a objetos a nivel profesional: compilación y JVM, tipos, control de flujo, métodos, arreglos, Strings, clases, encapsulamiento, herencia, clases abstractas, interfaces, colecciones, genéricos, excepciones, lambdas, streams, records, enums, Optional y pruebas con JUnit 5. Cada ejercicio se revisa al instante en el navegador y trae su archivo de pruebas JUnit para ejecutarlo de verdad en tu computador. Al final construyes un sistema de inventario por capas." },
 ];
 
 /* ---------- lectura del contenido ---------- */
@@ -8788,6 +12923,58 @@ function explain(err) {
   return "";
 }
 
+/* ---------- Java ---------- */
+const JUNIT_URL = "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.3/junit-platform-console-standalone-1.11.3.jar";
+const JCMD = "javac -cp junit.jar -d out *.java\njava -jar junit.jar execute -cp out --scan-class-path";
+function runJava(code, tests) {
+  const sinTextos = code.replace(/"(?:\\.|[^"\\])*"/g, '""').replace(/'(?:\\.|[^'\\])'/g, "''").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+  const clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"])\/\/[^\n]*/g, "$1");
+  const bal = (o, c) => { let n = 0; for (const ch of sinTextos) { if (ch === o) n++; if (ch === c && --n < 0) return false; } return n === 0; };
+  const res = tests.map(t => {
+    const m = t.match(/^(!?)\/(.+)\/([a-z]*)$/s);
+    try {
+      if (m) { const ok = new RegExp(m[2], m[3]).test(clean); return m[1] ? !ok : ok; }
+      return !!new Function("code", "return (" + t + ")")(clean);
+    } catch (e) { return false; }
+  });
+  const errs = [];
+  if (!bal("{", "}")) errs.push("Las llaves { } no están balanceadas");
+  if (!bal("(", ")")) errs.push("Los paréntesis ( ) no están balanceados");
+  if (/___/.test(code)) errs.push("Todavía hay espacios ___ sin completar");
+  return { res, err: errs.join(" · ") || null };
+}
+function descargar(nombre, texto) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], { type: "text/x-java;charset=utf-8" }));
+  a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const testName = E => ((E.junit || "").match(/class\s+(\w+Test)\b/) || [, "MainTest"])[1];
+function javaInfo(E) {
+  return `<span class="m">Java no se ejecuta en el navegador: ✓ Comprobar revisa la estructura de tu código. Para ejecutarlo de verdad usa la sección "Pruebas JUnit" de abajo.</span>` +
+    (E.output ? `\n\n<b>Salida esperada al ejecutar Main:</b>\n${esc(E.output)}` : "");
+}
+function renderJunit() {
+  const box = $("#junit"); if (!box || !cur) return;
+  const E = cur.ex[exi], tn = testName(E), file = (E.file || "Main.java").trim();
+  box.innerHTML = `
+    <h3>Pruebas JUnit de este ejercicio</h3>
+    <p>Descarga los dos archivos en tu carpeta de trabajo (donde está <code>junit.jar</code>; ver <a href="#java-1-1">tema 1.1</a>) y ejecuta los comandos. Verás cada prueba con ✔ o ✘.</p>
+    <div class="jbtns">
+      <button class="btn dark" id="dl-code">⬇ Mi código (${esc(file)})</button>
+      <button class="btn dark" id="dl-test">⬇ Pruebas (${esc(tn)}.java)</button>
+      <button class="btn" id="tg-test">Ver pruebas JUnit</button>
+      <a class="btn" href="${JUNIT_URL}" target="_blank" rel="noopener">⬇ junit.jar (una sola vez)</a>
+    </div>
+    <pre class="ex jt" id="jt" hidden><code>${hl(E.junit || "")}</code></pre>
+    <div class="jcmd"><pre class="ex"><code>${esc(JCMD)}</code></pre><button class="btn" id="cp-cmd">Copiar comandos</button></div>`;
+  $("#dl-code").onclick = () => descargar(file, getCode());
+  $("#dl-test").onclick = () => descargar(tn + ".java", E.junit || "");
+  $("#tg-test").onclick = () => { const j = $("#jt"); j.hidden = !j.hidden; $("#tg-test").textContent = j.hidden ? "Ver pruebas JUnit" : "Ocultar pruebas"; };
+  $("#cp-cmd").onclick = async () => { try { await navigator.clipboard.writeText(JCMD); $("#cp-cmd").textContent = "Copiado"; } catch (e) { $("#cp-cmd").textContent = "Selecciona y copia"; } };
+}
+
 /* ---------- vista de tema ---------- */
 let cur = null, exi = 0, cm = null, busy = false, saveT = null;
 function renderSide() {
@@ -8831,16 +13018,17 @@ function renderTema(T) {
       <dl><dt>Lo que verás</dt><dd>${md(e.msg)}</dd><dt>Cómo corregirlo</dt><dd>${md(e.fix)}</dd></dl></div>`).join("")}</div></section>
 
     <section class="sec" id="s-pra"><h2><span>6</span>Práctica</h2>
-      <p>Completa los espacios <code>___</code> o escribe el código pedido. <b>▶ Ejecutar</b> muestra ${isHtml ? "el resultado en la vista previa (también se actualiza mientras escribes)" : "la salida"}; <b>✓ Comprobar</b> califica con las pruebas.</p>
+      <p>Completa los espacios <code>___</code> o escribe el código pedido. ${C.k === "java" ? "<b>✓ Comprobar</b> revisa tu código en el navegador; debajo del editor están las pruebas JUnit para ejecutarlo de verdad en tu computador." : `<b>▶ Ejecutar</b> muestra ${isHtml ? "el resultado en la vista previa (también se actualiza mientras escribes)" : "la salida"}; <b>✓ Comprobar</b> califica con las pruebas.`}</p>
       <div class="lab">
         <div class="etabs" role="tablist">${T.ex.map((e, k) => `<button role="tab" data-e="${k}" aria-selected="false"><i class="dot ${P.ex[exKey(T, k)] ? "ok" : ""}"></i>Ejercicio ${k + 1}</button>`).join("")}</div>
         <div class="task" id="task"></div>
         <div class="work">
           <div class="tb"><button class="btn" id="run">▶ Ejecutar</button><button class="btn pri" id="check">✓ Comprobar</button><button class="btn" id="hintb">Pista</button><button class="btn" id="sol">Solución</button><button class="btn" id="reset">Reiniciar</button><span class="stat" id="stat"></span></div>
           <div class="edwrap"><textarea id="code" spellcheck="false" aria-label="Editor de código"></textarea></div>
-          <div class="out">${isHtml ? `<div class="pv"><h4>Vista previa</h4><iframe id="prev" title="Vista previa"></iframe></div>` : `<div><h4>Consola</h4><pre id="console"></pre></div>`}<div><h4>Pruebas</h4><ul id="tests"></ul><div id="notes"></div></div></div>
+          <div class="out">${isHtml ? `<div class="pv"><h4>Vista previa</h4><iframe id="prev" title="Vista previa"></iframe></div>` : `<div><h4>${C.k === "java" ? "Revisión y salida esperada" : "Consola"}</h4><pre id="console"></pre></div>`}<div><h4>Pruebas</h4><ul id="tests"></ul><div id="notes"></div></div></div>
         </div>
       </div>
+      ${C.k === "java" ? `<div class="junit" id="junit"></div>` : ""}
     </section>
 
     <section class="sec" id="s-qz"><h2><span>7</span>Evaluación</h2>
@@ -8872,7 +13060,7 @@ function renderTema(T) {
   const ta = $("#code");
   cm = null;
   if (window.CodeMirror) {
-    const ind = C.k === "py" ? 4 : 2;
+    const ind = C.k === "py" || C.k === "java" ? 4 : 2;
     cm = CodeMirror.fromTextArea(ta, { lineNumbers: true, theme: "tc", mode: C.mode, indentUnit: ind, tabSize: ind, autoCloseBrackets: true, matchBrackets: true,
       extraKeys: { "Ctrl-Enter": () => run(false), "Cmd-Enter": () => run(false), "Shift-Ctrl-Enter": () => run(true), "Shift-Cmd-Enter": () => run(true), Tab: c => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection(" ".repeat(ind)) } });
     cm.on("change", onEdit);
@@ -8912,7 +13100,8 @@ function openEx(k) {
   $("#task").innerHTML = `<h3>${esc(E.title)}</h3>${E.task}`;
   const v = P.code[exKey(cur, k)] ?? E.start ?? "";
   if (cm) { cm.setValue(v); cm.clearHistory(); setTimeout(() => cm.refresh(), 0); } else $("#code").value = v;
-  if ($("#console")) $("#console").innerHTML = `<span class="m">La salida de tu programa aparecerá aquí.</span>`;
+  if ($("#console")) $("#console").innerHTML = cur.C.k === "java" ? javaInfo(E) : `<span class="m">La salida de tu programa aparecerá aquí.</span>`;
+  renderJunit();
   if ($("#prev")) frame($("#prev"), previewDoc(cur.C, E, v));
   $("#tests").innerHTML = E.tests.map(t => `<li><span class="ic">·</span><span>${esc(t.m)}</span></li>`).join("");
   $("#notes").innerHTML = P.ex[exKey(cur, k)] ? `<div class="note win">Ya superaste este ejercicio.</div>` : "";
@@ -8932,6 +13121,9 @@ async function run(check) {
   if ($("#prev")) {
     const f = await frame($("#prev"), previewDoc(T.C, E, code));
     r = { res: check ? await frameTests(f, E.tests.map(t => t.e), code) : [] };
+  } else if (T.C.k === "java") {
+    const j = runJava(code, E.tests.map(t => t.e));
+    r = { res: check ? j.res : [], java: j };
   } else if (T.C.k === "py") {
     if (!pyP) stat("Cargando Python…");
     r = await runPy(code, check ? E.tests.map(t => t.e) : []);
@@ -8940,8 +13132,10 @@ async function run(check) {
   }
   busy = false;
   if (cur !== T || exi !== k) return;
-  if (!$("#prev")) consoleOut(r.logs, r.err);
-  if (!check) { stat(r.err ? "Terminó con error" : $("#prev") ? "Vista previa actualizada" : "Listo"); return; }
+  if (r.java) {
+    $("#console").innerHTML = (r.java.err ? `<span class="e">✖ ${esc(r.java.err)}</span>\n\n` : `<span class="m">Estructura revisada.</span>\n\n`) + javaInfo(E);
+  } else if (!$("#prev")) consoleOut(r.logs, r.err);
+  if (!check) { stat(r.java ? (r.java.err ? "Revisa la estructura" : "Estructura revisada") : r.err ? "Terminó con error" : $("#prev") ? "Vista previa actualizada" : "Listo"); return; }
   const ok = r.res.filter(Boolean).length, all = E.tests.length;
   $("#tests").innerHTML = E.tests.map((t, j) => `<li class="${r.res[j] ? "ok" : "no"}"><span class="ic">${r.res[j] ? "✓" : "✕"}</span><span>${esc(t.m)}</span></li>`).join("");
   if (ok === all) {
