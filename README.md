@@ -8,7 +8,7 @@ Programa de formación en desarrollo de software, organizado como un pénsum uni
 | 2 | Estructura de páginas web | HTML | Disponible: 7 unidades, 14 temas, 24 ejercicios, 42 preguntas |
 | 3 | Diseño y maquetación web | CSS | Disponible: 8 unidades, 15 temas, 23 ejercicios, 45 preguntas |
 | 4 | Programación con Python | Python | Disponible: 9 unidades, 19 temas, 33 ejercicios, 57 preguntas |
-| 5 | Programación orientada a objetos | Java | Disponible · 23 temas, 25 ejercicios con pruebas JUnit 5 |
+| 5 | Programación orientada a objetos | Java | Disponible: 10 unidades, 23 temas, 25 ejercicios (con pruebas JUnit 5), 69 preguntas |
 
 Cada tema tiene ocho secciones: objetivos, explicación, anatomía del código, ejecución paso a paso, errores comunes, práctica con pruebas automáticas, evaluación y resumen. Un tema se aprueba al superar todos sus ejercicios y responder bien toda la evaluación.
 
